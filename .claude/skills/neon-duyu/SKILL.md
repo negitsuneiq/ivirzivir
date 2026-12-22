@@ -30,7 +30,7 @@ Run `scripts/neon.sh check`.
     scripts/neon.sh ask "QUESTION" FILE [FILE...]
 
 - Files are copied to a temporary folder under neutral names, so names give nothing away and the user's project is not opened.
-- Default model is gemini-4-neon-high; override with `NEON_MODEL`. Time limit is 240 s; override with `NEON_TIMEOUT`.
+- Default model is gemini-4-neon-medium (the user's choice). For noisy, long or important recordings, use `NEON_MODEL=gemini-4-neon-high`. Time limit is 240 s; override with `NEON_TIMEOUT`.
 - Ask specific questions: exact words, speakers, tone, music, background sounds, timestamps. Do not put the answer you expect in the question.
 - For independent files, run the calls at the same time.
 - For long recordings, split with ffmpeg (about 10 minutes each, a few seconds of overlap) and add each part's start time to its timestamps.
