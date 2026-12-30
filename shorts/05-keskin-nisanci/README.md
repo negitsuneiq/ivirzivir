@@ -1,6 +1,6 @@
 # Short 05: Dürbünsüz keskin nişancı
 
-57 saniye, 1080x1920, 30 fps. Kurulum ve üretim adımları [ilk videoyla](../01-internet-kablosu/README.md) aynı; ses temposu `python clip.py 1.0`, görüntü `node render.js all 1 4 30` (ölçek, işçi, fps).
+72 saniye, 1080x1920, 30 fps. Kurulum ve üretim adımları [ilk videoyla](../01-internet-kablosu/README.md) aynı; görüntü `node render.js all 1 4 30` (ölçek, işçi, fps).
 
 - `orman.js`: karlı orman, asker kolu, nişancı. `tufek.js`: tüfek modeli. `detay.js`: dürbün, nişangâh, nefes, kar bulutu. `ic.js`: defter, köy, hastane, çiftlik. `main.js`: kurgu ve yazılar.
 - Kan, ceset, vurulan insan ve gerçek kişinin yüzü gösterilmez.
@@ -18,3 +18,5 @@
 Fikir bir Instagram videosundan geldi; metin, görüntü, ses ve müzik baştan üretildi.
 
 `begen.js`: 10. saniyede çıkan hareketli beğeni hatırlatması. Yeni videolarda dosyayı kopyala, `main.js` içinde altyazıdan sonra `begen(g,t)` çağır.
+
+Ses sonradan kanalın sesiyle (Fatih Yıldırım) yenilendi, bkz. [araclar](../araclar/README.md). `tts.py`, `clip.py`, `timing.py` ve `ses/` ilk sürüme aittir.

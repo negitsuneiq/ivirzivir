@@ -1,6 +1,6 @@
 # Short 03: Vantilatör odanı soğutmaz
 
-41 saniye, 1080x1920, 30 fps. Kurulum ve üretim adımları [ilk videoyla](../01-internet-kablosu/README.md) aynı; ses temposu `python clip.py 1.0`, görüntü `node render.js all 1 4 30` (ölçek, işçi, fps).
+50 saniye, 1080x1920, 30 fps. Kurulum ve üretim adımları [ilk videoyla](../01-internet-kablosu/README.md) aynı; görüntü `node render.js all 1 4 30` (ölçek, işçi, fps).
 
 - `evortak.js`: vantilatör modeli ve hava akışı çizgileri. `oda.js`: apartman dairesi. `yakin.js`: motor, ter, pencere yakın çekimleri. `main.js`: kurgu ve yazılar.
 
@@ -14,4 +14,6 @@ Kaynaklar: [energy.gov, vantilatörler](https://www.energy.gov/energysaver/fans-
 
 Fikir bir Instagram videosundan geldi; metin, görüntü, ses ve müzik baştan üretildi.
 
-Beğeni işareti son videoya `begeni-isareti` skill'i ile eklendi (`ekle.sh`), `main.js` içinde yok.
+Beğeni işareti `main.js` içinde (`begen.js`).
+
+Ses sonradan kanalın sesiyle (Fatih Yıldırım) yenilendi, bkz. [araclar](../araclar/README.md). `tts.py`, `clip.py`, `timing.py` ve `ses/` ilk sürüme aittir.
