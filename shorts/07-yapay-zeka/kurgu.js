@@ -3,7 +3,7 @@ import {telefon,parca,harita} from './soru.js';import {bakis,yuz,aday,dongu} fro
 const TE=()=>get('t',telefon),PA=()=>get('p',parca),HA=()=>get('h',harita),BA=()=>get('b',bakis),YU=()=>get('y',yuz),AD=()=>get('a',aday),DO=()=>get('d',dongu),ME=()=>get('m',metinler),AY=()=>get('r',ayar),SII=()=>get('s',siir),HT=()=>get('x',hata),SS=()=>get('z',ses);
 const S=i=>L[i].s,ust=(t,t0,ad,o={})=>{const k=pop(t,t0);k&&pill(ad,W/2,300,{k,s:54,c:SR,...o})},dev=(t,t0,ad,s=150,c=BY,y=320)=>{const k=pop(t,t0);if(k){f(900,s);big(ad,W/2,y,Math.min(s,s*930/g.measureText(ad).width),c,1,k)}};
 // 0
-const gr=at(0,'içeride')-.45;add(0,()=>TE().s,t=>TE().upd(t,(.6*u(.05,at(0,'cevap')-.25,t)+.4*u(at(0,'cevap')-.25,at(0,'peki'),t)),ss(gr,E(0),t),u(0,E(0),t),cam),t=>t>gr&&dev(t,gr+.3,'İÇERİDE NE OLDU?',104,SR));
+const gr=at(0,'içeride')-.45;add(0,()=>TE().s,t=>TE().upd(t,(.6*u(.05,at(0,'cevap')-.25,t)+.4*u(at(0,'cevap')-.25,at(0,'peki'),t)),ss(gr,E(0),t),u(0,E(0),t),cam),t=>t>gr&&dev(t,gr+1.15,'İÇERİDE NE OLDU?',104,SR));
 // 1
 const sy=at(1,'çünkü')+.1;add(S(1),()=>PA().s,t=>PA().upd(t,ss(at(1,'parçalara')-.35,at(1,'böldü')+.35,t),ss(sy,at(1,'sayıları')+.4,t),u(S(1),E(1),t),cam),t=>{const b=at(1,'sayıları')-.1;t<b?ust(t,at(1,'parçalara')-.1,'1. PARÇALARA BÖL'):dev(t,b,'KELİME DEĞİL, SAYI',94,BZ)});
 // 2-3
