@@ -1,0 +1,8 @@
+node_modules/
+f/
+t/
+*.wav
+*.mp4
+*.otf
+ev.json
+mix.mp3
