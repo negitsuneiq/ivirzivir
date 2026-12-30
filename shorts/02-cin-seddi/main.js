@@ -22,7 +22,7 @@ const yag=at(3,'görevi');add(L[3].s,()=>DU().s,t=>DU().yagmur(t,ss(yag-.3,yag+.
 // 4 tekne
 const dok=at(4,'ustalar')+.1,kr=at(4,'lapası');add(L[4].s,()=>TE().s,t=>TE().upd(t,u(dok,kr,t),u(kr+.15,E(4)+.5,t),u(L[4].s,E(4),t),cam),t=>{const k2=pop(t,at(4,'yapışkan'));k2?pill('+ PİRİNÇ LAPASI',W/2,300,{k:k2,s:56,c:'#fff4d8'}):pill('KİREÇ',W/2,300,{k:pop(t,at(4,'kireç')),s:56,c:'#cfd6da'})});
 // 5 kristal
-add(L[5].s,()=>KR().s,t=>KR().upd(t,u(L[5].s-.2,at(5,'harcı'),t),u(at(5,'harcı')-.35,at(5,'sağlam'),t),u(L[5].s,E(5),t),cam),t=>{const k=pop(t,L[5].s+.15),k2=pop(t,at(5,'harcı')-.2);k&&pill('SADE KİREÇ',285,440,{k,s:42,c:'#a9c6e6'});k2&&pill('PİRİNÇLİ KİREÇ',790,440,{k:k2,s:42,c:'#ffc861'});k&&pill('TEMSİLİ, MİKROSKOPLA',W/2,1070,{s:30,c:'rgba(255,255,255,.35)',bg:'rgba(0,0,0,.35)'})});
+add(L[5].s,()=>KR().s,t=>KR().upd(t,u(L[5].s-.2,at(5,'harcı'),t),u(at(5,'harcı')-.35,at(5,'sağlam'),t),u(L[5].s,E(5),t),cam),t=>{const k=pop(t,L[5].s+.15),k2=pop(t,at(5,'harcı')-.2);k&&pill('SADE KİREÇ',285,440,{k,s:42,c:'#a9c6e6'});k2&&pill('PİRİNÇLİ KİREÇ',790,440,{k:k2,s:42,c:'#ffc861'});k&&pill('TEMSİLİ, MİKROSKOPLA',W/2,1310,{s:34,c:'rgba(255,255,255,.35)',bg:'rgba(0,0,0,.35)'})});
 // 6 gövde
 add(L[6].s,()=>DU().s,t=>DU().govde(t,u(L[6].s,E(6),t),cam),t=>{const k=pop(t,at(6,'dövülmüş'));k&&pill('2. KAT: DÖVÜLMÜŞ TOPRAK',W/2,330,{k,s:50,c:'#ffb067'})});
 // 7 kalıp
