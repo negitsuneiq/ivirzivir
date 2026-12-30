@@ -32,7 +32,7 @@ or(L[6].s,t=>OR().iki(t,u(L[6].s,E(6),t),cam),t=>{const k=pop(t,at(6,'iki'));k&&
 // 7 nefes
 const k1=at(7,'ağzına')-.55;add(L[7].s,()=>NE().s,t=>NE().upd(t,ss(L[7].s-.2,L[7].s+.7,t),ss(k1,at(7,'doldurmaktı')+.5,t),u(L[7].s,E(7),t),cam),t=>{const k=pop(t,at(7,'nefesinin')),k2=pop(t,at(7,'ağzına'));k2?pill('ÇÖZÜM: AĞZINDA KAR',W/2,300,{k:k2,s:54,c:BZ}):k&&big('1. BUHAR',W/2,320,140,KZ,1,k)});
 // 8 kar bulutu
-const a1=at(8,'ateş')+.1,sk=at(8,'bunun')-.05,a2=at(8,'sertleştirdi')+.35;add(L[8].s,()=>KB().s,t=>KB().upd(t,u(a1,sk+.5,t),ss(sk+.1,a2-.15,t),u(a2,E(8)+.6,t),u(L[8].s,E(8),t),cam),t=>{const k=pop(t,a1+.15),k2=pop(t,at(8,'sıkıştırıp')-.1);k2?pill('ÇÖZÜM: SIKIŞTIRILMIŞ KAR',W/2,300,{k:k2,s:50,c:BZ}):k&&big('2. KAR BULUTU',W/2,320,116,KZ,1,k)});
+const a1=at(8,'ateş')+.1,sk=at(8,'bunun')-.05,a2=at(8,'sertleştirdi')+.35;add(L[8].s,()=>KB().s,t=>KB().upd(t,u(a1,sk+.5,t),ss(sk-.05,a2-.1,t),u(a2,E(8)+.6,t),u(L[8].s,E(8),t),cam),t=>{const k=pop(t,a1+.15),k2=pop(t,at(8,'sıkıştırıp')-.1);k2?pill('ÇÖZÜM: SIKIŞTIRILMIŞ KAR',W/2,300,{k:k2,s:50,c:BZ}):k&&big('2. KAR BULUTU',W/2,320,116,KZ,1,k)});
 // 9 defter
 const gu=at(9,'günah')-.35;add(L[9].s,()=>DE().s,t=>DE().upd(t,u(L[9].s,gu,t),ss(gu-.4,E(9)-.3,t),u(L[9].s,E(9),t),cam),t=>{const k=pop(t,at(9,'beş')-.1),k2=pop(t,gu+.2);k2?big('“GÜNAH LİSTESİ”',W/2,310,104,KZ,1,k2):k&&big('≈ 500',W/2,320,180,BY,1,k)});
 // 10 yaralanma + söylenti
@@ -41,7 +41,7 @@ add(sy,()=>SO().s,t=>SO().upd(t,u(sy,E(10)-.2,t),u(sy,E(10),t),cam),t=>{const k=
 // 11 uyanış
 const br=at(11,'barış')-.3;add(L[11].s,()=>UY().s,t=>UY().upd(t,ss(L[11].s+.2,at(11,'açtı')+.5,t),u(br-.4,E(11)+.3,t),u(L[11].s,E(11),t),cam),t=>{const k=pop(t,at(11,'hafta')-.1),k2=pop(t,br+.2);k2?big('BARIŞ',W/2,320,190,SR,1,k2):k&&pill('13 MART 1940',W/2,300,{k,s:58,c:BY})});
 // 12 son
-const son=L[12].s;add(son,()=>CI().s,t=>CI().upd(t,u(son,DUR,t),cam),t=>{const k=pop(t,at(12,'doksan')-.1),k2=pop(t,son+.3);k?big('96 YIL',W/2,300,180,SR,1,k):k2&&pill('ÇİFTLİĞİNE DÖNDÜ',W/2,300,{k:k2,s:54,c:BY})});
+const son=L[12].s;add(son,()=>CI().s,t=>CI().upd(t,u(son,DUR,t),cam),t=>{const k=pop(t,at(12,'doksan')-.1),k2=pop(t,son+.3);k?(big('96 YAŞINA',W/2,250,140,SR,1,k),big('KADAR YAŞADI',W/2,390,110,'#fff',1,k)):k2&&pill('ÇİFTLİĞİNE DÖNDÜ',W/2,300,{k:k2,s:54,c:BY})});
 function okcu(a,b){const n=Math.atan2(b[1]-a[1],b[0]-a[0]);g.save();g.strokeStyle=g.fillStyle='#ffd23f';g.lineWidth=9;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();for(const [p,d] of[[a,Math.PI],[b,0]]){g.save();g.translate(...p);g.rotate(n+d);g.beginPath();g.moveTo(8,0);g.lineTo(-26,-19);g.lineTo(-26,19);g.fill();g.restore()}g.restore()}
 const EV={sok,ordu:L[1].s,ciftci:L[2].s,soguk:L[3].s,flas:fl,bas:L[4].s,nisan:L[5].s,gorunmez:gz,iki:L[6].s,nefes:L[7].s,kar1:k1,atis1:a1,sikistir:sk,atis2:a2,defter:L[9].s,gunah:gu,vurul:L[10].s,soylenti:sy,uyanis:L[11].s,baris:br,son};
 const pr=(v)=>{const p=v.clone().project(cam);return [(p.x*.5+.5)*W,(-p.y*.5+.5)*H]};
