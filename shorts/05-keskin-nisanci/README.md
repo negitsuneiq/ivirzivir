@@ -16,3 +16,5 @@
 - Defterdeki çizgiler, köy ve hastane canlandırmadır.
 
 Fikir bir Instagram videosundan geldi; metin, görüntü, ses ve müzik baştan üretildi.
+
+`begen.js`: 10. saniyede çıkan hareketli beğeni hatırlatması. Yeni videolarda dosyayı kopyala, `main.js` içinde altyazıdan sonra `begen(g,t)` çağır.

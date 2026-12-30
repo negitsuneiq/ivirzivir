@@ -1,4 +1,4 @@
-import {THREE,clamp,lerp,ss,eo,V} from './lib.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {orman} from './orman.js';import {durbunsuz,cam as mercek,nisangah,nefes,karBulut} from './detay.js';import {defter,soylenti,uyanis,ciftlik} from './ic.js';
+import {begen} from './begen.js';import {THREE,clamp,lerp,ss,eo,V} from './lib.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {orman} from './orman.js';import {durbunsuz,cam as mercek,nisangah,nefes,karBulut} from './detay.js';import {defter,soylenti,uyanis,ciftlik} from './ic.js';
 const q=new URLSearchParams(location.search),SC=+(q.get('sc')||1),W=1080,H=1920;
 const T=await (await fetch('timing.json')).json(),L=T.L.map(l=>({...l,w:l.w.map(w=>[w[0].replace('Heyhe','Häyhä'),w[1],w[2]])})),DUR=T.dur;
 const re=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});re.setPixelRatio(1);re.setSize(W*SC,H*SC,false);re.shadowMap.enabled=true;re.shadowMap.type=THREE.PCFSoftShadowMap;re.toneMapping=THREE.ACESFilmicToneMapping;re.toneMappingExposure=1.12;
@@ -61,6 +61,6 @@ window.DUR=DUR;window.SHOTS=sh.map(x=>x.t0);window.EV={...EV,L:L.map(l=>l.s),E:L
 window.PRE=1;window.frame=(t,fmt='image/jpeg')=>{let i=0;while(i+1<sh.length&&t>=sh[i+1].t0)i++;const c=sh[i];
  const draw=(o,k,a)=>{o.up(t);cam.updateProjectionMatrix();cam.updateMatrixWorld();re.render(o.sc(),cam);g.globalAlpha=a;const w=W*k,h=H*k;g.imageSmoothingQuality='high';g.drawImage(re.domElement,(W-w)/2,(H-h)/2,w,h);g.globalAlpha=1};
  const x=(t-c.t0)/XF;if(i>0&&x<1){draw(sh[i-1],1+.12*x,1);draw(c,1.12-.12*eo(0,1,x),clamp(x*1.15))}else draw(c,1,1);
- g.fillStyle=vg;g.fillRect(0,0,W,H);c.hud(t);caption(t);
+ g.fillStyle=vg;g.fillRect(0,0,W,H);c.hud(t);caption(t);begen(g,t);
  g.save();g.globalAlpha=.0;g.restore();return cv.toDataURL(fmt,.94)};
 window.ready=true;
