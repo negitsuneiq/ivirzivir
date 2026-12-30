@@ -11,7 +11,7 @@ add(S(2),()=>VA().s,t=>VA().gol(t,u(S(2),E(2),t),cam),t=>dev(t,at(2,'neden')-.1,
 // 3 kalkan
 add(S(3),()=>VA().s,t=>VA().kalkan(t,ss(S(3)+.1,at(3,'kalkan')+.1,t),u(S(3),E(3),t),cam),t=>dev(t,at(3,'betondan')-.1,'BETON KALKAN',124,SR));
 // 4 çökme
-const ct=at(4,'çatlar')-.35;add(S(4),()=>CO().s,t=>CO().upd(t,ss(S(4)+.5,at(4,'altı')+.5,t),ss(ct,ct+.55,t),u(S(4),E(4),t),cam),t=>{t<ct?ust(t,at(4,'yerine')-.1,'TAŞLAR ÇÖKERSE…',{c:BY}):dev(t,ct+.1,'KIRILIR',160,KZ)});
+const ct=at(4,'çatlar')-.35;add(S(4),()=>CO().s,t=>CO().upd(t,ss(S(4)+.5,at(4,'altı')+.5,t),ss(ct,ct+.55,t),u(S(4),E(4),t),cam),t=>{t<ct?ust(t,at(4,'yerine')-.1,'TAŞLAR ÇÖKERSE…',{c:BY}):dev(t,ct+.1,'ÇATLAR',160,KZ)});
 // 5 silindir
 add(S(5),()=>SI().s,t=>SI().upd(t,u(S(5),E(5),t),cam),t=>ust(t,at(5,'kat')-.1,'1. ÖNCE TAŞI SIKIŞTIR'));
 // 6 şerit
