@@ -13,3 +13,5 @@
 Kaynaklar: [energy.gov, vantilatörler](https://www.energy.gov/energysaver/fans-cooling), [energy.gov, doğal havalandırma](https://bsesc.energy.gov/energy-basics/natural-ventilation-and-cooling), [mesafe ölçümü tartışması](https://bbs.boingboing.net/t/the-best-place-to-put-a-fan/200674).
 
 Fikir bir Instagram videosundan geldi; metin, görüntü, ses ve müzik baştan üretildi.
+
+Beğeni işareti son videoya `begeni-isareti` skill'i ile eklendi (`ekle.sh`), `main.js` içinde yok.
