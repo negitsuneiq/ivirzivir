@@ -22,6 +22,10 @@ Bu depo, Türkçe YouTube Shorts kanalı "Meraklı Öğreticiniz"in videoların�
 7. **Teslim:** mp4 + kapak + başlık + açıklama + hashtag + etiketler birlikte, sohbete dosya olarak. Yüklerken yapay zekâ sorusuna "Evet" denmesini hatırlat.
 8. **Kayıt:** Kaynaklar, `ses/el.mp3`, kapak ve README depoya; mp4 ve kareler depoya girmez.
 
+## Her video farklı olsun
+
+Yeni videoya başlamadan önce son 3 videonun **anlatım, açılış, süre, görsel ve final** türüne bak ([shorts/VIDEOLAR.md](shorts/VIDEOLAR.md), "Biçim karşılaştırması"). Yenisinde bunlardan **en az ikisi** farklı olsun. Senaryo kalıbını tekrar kullanma.
+
 ## Konu ve yayın
 
 - "Görmediğimiz dev bir şey bozulursa ne olur?" türü konular denenmeye değer: kopan internet kablosu ilk günlerin en çok izleneniydi (tek örnek, kesin kural değil).

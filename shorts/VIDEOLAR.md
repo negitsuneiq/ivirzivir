@@ -14,6 +14,17 @@ Her teslimde ve yayın haberinde güncellenir. Son güncelleme: 31 Aralık 2026.
 
 İşaretler: 03, 05, 06'da abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
 
+## Biçim karşılaştırması
+
+Yeni video yazılmadan önce son 3 satıra bakılır, en az iki sütunda farklı bir tür seçilir. Her teslimde yeni satır eklenir.
+
+| No | Anlatım | Açılış | Süre | Görsel | Final |
+|---|---|---|---|---|---|
+| 03 | Yanlış bilineni düzeltme, sonra ev tüyosu | Şaşırtıcı iddia | 50 sn | Ev içi, yakın çekim | Denemeye ve yoruma çağrı |
+| 05 | Bir kişinin hikâyesi, zaman sırasıyla | Şaşırtıcı bilgi | 72 sn | Karlı orman, karakter | Hikâyenin sakin sonu |
+| 06 | Sorun ve çözüm, mühendislik | İzleyiciye meydan okuyan soru | 70 sn | Dış manzara, kesit | Tek cümlelik özet |
+| 07 | Adım adım, "içeride ne oluyor" | İzleyicinin yaşadığı an, sonra soru | 78 sn | Soyut: telefon, harita, sayılar | Ters köşe (sesi yapay zekâ okudu) |
+
 ## Sıradaki fikirler
 
 Önerildi, onaylanmadı: "Asansörün halatı koparsa ne olur?" (kirpi maskotuyla ilk deneme), uçağın motoru havada durursa, şehrin elektriği bir anda kesilirse, Ayasofya'nın kubbesi.

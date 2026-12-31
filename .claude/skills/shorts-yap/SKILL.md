@@ -23,11 +23,12 @@ Instagram bazen ilk denemede vermez, 2-3 kez dene. Fikri al; kendine has sahnele
 
 ## 2. Araştır ve metni yaz
 
+- Önce `shorts/VIDEOLAR.md` içindeki "Biçim karşılaştırması"nın son 3 satırına bak. Anlatım, açılış, süre, görsel ve finalden en az ikisi üçünden de farklı olsun; seçimini yazmadan önce belirle. Eski senaryonun iskeletini kullanma.
 - Her sayı için kaynak aç. Yalnız özet ya da arama sonucu gördüysen README'ye öyle yaz.
-- 10-15 satır, yaklaşık 130-170 kelime = 55-75 sn. Her satır bir sahne.
-- İlk satır kanca: soru ya da şaşırtıcı iddia. Ortada yeni sorular, sonda kısa bir özet ya da ters köşe.
+- Yaklaşık 2,3 kelime = 1 sn (60 sn için 140 kelime). Süre konuya göre değişsin, 90 sn'yi geçmesin. Her satır bir sahne.
+- İlk satır kanca olsun ama türü değişsin: soru, iddia, olayın tam ortası, bir an, bir karşılaştırma. Final de değişsin: özet, ters köşe, hikâye sonu, çağrı, açık soru.
 - Kısa, konuşur gibi cümleler. Sayılar yazıyla ("bin yüz tonluk"), kısaltma yok.
-- Örnekler: `shorts/06-baraj/metin.txt`, `shorts/07-yapay-zeka/metin.txt`.
+- Dil ve cümle uzunluğu örneği (kalıp olarak değil): `shorts/06-baraj/metin.txt`, `shorts/07-yapay-zeka/metin.txt`.
 
 Sonra `$A/yeni.sh NN-ad` ve metni `$D/metin.txt` içine koy.
 
@@ -81,7 +82,7 @@ En etkileyici, tek konulu kareyi seç. En çok 2+2 kelime, telefonda küçükken
 
 1. SendUserFile ile mp4 ve kapak. Altına başlık (merak uyandırır, cevabı vermez, 60 karakterden kısa), 1-2 cümle açıklama, 4-5 hashtag (`#shorts` dahil), 6-8 etiket. Bilinen kusurları söyle.
 2. `$D/README.md`: süre, dosyalar, doğruluk notları, kaynaklar.
-3. `shorts/VIDEOLAR.md` satırı ve başlık bölümü.
+3. `shorts/VIDEOLAR.md`: liste satırı, biçim karşılaştırması satırı ve başlık bölümü.
 4. Commit ve push. Oturum kapanınca mp4 kaybolur; kanal sahibine indirmesini hatırlat.
 
 ## Eski bir videoyu düzeltmek
