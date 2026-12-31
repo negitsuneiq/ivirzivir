@@ -11,8 +11,9 @@ Her teslimde ve yayın haberinde güncellenir. Son güncelleme: 31 Aralık 2026.
 | 05 | [Dürbünsüz keskin nişancı](05-keskin-nisanci/README.md) | 72 sn | Fatih | Hazır, 31 Aralık 16.00'da yayınlanması planlandı | [var](05-keskin-nisanci/kapak.jpg) |
 | 06 | [Ilısu Barajı'nın içi](06-baraj/README.md) | 70 sn | Fatih | Hazır, 1 Ocak 2027 için önerildi | [var](06-baraj/kapak.jpg) |
 | 07 | [Yapay zekâ nasıl cevap veriyor](07-yapay-zeka/README.md) | 78 sn | Fatih | Yayında. 31 Aralık'ta 857 izlenme (4,5 saat) | [var](07-yapay-zeka/kapak.jpg) |
+| 08 | [Kontrollü yıkım](08-kontrollu-yikim/README.md) | 77 sn | Fatih | Hazır (31 Aralık). Sonunda 28 Aralık Esenyurt haberi var, bekletilirse eskir | [var](08-kontrollu-yikim/kapak.jpg) |
 
-İşaretler: 03, 05, 06'da abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
+İşaretler: 03, 05, 06, 08'de abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
 
 ## Biçim karşılaştırması
 
@@ -24,6 +25,7 @@ Yeni video yazılmadan önce son 3 satıra bakılır, en az iki sütunda farklı
 | 05 | Bir kişinin hikâyesi, zaman sırasıyla | Şaşırtıcı bilgi | 72 sn | Karlı orman, karakter | Hikâyenin sakin sonu |
 | 06 | Sorun ve çözüm, mühendislik | İzleyiciye meydan okuyan soru | 70 sn | Dış manzara, kesit | Tek cümlelik özet |
 | 07 | Adım adım, "içeride ne oluyor" | İzleyicinin yaşadığı an, sonra soru | 78 sn | Soyut: telefon, harita, sayılar | Ters köşe (sesi yapay zekâ okudu) |
+| 08 | Olayı gösterip geri sarma, sonra güncel haber | Gerçek fotoğraflar, olayın ortası | 77 sn | Gerçek fotoğraf + çöken bina animasyonu | Güncel haber ve tek cümlelik ders |
 
 ## Sıradaki fikirler
 
@@ -71,3 +73,9 @@ Yayınlanan başlık, önerilenden farklı olabilir.
 - **Açıklama:** Soruyu yazdın, cevap saniyeler içinde geldi. Peki içeride ne oldu? Sayılar ve yüzdeler örnektir.
 - **Hashtag:** #shorts #yapayzeka #teknoloji #bilim #chatgpt
 - **Etiketler:** yapay zeka nasıl çalışır, yapay zeka, chatgpt nasıl çalışır, dil modeli, teknoloji, bilim, ilginç bilgiler
+
+### 08 Kontrollü yıkım
+- **Başlık:** Bu Bina 12 Saniyede Nasıl Yok Oldu?
+- **Açıklama:** 16 katlı bir bina nasıl olur da saniyeler içinde iner? Onu asıl yıkan patlayıcı değil. Videonun sonunda Esenyurt'ta E-5'e devrilen bina var. Esenyurt görüntüleri temsilîdir. Fotoğraflar: City of Columbus, Ebenap (CC0), ABD Enerji Bakanlığı, Tydence Davis (CC BY 2.0, kırpıldı: https://creativecommons.org/licenses/by/2.0/). Kaynaklar: WHYY, Milliyet, Habertürk.
+- **Hashtag:** #shorts #kontrollüyıkım #mühendislik #esenyurt #nasılyapılır
+- **Etiketler:** kontrollü yıkım, bina yıkımı, bina patlatma, esenyurt bina, e5 bina devrildi, mühendislik, nasıl yapılır, ilginç bilgiler

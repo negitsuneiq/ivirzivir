@@ -1,0 +1,30 @@
+// Boşaltılmış kat: kolonda delik açma, patlayıcı yerleştirme (genel gösterim), sarma.
+import {THREE,seed,rnd,clamp,lerp,ss,eo,cv,tex,V,std,mesh,glow,puff,Tube} from './lib.js';import {betonTex} from './bina.js';
+export function kolon(env){const s=new THREE.Scene();s.environment=env;s.environmentIntensity=.28;s.background=new THREE.Color(0xc9d6df);s.fog=new THREE.Fog(0xc9d0d2,14,44);
+ const bt=(u,v)=>{const t=betonTex([112,108,102],[180,175,166]);t.repeat.set(u,v);return t},BM={},B=(u=1,v=1)=>BM[u+'|'+v]||(BM[u+'|'+v]=std(0xffffff,.93,0,{map:bt(u,v),bumpMap:bt(u*2,v*2),bumpScale:2}));
+ const g=new THREE.DirectionalLight(0xffdcae,4);g.position.set(-9,5,7);g.castShadow=true;g.shadow.mapSize.set(2048,2048);const c=g.shadow.camera;c.left=c.bottom=-12;c.right=c.top=12;c.far=50;g.shadow.bias=-.0005;g.shadow.normalBias=.03;s.add(g,g.target);s.add(new THREE.HemisphereLight(0xcfe3f5,0x6b5a48,1.15));
+ mesh(new THREE.BoxGeometry(44,.3,40),B(9,8),[0,-.15,-8],s);mesh(new THREE.BoxGeometry(44,.35,40),B(9,8),[0,3.5,-8],s);
+ for(let i=-3;i<=3;i++)for(let k=0;k<5;k++)if(i||k)mesh(new THREE.BoxGeometry(.62,3.4,.62),B(.5,2),[i*3.6,1.7,-k*4.6],s);for(let k=0;k<5;k++)mesh(new THREE.BoxGeometry(44,.42,.4),B(9,.2),[0,3.2,-k*4.6],s);
+ seed(8);for(let i=0;i<90;i++){const r=.03+rnd()*.13,m=mesh(new THREE.DodecahedronGeometry(r,0),B(.3,.3),[(rnd()-.5)*9,r*.5,-3+rnd()*6],s);m.rotation.set(rnd()*6,rnd()*6,0)}
+ const K=mesh(new THREE.BoxGeometry(.7,3.4,.7),B(.6,2.4),[0,1.7,0],s);
+ const Y=[.75,1.2,1.65,2.1],hz=.352,dl=Y.map(y=>{const q=new THREE.Group();q.position.set(0,y,hz);const d=mesh(new THREE.CircleGeometry(.052,28),new THREE.MeshBasicMaterial({color:0x0c0a09}),[0,0,.002],q);d.castShadow=false;const r=mesh(new THREE.TorusGeometry(.056,.012,8,28),std(0x8d857a,1),[0,0,0],q);s.add(q);return q});
+ // delici
+ const M=new THREE.Group(),sr=std(0xf0a51e,.4,.2),kr=std(0x23282d,.5,.3),me=std(0xc9d0d6,.25,.95);s.add(M);const gv=mesh(new THREE.CylinderGeometry(.13,.15,.5,24).rotateX(Math.PI/2),sr,[0,0,1.02],M);mesh(new THREE.CylinderGeometry(.09,.12,.16,20).rotateX(Math.PI/2),kr,[0,0,.7],M);mesh(new THREE.BoxGeometry(.12,.34,.14),kr,[0,-.24,1.12],M);mesh(new THREE.TorusGeometry(.13,.028,8,22,Math.PI),kr,[0,.12,1.12],M).rotation.y=Math.PI/2;
+ const uc=new THREE.Group();M.add(uc);mesh(new THREE.CylinderGeometry(.036,.036,.66,14).rotateX(Math.PI/2),me,[0,0,.33],uc);for(let i=0;i<9;i++){const a=mesh(new THREE.TorusGeometry(.04,.008,6,18),me,[0,0,.06+i*.065],uc);a.rotation.set(.45,0,0)}
+ const ayak=mesh(new THREE.CylinderGeometry(.035,.035,1,12),me,[0,0,0],s),ayt=mesh(new THREE.CylinderGeometry(.34,.4,.07,24),kr,[0,.04,1.1],s);
+ const tz=[...Array(16)].map((_,i)=>puff(0xd6cdbf,.3,s));
+ const cu=Y.map(y=>{const q=new THREE.Group();mesh(new THREE.CylinderGeometry(.044,.044,.36,20).rotateX(Math.PI/2),std(0xd9563a,.6),[0,0,0],q);mesh(new THREE.CylinderGeometry(.045,.045,.05,20).rotateX(Math.PI/2),std(0xf1e4c4,.7),[0,0,.17],q);s.add(q);return q});
+ const te=Y.map((y,i)=>{const t=new Tube(.011,std(i%2?0x2f8fe0:0xf2d021,.5),s,40,6);t.set([V(0,y,.36),V(.1,y-.02,.5),V(.3,y-.12,.5),V(.44+.02*i,y*.62,.45),V(.46+.02*i,.3,.42),V(.7+.03*i,.03,.6),V(1.6,.03,1.0+.05*i)]);return t.m});
+ const is=Y.map(y=>{const q=glow(0xff5a2a,.5,s);q.position.set(0,y,.42);return q});
+ // sargı: keçe örtü + tel
+ const keT=tex(cv(256,256,g=>{g.fillStyle='#4f6b5c';g.fillRect(0,0,256,256);for(let i=0;i<256;i+=4){g.fillStyle=i%8?'rgba(0,0,0,.16)':'rgba(255,255,255,.09)';g.fillRect(0,i,256,2);g.fillRect(i,0,2,256)}}),true,[5,4]);
+ const sg=new THREE.Group();s.add(sg);const kt=[...Array(9)].map((_,i)=>{const w=.8+(i%2)*.03,m=mesh(new THREE.BoxGeometry(w,.33,w,1,1,1),std(i%2?0xffffff:0xe2e8dc,.98,0,{map:keT}),[0,.46+i*.27,0],sg);m.rotation.y=(i%2?1:-1)*.012;return m});
+ const tl=tex(cv(128,128,g=>{g.clearRect(0,0,128,128);g.strokeStyle='#dfe6ea';g.lineWidth=7;for(const d of[-128,0,128]){g.beginPath();g.moveTo(d,0);g.lineTo(d+128,128);g.moveTo(d+128,0);g.lineTo(d,128);g.stroke()}}),true,[7,18]);const tel=mesh(new THREE.BoxGeometry(.9,2.6,.9),new THREE.MeshStandardMaterial({map:tl,transparent:true,alphaTest:.3,roughness:.3,metalness:.7,side:THREE.DoubleSide}),[0,1.55,0],sg);const ku=[.7,1.5,2.35].map(y=>{const q=new THREE.Group();for(const[x,z,r]of[[0,.47,0],[0,-.47,0],[.47,0,1],[-.47,0,1]]){const e=mesh(new THREE.BoxGeometry(.97,.07,.02),std(0xe8a020,.5,.3),[x,0,z],q);e.rotation.y=r*Math.PI/2}q.position.y=y;sg.add(q);return q});
+ const kam=(cam,k,a,b,d,e,y0,y1,by,fov=46)=>{const A=lerp(a,b,k),D=lerp(d,e,k);cam.fov=fov;cam.position.set(Math.sin(A)*D,lerp(y0,y1,k),Math.cos(A)*D);cam.lookAt(V(0,by,0))};
+ return {s,upd(t,del,koy,sar,k,cam,yakin=0){ // del 0..1 dört delik sırayla, koy 0..1 dört patlayıcı, sar 0..1 sargı
+  const q=clamp(del)*4,i=Math.min(3,Math.floor(q)),f=clamp(q-i);M.visible=ayak.visible=ayt.visible=del>0&&del<1;const y=lerp(Y[i],Y[Math.min(3,i+1)],ss(.86,1,f)),ic=ss(.1,.62,f)*(1-ss(.68,.86,f));M.position.set(Math.sin(t*61)*.004*ic,y+Math.sin(t*73)*.004*ic,.42-ic*.42);uc.rotation.z=t*26;ayak.position.set(0,y/2-.1,1.1);ayak.scale.y=Math.max(.1,y-.2);
+  dl.forEach((d,j)=>{d.visible=q>j+.2;d.scale.setScalar(clamp((q-j-.2)*5))});
+  tz.forEach((p,j)=>{const l=(t*1.5+j/16)%1,a=ic>.12&&M.visible;p.visible=a;if(!a)return;p.position.set((j%5-2)*.06*l*2,y-.5*l*l-.02,.4+l*.35);p.scale.setScalar(.12+l*.5);p.material.opacity=.7*(1-l)*ic});
+  cu.forEach((c,j)=>{const a=clamp(koy*4-j);c.visible=a>0;c.position.set(0,Y[j],lerp(1.15,.26,ss(0,.85,a)));te[j].visible=a>.9;is[j].visible=a>.95&&sar<=0;is[j].material.opacity=.45+.3*Math.sin(t*6-j)});
+  sg.visible=sar>0;const w=sar*10;kt.forEach((m,j)=>{const a=clamp(w-j*.8);m.visible=a>0;m.scale.set(lerp(1.5,1,eo(0,1,a)),1,lerp(1.5,1,eo(0,1,a)));m.rotation.y=(1-eo(0,1,a))*1.6+(j%2?.012:-.012)});tel.visible=w>7.9;tel.scale.y=clamp((w-7.9)/1.2)+.001;tel.position.y=.25+1.3*tel.scale.y;ku.forEach((m,j)=>m.visible=w>9+j*.25);
+  if(yakin)kam(cam,k,.5,.3,3.3,2.7,1.75,1.7,1.12,44);else if(sar>0)kam(cam,k,-.55,.15,5.3,4.7,1.9,1.7,.95);else{kam(cam,k,1.12,.9,5.2,4.7,1.75,1.7,1.0);cam.lookAt(V(0,1.0,.55))}}}}
