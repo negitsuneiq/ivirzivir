@@ -17,6 +17,6 @@
 
 Fikir bir Instagram videosundan geldi; metin, görüntü, ses ve müzik baştan üretildi.
 
-`begen.js`: 10. saniyede çıkan hareketli beğeni hatırlatması. Yeni videolarda dosyayı kopyala, `main.js` içinde altyazıdan sonra `begen(g,t)` çağır.
+`begen.js`: 8. saniyede "Abone ol", 10. saniyede "Beğenmeyi unutma" hatırlatması. Yeni videolarda dosyayı kopyala, `main.js` içinde altyazıdan sonra `begen(g,t)` çağır.
 
 Ses sonradan kanalın sesiyle (Fatih Yıldırım) yenilendi, bkz. [araclar](../araclar/README.md). `tts.py`, `clip.py`, `timing.py` ve `ses/` ilk sürüme aittir.

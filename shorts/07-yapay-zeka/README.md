@@ -12,3 +12,5 @@
 - Eğitim anlatımı sadeleştirildi; insan geri bildirimiyle yapılan ek eğitim aşaması anlatılmıyor.
 
 Fikir kanal sahibinin; metin, görüntü ve müzik baştan üretildi.
+
+Not: Yayınlanan yapay zekâ videosu "Abone ol" işareti eklenmeden önce çıktı; `begen.js` sonradan güncellendi.

@@ -14,6 +14,6 @@ Kaynaklar: [energy.gov, vantilatörler](https://www.energy.gov/energysaver/fans-
 
 Fikir bir Instagram videosundan geldi; metin, görüntü, ses ve müzik baştan üretildi.
 
-Beğeni işareti `main.js` içinde (`begen.js`).
+Abone (8. sn) ve beğeni (10. sn) işareti `main.js` içinde (`begen.js`).
 
 Ses sonradan kanalın sesiyle (Fatih Yıldırım) yenilendi, bkz. [araclar](../araclar/README.md). `tts.py`, `clip.py`, `timing.py` ve `ses/` ilk sürüme aittir.
