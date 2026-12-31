@@ -83,7 +83,7 @@ En etkileyici, tek konulu kareyi seç. En çok 2+2 kelime, telefonda küçükken
 1. SendUserFile ile mp4 ve kapak. Altına başlık (merak uyandırır, cevabı vermez, 60 karakterden kısa), 1-2 cümle açıklama, 4-5 hashtag (`#shorts` dahil), 6-8 etiket. Bilinen kusurları söyle.
 2. `$D/README.md`: süre, dosyalar, doğruluk notları, kaynaklar.
 3. `shorts/VIDEOLAR.md`: liste satırı, biçim karşılaştırması satırı ve başlık bölümü.
-4. Commit ve push. Oturum kapanınca mp4 kaybolur; kanal sahibine indirmesini hatırlat.
+4. Commit ve push. Sonra ana dala aktar (kanal sahibinin kalıcı isteği): `B=$(gh api repos/{owner}/{repo} -q .default_branch)`, `git fetch origin $B`, `git merge --no-edit FETCH_HEAD`, `git push origin HEAD:$B`. Zorla gönderme (force) yok; çakışma olursa kanal sahibine söyle. Oturum kapanınca mp4 kaybolur; kanal sahibine indirmesini hatırlat.
 
 ## Eski bir videoyu düzeltmek
 

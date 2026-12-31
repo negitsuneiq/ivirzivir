@@ -21,6 +21,7 @@ Bu depo, Türkçe YouTube Shorts kanalı "Meraklı Öğreticiniz"in videoların�
 6. **Uygunluk:** Kan, ceset, vurulan insan, gerçek kişi yüzü yok. Sağlık konusunda tedavi iddiası yok, kaynak açıklamaya yazılır.
 7. **Teslim:** mp4 + kapak + başlık + açıklama + hashtag + etiketler birlikte, sohbete dosya olarak. Yüklerken yapay zekâ sorusuna "Evet" denmesini hatırlat.
 8. **Kayıt:** Kaynaklar, `ses/el.mp3`, kapak ve README depoya; mp4 ve kareler depoya girmez.
+9. **Ana dala aktarma:** Kanal sahibi, her video bitince işin ana dala aktarılmasını istedi (31 Aralık 2026). Yeni sohbetler oradan başlar.
 
 ## Her video farklı olsun
 
