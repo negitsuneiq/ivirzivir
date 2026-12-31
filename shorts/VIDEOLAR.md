@@ -1,0 +1,62 @@
+# Video listesi
+
+Her teslimde ve yayın haberinde güncellenir. Son güncelleme: 31 Aralık 2026. Depo herkese açık olduğu için yalnız YouTube'da zaten görünen izlenmeler yazılır.
+
+| No | Video | Süre | Ses | Durum | Kapak |
+|---|---|---|---|---|---|
+| 01 | [Kopan internet kablosu](01-internet-kablosu/README.md) | 58 sn | eski | Yayında. 31 Aralık'ta yaklaşık 24 bin izlenme (28 saat) | [var](01-internet-kablosu/kapak.jpg) |
+| 02 | [Çin Seddi'nin içi](02-cin-seddi/README.md) | 57 sn | eski | Kanal sahibi paylaşıldığını söyledi (30 Aralık); 31 Aralık'taki ekran görüntüsünde görünmüyordu | yok |
+| 03 | [Vantilatör odanı soğutmaz](03-vantilator/README.md) | 50 sn | Fatih | Hazır, **yaza bekliyor**. Sonunda "BU YAZ DENE!" yazıyor | [var](03-vantilator/kapak.jpg) |
+| 04 | [Bacağını sallama diyenlere](04-bacak-sallama/README.md) | 47 sn | eski | Yayında. 31 Aralık'ta yaklaşık 2,5 bin izlenme (20 saat) | [var](04-bacak-sallama/kapak.jpg) |
+| 05 | [Dürbünsüz keskin nişancı](05-keskin-nisanci/README.md) | 72 sn | Fatih | Hazır, 31 Aralık 16.00'da yayınlanması planlandı | [var](05-keskin-nisanci/kapak.jpg) |
+| 06 | [Ilısu Barajı'nın içi](06-baraj/README.md) | 70 sn | Fatih | Hazır, 1 Ocak 2027 için önerildi | [var](06-baraj/kapak.jpg) |
+| 07 | [Yapay zekâ nasıl cevap veriyor](07-yapay-zeka/README.md) | 78 sn | Fatih | Yayında. 31 Aralık'ta 857 izlenme (4,5 saat) | [var](07-yapay-zeka/kapak.jpg) |
+
+İşaretler: 03, 05, 06'da abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
+
+## Sıradaki fikirler
+
+Önerildi, onaylanmadı: "Asansörün halatı koparsa ne olur?" (kirpi maskotuyla ilk deneme), uçağın motoru havada durursa, şehrin elektriği bir anda kesilirse, Ayasofya'nın kubbesi.
+
+## Yayın metinleri
+
+Yayınlanan başlık, önerilenden farklı olabilir.
+
+### 01 Kopan internet kablosu
+- **Başlık:** Okyanusun Dibinde İnternet Kablosu Koparsa Ne Olur?
+- **Açıklama:** 4 kilometre derinde kopan bir internet kablosu nasıl bulunur, nasıl tamir edilir? Dünyada yılda yaklaşık 200 kez oluyor. Sırada neyi tamir edelim? Kaynaklar: TeleGeography, ICPC, Hackaday.
+- **Hashtag:** #internet #mühendislik #nasılyapılır
+
+### 02 Çin Seddi
+- **Başlık:** Çin Seddi'ni Ortadan Kesersen Ne Çıkar?
+- **Açıklama:** Çin Seddi'nin birçok bölümünün içi taş değil, toprak. Bazı yerlerde harcında pirinç bile var. Sırada neyi ortadan keselim?
+- **Hashtag:** #çinseddi #tarih #mühendislik
+
+### 03 Vantilatör
+- **Başlık:** Vantilatör Odanı Soğutmaz! Doğrusu Bu
+- **Açıklama:** Vantilatörü sokağa çevir, karşı camı aç. Yalnızca dışarısı içeriden serinken işe yarar.
+- **Hashtag:** #shorts #vantilatör #püfnoktası #serinleme #bilim
+- **Etiketler:** vantilatör, oda nasıl serinler, sıcak hava, klimasız serinleme, püf noktası, ev bilgileri
+
+### 04 Bacak sallama
+- **Başlık:** Bacağını Sallama Diyenlere Bunu İzlet
+- **Açıklama:** Kaynak: Morishima ve ark., 2016. Bilgilendirme amaçlıdır.
+- **Hashtag:** #bilim #sağlık #vücut
+
+### 05 Keskin nişancı
+- **Başlık:** En Ünlü Keskin Nişancı Neden Dürbün Kullanmadı?
+- **Açıklama:** Simo Häyhä'nın eksi 40 derecede görünmez kalma yöntemleri. Görüntüler canlandırmadır.
+- **Hashtag:** #shorts #tarih #simohayha #kışsavaşı #ilginçbilgiler
+- **Etiketler:** simo hayha, beyaz ölüm, keskin nişancı, kış savaşı, finlandiya, tarih, ilginç bilgiler
+
+### 06 Ilısu Barajı
+- **Başlık:** Bu Barajın İçi Taş Dolu! Su Neden Akıp Gitmiyor?
+- **Açıklama:** Ilısu Barajı'nın içi milyonlarca ton taş. Peki koca gölü ne tutuyor? Görüntüler temsilîdir.
+- **Hashtag:** #shorts #baraj #mühendislik #hasankeyf #ılısubarajı
+- **Etiketler:** ılısu barajı, baraj nasıl yapılır, hasankeyf, zeynel bey türbesi, dicle nehri, mühendislik, nasıl çalışır, bilgi
+
+### 07 Yapay zekâ
+- **Başlık:** Yapay Zekâ Sana Nasıl Cevap Veriyor?
+- **Açıklama:** Soruyu yazdın, cevap saniyeler içinde geldi. Peki içeride ne oldu? Sayılar ve yüzdeler örnektir.
+- **Hashtag:** #shorts #yapayzeka #teknoloji #bilim #chatgpt
+- **Etiketler:** yapay zeka nasıl çalışır, yapay zeka, chatgpt nasıl çalışır, dil modeli, teknoloji, bilim, ilginç bilgiler

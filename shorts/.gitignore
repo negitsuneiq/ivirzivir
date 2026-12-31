@@ -1,0 +1,10 @@
+.ortam/
+node_modules
+f/
+t/
+*.wav
+*.mp4
+font*.otf
+ev.json
+son.jpg
+*.out

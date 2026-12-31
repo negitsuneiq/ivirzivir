@@ -1,0 +1,15 @@
+[curious] Yapay zekâya bir soru yazdın. Cevap saniyeler içinde geldi. Peki o arada, içeride ne oldu?
+[energetic] Önce sorunu parçalara böldü. Çünkü o, kelimeleri değil, sayıları görüyor.
+Her parça, uzun bir sayı listesine dönüşüyor. Bunu, dev bir haritadaki yeri gibi düşün.
+[warmly] Kedi ile köpek, bu haritada komşu. Buzdolabı ise çok uzakta.
+Sonra parçalar birbirine bakıyor. Mesela yüz kelimesi. [curious] Denizde yüz mü, yoksa sayı olan yüz mü?
+Bunu, yanındaki kelimelerden anlıyor.
+[energetic] Şimdi sıra cevapta. Ama içeride hazır bir cevap yok.
+Sıradaki parça için adayları puanlıyor, birini seçiyor ve sona ekliyor.
+Sonra hepsine yeniden bakıp, bir parça daha seçiyor. Cevap bitene kadar, hep böyle.
+[curious] Bunu nereden mi öğrendi? Milyarlarca cümlede, sıradaki kelimeyi tahmin ede ede.
+Her yanıldığında, içindeki milyarlarca ayar, azıcık değişti.
+Ama sadece bir sonraki kelimeyi düşünmüyor. Araştırmacılar içine baktı. [surprised] Şiir yazarken, kafiyeyi önceden seçiyordu.
+Bir de kusuru var. Bilmediği bir şeyi, çok emin bir dille uydurabiliyor.
+O yüzden önemli bir konuysa, bir de sen kontrol et.
+[mischievously] Bu arada, bu sesi de bir yapay zekâ okudu.
