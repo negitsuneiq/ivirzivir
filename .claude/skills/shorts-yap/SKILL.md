@@ -25,7 +25,7 @@ Instagram bazen ilk denemede vermez, 2-3 kez dene. Fikri al; kendine has sahnele
 
 - Önce `shorts/VIDEOLAR.md` içindeki "Biçim karşılaştırması"nın son 3 satırına bak. Anlatım, açılış, süre, görsel ve finalden en az ikisi üçünden de farklı olsun; seçimini yazmadan önce belirle. Eski senaryonun iskeletini kullanma.
 - Her sayı için kaynak aç. Yalnız özet ya da arama sonucu gördüysen README'ye öyle yaz.
-- Yaklaşık 2,3 kelime = 1 sn (60 sn için 140 kelime). Süre konuya göre değişsin, 90 sn'yi geçmesin. Her satır bir sahne.
+- Yaklaşık 2 kelime = 1 sn (60 sn için 120 kelime). Süre konuya göre değişsin, 90 sn'yi geçmesin. Her satır bir sahne.
 - İlk satır kanca olsun ama türü değişsin: soru, iddia, olayın tam ortası, bir an, bir karşılaştırma. Final de değişsin: özet, ters köşe, hikâye sonu, çağrı, açık soru.
 - Kısa, konuşur gibi cümleler. Sayılar yazıyla ("bin yüz tonluk"), kısaltma yok.
 - Dil ve cümle uzunluğu örneği (kalıp olarak değil): `shorts/06-baraj/metin.txt`, `shorts/07-yapay-zeka/metin.txt`.
