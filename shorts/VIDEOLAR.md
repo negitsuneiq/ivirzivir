@@ -16,8 +16,9 @@ Her teslimde ve yayın haberinde güncellenir. Son güncelleme: 1 Ocak 2027. Dep
 | 10 | [Sümela Manastırı nasıl yapıldı](10-sumela/README.md) | 72 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak) | [var](10-sumela/kapak.jpg) |
 | 11 | [Gemiler karadan yürüyor, İstanbul'un fethi](11-fetih/README.md) | 74 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak) | [var](11-fetih/kapak.jpg) |
 | 12 | [Gözündeki kör nokta](12-kor-nokta/README.md) (seri: Vücudun Seni Kandırıyor) | 50 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak). Yayından önce telefonda denenmeli | [var](12-kor-nokta/kapak.jpg) |
+| 13 | [Burnum açık mı, tıkalı mı?](13-tikali-burun/README.md) (seri: Vücudun Seni Kandırıyor) | 52 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak). Kış ve nezle konusu, kışın yayınlanmalı | [var](13-tikali-burun/kapak.jpg) |
 
-İşaretler: 03, 05, 06, 08, 09, 10, 11, 12'de abone ve beğeni (12'de beğeni 37. saniyede, test ekranı boş kalsın diye). Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
+İşaretler: 03, 05, 06, 08, 09, 10, 11, 12, 13'te abone ve beğeni (12'de beğeni 37. saniyede, test ekranı boş kalsın diye). Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
 
 ## Biçim karşılaştırması
 
@@ -34,6 +35,7 @@ Yeni video yazılmadan önce son 3 satıra bakılır, en az iki sütunda farklı
 | 10 | Kürdan deneyip çuvallıyor, sonra ustaların yolu (09 gibi birinci ağızdan) | Kahraman tehlikede, ipin ucunda | 72 sn | Komik 3D çizgi film, dağ ve manastır (09 gibi) | Baştaki şakanın sonda gerçek çıkması |
 | 11 | Kürdan'ın annesine mektubu, büyük olayı acemi bir kürekçinin gözünden | Her şey normal sanılırken kamera açılır: deniz yok | 74 sn | Komik 3D çizgi film, kalabalık tarihî sahneler, harita | Söylediği sözün o anda boşa çıkması (suya düşer) |
 | 12 | İzleyiciye kendi gözünde deney yaptırma, sonra açıklaması | Meydan okuma: "beni yok edeceksin" | 50 sn | Sade sarı stüdyo, bomboş test ekranı, gözün içi | Yorum çağrısı: kaç santimde kayboldu, sıradaki video ne olsun |
+| 13 | Dedektif davası: çelişkili iki tanık, geri sarma, suçlunun yakalanması | Çelişki: "açıldı" diyor, alet "tıkalı" diyor | 52 sn | Kara film bürosu, burnun içi, beyin odası | Suçlu beyin yakalanır; evdeki yöntemi sorar, yeni dava ister |
 
 ## Sıradaki fikirler
 
@@ -111,3 +113,9 @@ Yayınlanan başlık, önerilenden farklı olabilir.
 - **Açıklama:** Sol gözünü kapat, artıya bak, telefonu yavaşça yaklaştır. Kürdan kaç santimde kayboldu, sıradaki video ne olsun? Yorumlara yaz! Her gözde, görme sinirinin çıktığı yerde ışığı algılayan hücre yoktur; beyin bu boşluğu çevresine bakarak doldurur. Kaybolma mesafesi ekrana ve kişiye göre değişir. Görüntüler canlandırmadır, bu bir göz muayenesi değildir. Kaynaklar: Wikipedia (Blind spot), York Üniversitesi. Seri: Vücudun Seni Kandırıyor.
 - **Hashtag:** #shorts #körnokta #gözyanılması #bilim #ilginçbilgiler
 - **Etiketler:** kör nokta, kör nokta testi, göz yanılması, göz testi, beyin nasıl çalışır, vücudun seni kandırıyor, ilginç bilgiler, kürdan
+
+### 13 Tıkalı burun
+- **Başlık:** Burnum Açık mı, Tıkalı mı? Biri Yalan Söylüyor!
+- **Açıklama:** Burnun tıkanınca evde ne yaparlardı? Yorumlara yaz, sıradaki davayı da sen seç! Dedektif Kürdan önce karanfili, sonra naneli pastili deniyor. Burnu "açıldım" diyor, alet "hâlâ tıkalı" diyor. Bilgilendirme ve mizah amaçlıdır, tedavi önerisi değildir; uzun süren tıkanıklıkta doktora danış. Kaynaklar: Eccles ve ark. 1990 (62 kişilik deney), Harvey ve ark. 2024, MedlinePlus. Görüntüler canlandırmadır. Seri: Vücudun Seni Kandırıyor.
+- **Hashtag:** #shorts #burun #nezle #bilim #ilginçbilgiler
+- **Etiketler:** burun tıkanıklığı, tıkalı burun, nane burnu açar mı, mentol, nezle, beyin nasıl çalışır, vücudun seni kandırıyor, kürdan

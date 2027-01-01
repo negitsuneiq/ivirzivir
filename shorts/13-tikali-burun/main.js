@@ -56,7 +56,7 @@ cek(35.55,36.58,'d','yakala',t=>dev(t,at(6,'yakalandı')-.05,'YAKALANDI!',155,SR
 // 7 deney
 cek(36.58,39.45,'a','sira',t=>dev(t,at(7,'altmış')-.02,'62 KİŞİ',165,SR));
 cek(39.45,41.6,'a','nane62',t=>{kucuk(t,at(7,'nane')-.05,'NANE',{x:290,c:YM});kucuk(t,at(7,'nane')+.15,'SADE',{x:790,c:'#fff'})});
-cek(41.6,43.6,'a','olcum62',t=>{dev(t,at(7,'açılma')-.05,'AÇILMA YOK',145,KZ);kucuk(t,at(7,'açılma')+.25,'Cardiff deneyi, 1990',{y:410,s:40,c:'#fff'})});
+cek(41.6,43.6,'a','olcum62',t=>{dev(t,at(7,'açılma')-.05,'AÇILMA YOK',145,KZ);kucuk(t,at(7,'açılma')+.25,'Cardiff deneyi, 1990',{y:170,s:40,c:'#fff'})});
 // 8 kapanış
 cek(43.6,45.3,'d','itiraf',t=>{flas(t,44.3);dev(t,at(8,'vücudun')-.05,'VÜCUDUN SENİ',120,BY,235);dev(t,at(8,'kandırıyor')-.05,'KANDIRIYOR!',140,SR,370)});
 const yaz=(t,t0,t1,m)=>{const k=pop(t,t0)*(1-u(t1-.12,t1,t));if(k<=.01)return;const n=Math.round(m.length*u(t0+.12,t0+.8,t)),w=760,h=132;g.save();g.translate(480,1385);g.scale(k,k);g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=24;g.shadowOffsetY=8;g.fillStyle='#fff';g.beginPath();g.roundRect(-w/2,-h/2,w,h,h/2);g.fill();g.shadowColor='transparent';g.fillStyle='#1f8f96';g.beginPath();g.arc(-w/2+66,0,44,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-w/2+66,-12,15,0,7);g.fill();g.beginPath();g.arc(-w/2+66,30,25,Math.PI,0);g.fill();f(800,46);g.fillStyle='#1b1f4b';g.textAlign='left';g.textBaseline='middle';const s=m.slice(0,n);g.fillText(s,-w/2+130,4);if(Math.floor(t*3)%2==0)g.fillRect(-w/2+136+g.measureText(s).width,-28,5,56);g.restore()};
