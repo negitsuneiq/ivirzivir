@@ -70,7 +70,7 @@ export function sefer(env){const s=new THREE.Scene(),L=F.isik(s,env,20,V(0,0,0))
  const ornek=F.gemi({tayfa:0});ornek.yelken(.3,1);ornek.kurekler.forEach(k=>k.g.rotation.set(k.z*.1,0,0));{const r=std(F.RENK.sarik,.85),t=std(0xe7c79a,.8);for(let i=0;i<6;i++)for(const y of[0,1]){const p=ornek.oturak(i,y);mesh(C(.22,.34,.85,8),t,[p.x,p.y+.3,p.z],ornek);mesh(S(.33,10,7),r,[p.x,p.y+.98,p.z],ornek)}}
  const NF=46,fl=filo(ornek,NF,s,o=>o.geometry.type=='TubeGeometry'&&o.material.color.getHex()==0xc8452f);
  // ---- ASIL GEMİ
- const gm=F.gemi({bos:[0,0]}),kz=F.kizak();gm.add(kz);s.add(gm);gm.kurekler.forEach(k=>{k.g.position.x-=k.i==0&&k.z>0?1.32:1.08;k.g.children[0].position.z=-k.z*.3});
+ const gm=F.gemi({bos:[0,0]}),kz=F.kizak();gm.add(kz);s.add(gm);gm.kurekler.forEach(k=>{k.g.position.x-=k.i==0&&k.z>0?1.32:1.08;k.g.children[0].position.z=k.z*.35;k.g.children[0].scale.y=1.295});
  const sapN=(g,i,y,d)=>{const k=g.kurekler[i*2+y];k.g.updateWorldMatrix(true,false);return k.g.localToWorld(V(0,0,-k.z*d))};
  const cek=(t,f,g=1)=>{gm.updateWorldMatrix(true,false);gm.kurekler.forEach(k=>{k.g.rotation.set(k.z*(.2+.3*sin(f)*g),k.z*.4*cos(f)*g,0);k.g.updateWorldMatrix(false,true)});gm.tayfa.forEach(({a,i,y})=>{const e=sin(f+.5);a.poz(t+i*.3,{egil:-.02-.26*cos(f)*g,agiz:g>0?.35+.35*sin(f+1):0,kafa:[-.08+.1*cos(f),0,.08*sin(f*.5+i)],saskin:.1});for(const j of[0,1])tut(a,j,sapN(gm,i,y,(y?j:1-j)?.68:1.02))})};
  const tayfaGor=f=>gm.tayfa.forEach(x=>x.a.visible=f(x));
