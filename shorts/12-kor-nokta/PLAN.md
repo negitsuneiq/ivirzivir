@@ -21,3 +21,11 @@ Her modül `(env)=>({s, fonk1(t,k,ag,cam), ...})` döndürür; t = video saniyes
 - `iki` 37,95-41,37: yan yana iki dev sevimli göz; her birinin görüş alanı renkli yarım daire, her birinde bir koyu boşluk, boşluklar farklı yerde; alanlar üst üste kayınca boşluklar kapanır ve Kürdan ortada net görünür.
 - `kandir` 41,37-43,1: Kürdan kollarını kavuşturup beyne yan yan bakar, beyin ıslık çalar gibi.
 - `basa` 43,1-46,78: Kürdan arkasında dönen dev geri-sar oku önünde parmağını çevirir; 45,9'da çömelip yukarı zıplayarak kadrajdan çıkar. Son kare boş sarı fon: video başa sarınca `atla` ile birleşir. Fon rengi 0xf7c948 düz stüdyo, yer 0xf2b93a.
+
+## Sahne ajanları için ortak kurallar
+- Yalnız kendi dosyanı yaz; git yok, alt ajan yok. Önce oku: `.claude/skills/shorts-yap/sahne.md`, bu dosya, `kurdan.js`, `lib.js`; üslup için `../10-sumela/s1.js`'e göz at.
+- Her fonksiyon TÜM görünürlük, arka plan, poz ve kamerayı (position, fov, lookAt) yalnız argümanlarından kurar: kareler rastgele sırayla çizilir. `s.environment=env`, environmentIntensity ~.55, tek gölgeli ışık. Sarı stüdyo: fon ve sis 0xf7c948, yer 0xf2b93a.
+- Canlı çizgi film oyunculuğu: hazırlık, ezilme-uzama, devam hareketi. Uzuv kafanın içinden geçmesin.
+- Oturum her an kesilebilir: bütün fonksiyonları çalışan bir ilk sürüm olarak erkenden kaydet, sonra güzelleştir. Dosya hep çalışır durumda kalsın.
+- Deneme: `node dene.js s1.js studyo 'o.kapat(t,(t-5.66)/1.84,.3,cam)' 5.7,6.3,7.4 CIKTI.jpg`. Çıktılar `/tmp/claude-0/s/625633119399/scratchpad/` içine; her birine Read ile bak. Aynı anda tek deneme, en çok 5 kare. Her fonksiyonun başına, ortasına, sonuna bak; en az iki düzeltme turu.
+- Rapor: kısa, Türkçe; imzalar, neye baktın, kalan kusurlar.
