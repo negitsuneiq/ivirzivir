@@ -11,6 +11,10 @@
 - Deneme: `node dene.js MODUL.js FONKSIYON 'o.upd(...,cam)' t1,t2,t3 cikti.jpg` (ifadede o, t, cam, THREE var; t'yi 0..1 k gibi kullanabilirsin). Çıktıyı Read ile gerçekten bak, beğenmezsen düzelt; en az 3 tur. 4 çekirdek bütün ajanlarla paylaşılıyor: tek seferde bir deneme çalıştır, en çok 5 kare, komutları 110 sn altında tut, Chromium'u açık bırakma. Ölçtüğün süre bu yüzden şişkin çıkar.
 - Bitince kısa rapor: fonksiyon imzaları, her k'nin anlamı, etiket takılabilecek noktalar (`o.nokta(ad)` → Vector3, dünya konumu), bilinen kusurlar. Kısa yaz.
 
+## Kürdan (maskot)
+
+`import {kurdan} from './kurdan.js'`; `q=kurdan()`, her karede `q.poz(t,{...})`. Boyu 2 birim, ayak tabanı y=0, +Z'ye bakar. Poz sözlüğü dosyanın içinde yazılı (ağız, kaş, göz kapağı, bakış, kollar, diken kabarması `dik`, ezilme `esne`, kayan gözlük). Ağız sesle oynasın: `ses/voice.wav` hazır olunca `python agizver.py` → `agiz.js`, `agizAc(t)` değerini `agiz` olarak ver. Elde eşya: `q.kollar[i].el` altına ekle. Örnek kullanım: `shorts/10-sumela/s1.js`-`s4.js`; aynı klasördeki `sumela.js` kayalık, orman, taş duvar, kemer ve bulut verir.
+
 ## kurgu.js
 
 `//---` satırının üstü import, altı kurgu. Kalıptaki örnek ile `shorts/06-baraj/kurgu.js` ve `shorts/07-yapay-zeka/kurgu.js` dosyalarına bak. `cati.js` şunları verir:

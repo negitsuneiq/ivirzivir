@@ -1,0 +1,31 @@
+import {ip} from './s1.js';import {magara} from './s2.js';import {usta} from './s3.js';import {dag} from './s4.js';import {agizAc} from './agiz.js';
+const K={a:ip,b:magara,c:usta,d:dag};
+//---
+// çekim(başlangıç, bitiş, modül, fonksiyon, yazı, sert kesme)
+const cek=(a,b,k,fn,hud=()=>{},sert=1)=>{add(a,()=>get(k,K[k]).s,t=>get(k,K[k])[fn](t,u(a,b,t),agizAc(t),cam),hud);sh[sh.length-1].sert=sert};
+const dev=(t,t0,ad,s=130,c=BY,y=300)=>{const k=pop(t,t0);if(k){f(900,s);big(ad,W/2,y,Math.min(s,s*900/g.measureText(ad).width),c,1,k)}};
+const kucuk=(t,t0,ad,o={})=>{const k=pop(t,t0);k&&pill(ad,W/2,o.y||290,{k,s:54,c:SR,...o})};
+cek(0,2.45,'a','asili',t=>dev(t,-.3,'300 METRE!',150,SR));
+cek(2.45,3.7,'a','donus');
+cek(3.7,6.05,'a','acil',t=>dev(t,at(0,'manastır')-.1,'SÜMELA',170,SR));
+cek(6.05,8,'a','tanit',t=>dev(t,at(1,'kürdan')-.05,'KÜRDAN',150,SR,230));
+cek(8,11.4,'a','kurdan');
+cek(11.4,13.55,'b','magara',t=>kucuk(t,at(2,'mağara')-.05,'DOĞAL MAĞARA'));
+cek(13.55,17.72,'b','ruya',t=>kucuk(t,at(2,'efsane')-.05,'EFSANEYE GÖRE'));
+cek(17.72,20.45,'b','kilise',t=>kucuk(t,at(3,'kilise'),'KAYA KİLİSESİ'));
+cek(20.45,24.1,'b','bosluk',t=>t<at(3,'yatak')-.1?kucuk(t,at(3,'mutfak'),'MUTFAK?'):t<at(3,'önümüz')-.1?kucuk(t,at(3,'yatak'),'YATAK?'):dev(t,at(3,'boşluk')-.15,'BOŞLUK!',150,KZ));
+cek(24.1,25.85,'b','duvar');
+cek(25.85,27.03,'b','yikil',t=>dev(t,at(4,'üç'),'3 SANİYE',150,KZ));
+cek(27.03,30.55,'c','saglam',t=>kucuk(t,at(5,'sağlam')-.05,'SAĞLAM KAYA'));
+cek(30.55,32.72,'c','oyma',t=>kucuk(t,at(5,'oyup'),'KAYAYI OY'));
+cek(32.72,34.85,'c','kemerler',t=>kucuk(t,at(6,'kemerler')-.05,'DESTEK KEMERLERİ'));
+cek(34.85,38.82,'c','yuk',t=>kucuk(t,at(6,'yükü')-.05,'YÜK İKİ YANA'));
+cek(38.82,43.08,'c','merak',t=>dev(t,at(7,'nasıl')-.05,'NASIL?',150,SR));
+cek(43.08,45.62,'c','dene');
+cek(45.62,51.18,'d','su',t=>kucuk(t,at(8,'kemer')-.05,'SU KEMERİ'));
+cek(51.18,55.25,'d','buyume',t=>dev(t,at(9,'yetmiş')-.05,'72 ODA',170,SR));
+cek(55.25,57.2,'d','catlak');
+cek(57.2,61.65,'d','tehdit',t=>dev(t,at(10,'üç')-.05,'360 TON',170,KZ));
+cek(61.65,66.9,'d','kazik',t=>t<65.95&&dev(t,63.32,'16 METRE ÇELİK',120,SR,240));
+cek(66.9,DUR,'a','final',t=>t<at(12,'ben')-.15&&dev(t,at(12,'dev')-.05,'DEV KÜRDANLAR',130,SR));
+const EV={pit:2.5,acilis:3.75,parla:9.9,fener:11.5,uyan:16.2,kandil:18.1,tencere:20.9,bosluk:23,orgu:24.3,yikil:26.5,tik:28,saglam:29.5,oyma:30.7,otur:32.1,yuk:35.4,zipla:37.9,bos:42.15,cek:44,yassi:44.5,kemer:47.4,su:49.2,buyu:51.3,pencere:54.2,gurle:55.5,zink:60.3,kaz1:63.5,kaz2:64.1,kaz3:64.6,kaz4:65.2,kaz5:65.8,ipdus:70.3,ipyigil:71,kazparla:67.95};

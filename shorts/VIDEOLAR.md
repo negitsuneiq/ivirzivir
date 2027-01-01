@@ -13,8 +13,9 @@ Her teslimde ve yayın haberinde güncellenir. Son güncelleme: 1 Ocak 2027. Dep
 | 07 | [Yapay zekâ nasıl cevap veriyor](07-yapay-zeka/README.md) | 78 sn | Fatih | Yayında. 31 Aralık'ta 857 izlenme (4,5 saat) | [var](07-yapay-zeka/kapak.jpg) |
 | 08 | [Kontrollü yıkım](08-kontrollu-yikim/README.md) | 77 sn | Fatih | Hazır (31 Aralık). Sonunda 28 Aralık Esenyurt haberi var, bekletilirse eskir | [var](08-kontrollu-yikim/kapak.jpg) |
 | 09 | [En uzun yıl, 445 gün](09-en-uzun-yil/README.md) | 65 sn | Fatih (Sezar yorumu) | Hazır (1 Ocak). Yılbaşı konusu, yılın ilk günlerinde yayınlanmalı | [var](09-en-uzun-yil/kapak.jpg) |
+| 10 | [Sümela Manastırı nasıl yapıldı](10-sumela/README.md) | 72 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak) | [var](10-sumela/kapak.jpg) |
 
-İşaretler: 03, 05, 06, 08, 09'da abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
+İşaretler: 03, 05, 06, 08, 09, 10'da abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
 
 ## Biçim karşılaştırması
 
@@ -28,10 +29,11 @@ Yeni video yazılmadan önce son 3 satıra bakılır, en az iki sütunda farklı
 | 07 | Adım adım, "içeride ne oluyor" | İzleyicinin yaşadığı an, sonra soru | 78 sn | Soyut: telefon, harita, sayılar | Ters köşe (sesi yapay zekâ okudu) |
 | 08 | Olayı gösterip geri sarma, sonra güncel haber | Gerçek fotoğraflar, olayın ortası | 77 sn | Gerçek fotoğraf + çöken bina animasyonu | Güncel haber ve tek cümlelik ders |
 | 09 | Tarihî kişi birinci ağızdan, alaycı | İzleyiciye laf atma, üstüne takvim düşmesi | 65 sn | Komik 3D çizgi film, konuşan karakter | Yarım bırakılan espri |
+| 10 | Kürdan deneyip çuvallıyor, sonra ustaların yolu (09 gibi birinci ağızdan) | Kahraman tehlikede, ipin ucunda | 72 sn | Komik 3D çizgi film, dağ ve manastır (09 gibi) | Baştaki şakanın sonda gerçek çıkması |
 
 ## Sıradaki fikirler
 
-Önerildi, onaylanmadı: "Asansörün halatı koparsa ne olur?" (kirpi maskotuyla ilk deneme), uçağın motoru havada durursa, şehrin elektriği bir anda kesilirse, Ayasofya'nın kubbesi.
+Önerildi, onaylanmadı: "Asansörün halatı koparsa ne olur?", uçağın motoru havada durursa, şehrin elektriği bir anda kesilirse, Ayasofya'nın kubbesi.
 
 ## Yayın metinleri
 
@@ -87,3 +89,9 @@ Yayınlanan başlık, önerilenden farklı olabilir.
 - **Açıklama:** Bir yıl nasıl 445 gün sürer? Jül Sezar kendi ağzından, biraz da sinirli anlatıyor. MÖ 46'da takvim mevsimlerden yaklaşık üç ay kaymıştı; düzeltmek için o yıla 90 gün eklendi: 355 + 23 + 67 = 445. Görüntüler ve konuşma mizahi canlandırmadır. Kaynaklar: Suetonius (Sezar, 40), Wikipedia (Jülyen takvimi). Sence Mart'ta ne oldu? Yorumlara yaz!
 - **Hashtag:** #shorts #tarih #jülsezar #takvim #ilginçbilgiler
 - **Etiketler:** jül sezar, en uzun yıl, 445 gün, karışıklık yılı, takvim nasıl bulundu, roma tarihi, jülyen takvimi, artık yıl, temmuz adı nereden gelir, ilginç bilgiler
+
+### 10 Sümela
+- **Başlık:** Sümela Uçuruma Nasıl Yapıldı? Kürdan Denedi!
+- **Açıklama:** Kürdan, 300 metrelik kayalıkta Sümela Manastırı'nın nasıl yapıldığını deneyerek anlatıyor. Duvarı üç saniye dayandı, ustalarınki yüzyıllar. Kuruluş hikâyesi efsanedir; taşların yukarı nasıl taşındığını anlatan bir kaynak bulamadık. Görüntüler mizahi canlandırmadır. Kaynaklar: sumela.gov.tr, Habertürk/DHA (360 tonluk kaya), Wikipedia. Sence o taşları nasıl çıkardılar? Yorumlara yaz!
+- **Hashtag:** #shorts #sümela #trabzon #mühendislik #ilginçbilgiler
+- **Etiketler:** sümela manastırı, sümela nasıl yapıldı, trabzon, maçka, kaya kilisesi, su kemeri, kemer nasıl çalışır, tarihi yapılar, ilginç bilgiler, kürdan
