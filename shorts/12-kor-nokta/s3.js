@@ -155,7 +155,7 @@ export function beyin(env){
  // === boya 33.05–36.02 ===
  const boya=(t,k,ag,cam)=>{temel('duvar');maske(t);const gir=eo(33.05,33.62,t),Y_=yol(t),bit=ss(TS+.02,TS+.32,t),is=ss(33.6,33.72,t)*(1-bit),sat=clamp((Y_.y-SAT[0])/2.4);
   // rulo
-  const on=1-ss(33.5,33.72,t),R=V(lerp(lerp(Y_.x,1.25,on),.5,bit),lerp(lerp(Y_.y,1.0,on),3.0,bit)+.15*tepe(TS,TS+.32,t),.17+.75*on+.75*bit);
+  const on=1-ss(33.5,33.72,t),R=V(lerp(lerp(Y_.x,lerp(3.4,1.42,eo(33.05,33.62,t))-1.2,on),.5,bit),lerp(lerp(Y_.y,1.0,on),3.0,bit)+.15*tepe(TS,TS+.32,t),.17+.75*on+.75*bit);
   const bx=lerp(3.4,1.42,gir)+.17*(Y_.x+.74)/1.38*is-.06*is,yur=(1-gir)*sin(t*30),B=V(bx,0,1.25);beyn.position.copy(B);beyn.scale.setScalar(1.02);
   rulo.visible=true;rulo.position.copy(R);rulo.rotation.set(0,0,lerp(0,-.35,bit));rk.rotation.y=-R.x/.135;
   const E0=rulo.localToWorld?(rulo.updateMatrixWorld(true),rulo.localToWorld(V(.32,0,.22))):R,H1=V(B.x-.6,lerp(lerp(.66,.95,sat),.95,bit),B.z+.62),d=H1.clone().sub(E0).normalize(),H2=H1.clone().addScaledVector(d,.42);H2.y=Math.max(H2.y,.4);
