@@ -108,7 +108,7 @@ export function ip(env){const s=new THREE.Scene(),is=SU.isik(s,env,14);
   q.poz(t+1.09,{agiz:agz,gul:sok>.5&&t<71.65?-1:1,kas:lerp(.15*by,-.8,sok),kasY:lerp(.35-.5*by,1.2,sok),tek:by*(1-sok),kapak:.5*by*(1-sok),dik:.1+.9*sok*(1-.4*ss(71.4,72,t)),bak:sok>.5?[lerp(.9,0,1-yn),lerp(-.9,.1,1-yn)]:[gs*sin(t*4)*.6,-.45*gs],kafa:[lerp(-.1*by,.05,sok)+.15*gs,.25*gs*sin(t*4)+.35*yn,.12*by*(1-sok)+.05*tr*gs],egil:-.14,bac:[-1.5+.2*sin(t*6),-1.5-.2*sin(t*6)],gozlukY:.5*by*(1-clamp(gz)),esne:.14*sonen(dx,17,5)-.07*clamp(om),ruzgar:.25});
   q.bacak[0].rotation.z=-.15;q.bacak[1].rotation.z=.15;
   el(q,1,L3([.72,.45,-.1],[.95,.62+.13*sin(t*9),.6],gs).map((v,i)=>lerp(v,[.82,1.02+.03*sin(t*7),.55][i],om)),.5);el(q,0,L3(L3([-.72,.45,-.1],[-.95,.62-.13*sin(t*9),.6],gs),[-.6,1.33,.8],clamp(gz)).map((v,i)=>lerp(v,[-.82,1.02+.03*sin(t*7),.55][i],om)),-.6);par[0].visible=gs>.4||gz>.4;par[1].visible=gs>.4;elYon(q,1,.5,0,-2.3);elYon(q,0,lerp(.5,.2,clamp(gz)),0,clamp(gz)>.3?-.45:2.3);for(const i of[0,1])q.kollar[i].el.scale.setScalar(1+.35*gs);
-  agCub.visible=by>.05;agCub.scale.setScalar(Math.max(.01,geri(69.3,69.6,t)));agCub.rotation.set(.75,0,-.95+.14*sin(t*8)*(1-sok)-.55*sok);agCub.position.set(.09,-.36,.67).add(V(0,.25,0).applyEuler(agCub.rotation));
+  agCub.visible=by>.05;agCub.scale.setScalar(Math.max(.01,geri(69.3,69.6,t)));agCub.rotation.set(.75,0,-1.3+.07*sin(t*8)*(1-sok)-.2*sok);agCub.position.set(.09,-.36,.67).add(V(0,.25,0).applyEuler(agCub.rotation));
   kz.forEach((g,i)=>{yl[i+1].position.copy(g.uc);parla(yl[i+1],t-67.95-i*.16,1.9,i)});
   const h=q.kafa.getWorldPosition(V(0,0));isikAt(FK.clone().lerp(h,by),lerp(9,5,by));
   // ip: önce yukarı gergin, sonra "pıt" düşer
