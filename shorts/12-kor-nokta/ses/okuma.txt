@@ -1,0 +1,8 @@
+[excited] Birazdan beni, ekrana dokunmadan yok edeceksin!
+[energetic] Telefonu dik tut, kolunu uzat. Sol gözünü kapat, sağ gözünle soldaki artıya bak.
+[softly] Telefonu çok yavaşça yüzüne yaklaştır. [long pause] [whispering] Bana bakma, artıya bak. [long pause] [softly] Yavaş, daha yavaş. [long pause]
+[curious] Kayboldum mu? [excited] İşte bu, senin kör noktan!
+[confident] Gözünün arkasında, görme sinirinin çıktığı bir yer var. Orada ışığı algılayan hücre yok.
+[surprised] Beynin de bu boşluğu, etrafındaki renge boyuyor. [playful] Sana haber bile vermiyor!
+[warmly] İki gözün açıkken, biri diğerinin açığını kapatıyor.
+[playful] Vücudun seni kandırıyor! Kaybolmadıysam başa sar, bu sefer daha yavaş.
