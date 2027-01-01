@@ -38,8 +38,8 @@ cek(30.85,33.05,'b','hucre',t=>dev(t,at(4,'hücre')-.05,'HÜCRE YOK!',150,KZ));
 cek(33.05,36.02,'c','boya',t=>kucuk(t,at(5,'boşluğu')-.05,'BEYİN BOŞLUĞU BOYAR'));
 cek(36.02,37.95,'c','sus');
 cek(37.95,41.37,'c','iki',t=>kucuk(t,at(6,'biri')-.05,'BİRİ DİĞERİNİ KAPATIR'));
-cek(41.37,43.1,'c','kandir',t=>dev(t,at(7,'vücudun')-.05,'VÜCUDUN SENİ KANDIRIYOR',130,SR));
-cek(43.1,DUR,'c','basa',t=>dev(t,at(7,'başa')-.05,'BAŞA SAR!',165,BY));
+cek(41.37,43.1,'c','kandir',t=>{dev(t,at(7,'vücudun')-.05,'VÜCUDUN SENİ',120,BY,225);dev(t,at(7,'kandırıyor')-.05,'KANDIRIYOR!',140,SR,360)});
+cek(43.1,DUR,'c','basa',t=>t<45.85&&dev(t,at(7,'başa')-.05,'BAŞA SAR!',165,BY));
 const EV={atla:0,kon:.45,burun:1.95,dik:3.6,uzat:4.6,kapat:at(1,'kapat')-.05,bak:7.5,test0:TEST0,test1:TEST1,bulundu:TEST1,kesit:27.25,sinir:at(4,'görme'),hucre:30.85,boya:33.05,sus:36.02,iki:37.95,kandir:41.37,basa:43.1,zipla:45.9,abone:8.75,begen:BEG+.95};
 
 function okcu(a,b){const n=Math.atan2(b[1]-a[1],b[0]-a[0]);g.save();g.strokeStyle=g.fillStyle='#ffd23f';g.lineWidth=9;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();for(const [p,d] of[[a,Math.PI],[b,0]]){g.save();g.translate(...p);g.rotate(n+d);g.beginPath();g.moveTo(8,0);g.lineTo(-26,-19);g.lineTo(-26,19);g.fill();g.restore()}g.restore()}

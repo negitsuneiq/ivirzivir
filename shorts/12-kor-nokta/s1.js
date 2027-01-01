@@ -124,8 +124,8 @@ export function studyo(env){
   goz(ss(5.82,5.97,t),1+.13*ac);
   ort(u,[-.74,.84,.74]);
   const gz=govdeN(q.goz[1].getWorldPosition(V(0,0))),ucu=.035*sin((t-6.9)*13)*ss(6.9,7,t),H=[gz.x+.44+ucu,gz.y-.5-ucu,gz.z+.16],w=clamp(g);
-  kolP(1,KP(DIN[1],[[.8,.66,.5],H],g),new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(Y,V(-.66,.75,0).normalize()).multiply(eu(0,PI,0)),w));
-  buyuk(1,1+.5*w);pati[1].par.visible=w>.35;pati[1].ayak.visible=w<=.35;
+  kolP(1,KP(DIN[1],[[.8,.66,.5],H],g),new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(Y,V(-.66,.75,0).normalize()),w));
+  buyuk(1,1+.5*w);pati[1].par.visible=false;pati[1].ayak.visible=true; // açık pati: tek parmak kaba işarete benziyordu
   const h=V(.01,1.55,.7),D=lerp(6.4,5.75,ss(5.66,7.5,t));kadra(cam,V(h.x,h.y+.2,h.z+D),h,30,.368,0,.008*sin(t*2))};
 
  // === bak 7.5–10.15 ===

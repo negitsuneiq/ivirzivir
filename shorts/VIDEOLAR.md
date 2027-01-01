@@ -15,8 +15,9 @@ Her teslimde ve yayın haberinde güncellenir. Son güncelleme: 1 Ocak 2027. Dep
 | 09 | [En uzun yıl, 445 gün](09-en-uzun-yil/README.md) | 65 sn | Fatih (Sezar yorumu) | Hazır (1 Ocak). Yılbaşı konusu, yılın ilk günlerinde yayınlanmalı | [var](09-en-uzun-yil/kapak.jpg) |
 | 10 | [Sümela Manastırı nasıl yapıldı](10-sumela/README.md) | 72 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak) | [var](10-sumela/kapak.jpg) |
 | 11 | [Gemiler karadan yürüyor, İstanbul'un fethi](11-fetih/README.md) | 74 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak) | [var](11-fetih/kapak.jpg) |
+| 12 | [Gözündeki kör nokta](12-kor-nokta/README.md) (seri: Vücudun Seni Kandırıyor) | 47 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak). Yayından önce telefonda denenmeli | [var](12-kor-nokta/kapak.jpg) |
 
-İşaretler: 03, 05, 06, 08, 09, 10, 11'de abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
+İşaretler: 03, 05, 06, 08, 09, 10, 11, 12'de abone ve beğeni (12'de beğeni 37. saniyede, test ekranı boş kalsın diye). Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
 
 ## Biçim karşılaştırması
 
@@ -32,6 +33,7 @@ Yeni video yazılmadan önce son 3 satıra bakılır, en az iki sütunda farklı
 | 09 | Tarihî kişi birinci ağızdan, alaycı | İzleyiciye laf atma, üstüne takvim düşmesi | 65 sn | Komik 3D çizgi film, konuşan karakter | Yarım bırakılan espri |
 | 10 | Kürdan deneyip çuvallıyor, sonra ustaların yolu (09 gibi birinci ağızdan) | Kahraman tehlikede, ipin ucunda | 72 sn | Komik 3D çizgi film, dağ ve manastır (09 gibi) | Baştaki şakanın sonda gerçek çıkması |
 | 11 | Kürdan'ın annesine mektubu, büyük olayı acemi bir kürekçinin gözünden | Her şey normal sanılırken kamera açılır: deniz yok | 74 sn | Komik 3D çizgi film, kalabalık tarihî sahneler, harita | Söylediği sözün o anda boşa çıkması (suya düşer) |
+| 12 | İzleyiciye kendi gözünde deney yaptırma, sonra açıklaması | Meydan okuma: "beni yok edeceksin" | 47 sn | Sade sarı stüdyo, bomboş test ekranı, gözün içi | Başa sarıp yeniden denemeye çağrı |
 
 ## Sıradaki fikirler
 
@@ -103,3 +105,9 @@ Yayınlanan başlık, önerilenden farklı olabilir.
 - **Açıklama:** Yıl 1453. Kürdan'ın ilk iş günü: kürek çekiyor ama ortada deniz yok! Fatih Sultan Mehmed'in gemileri karadan Haliç'e indirmesini acemi bir kürekçinin gözünden izle. Havada kürek çekildiğini dönemin tarihçisi Kritovulos yazıyor. Kürdan'ın maceraları ve konuşmalar mizahi canlandırmadır. Kaynaklar: Kritovulos, Nicolò Barbaro'nun günlüğü, Prof. Feridun Emecen. Sence gemiyi yokuş yukarı mı çekmek zor, yokuş aşağı mı tutmak?
 - **Hashtag:** #shorts #istanbulunfethi #fatihsultanmehmet #tarih #1453
 - **Etiketler:** istanbulun fethi, fatih sultan mehmet, gemiler karadan nasıl yürütüldü, 1453, haliç zinciri, osmanlı tarihi, kızak, ilginç bilgiler, kürdan
+
+### 12 Kör nokta
+- **Başlık:** Bu Kirpiyi Ekrana Dokunmadan Yok Et!
+- **Açıklama:** Sol gözünü kapat, artıya bak, telefonu yavaşça yaklaştır. Kürdan kayboldu mu, kaç santimde? Yorumlara yaz! Her gözde, görme sinirinin çıktığı yerde ışığı algılayan hücre yoktur; beyin bu boşluğu çevresine bakarak doldurur. Kaybolma mesafesi ekrana ve kişiye göre değişir. Görüntüler canlandırmadır, bu bir göz muayenesi değildir. Kaynaklar: Wikipedia (Blind spot), York Üniversitesi. Seri: Vücudun Seni Kandırıyor.
+- **Hashtag:** #shorts #körnokta #gözyanılması #bilim #ilginçbilgiler
+- **Etiketler:** kör nokta, kör nokta testi, göz yanılması, göz testi, beyin nasıl çalışır, vücudun seni kandırıyor, ilginç bilgiler, kürdan

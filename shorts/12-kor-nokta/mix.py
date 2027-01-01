@@ -145,7 +145,7 @@ t=T(.2);fx(np.sin(TP*np.cumsum(330-500*t)/S)*np.sin(np.pi*t/.2)+flt(nz(.2),[200,
 fx(pit(820),at(1,'sağ'),-12,.35)
 for ad in('abone','begen'): fx(tik(),e[ad],-16)
 # buluş
-fx(puf(),e['bulundu']+.01,-7);parla(e['bulundu']+.12,-13,6,(69,73,76,81,85,88));fx(yay_(200,.4),at(3,'bu'),-13,.2)
+fx(puf(),e['bulundu']+.01,-11);parla(e['bulundu']+.12,-13,6,(69,73,76,81,85,88));fx(yay_(200,.4),at(3,'bu'),-13,.2)
 fx(vus(1.2,220,1200),e['kesit']-.25,-13,-.2);parla(e['sinir']+.02,-9);parla(at(4,'çıktığı'),-15,5,(76,80,83,88,80))
 # hücresiz yer: küçük düşüş, fener, cevapsız dokunuşlar
 fx(islik(76,62,.3,1.3),e['hucre']+.02,-15,.1);fx(kon_(),e['hucre']+.33,-11);fx(tik(620),at(4,'ışığı'),-11,.2);fx(tik(840),at(4,'ışığı')+.07,-13,.2)
@@ -166,7 +166,7 @@ def rev(X,h,w):
 M,F,P=rev(M,ir(1.5,4.2,4000),.28),rev(F,ir(.9,7,3800),.12),rev(P,ir(1.5,3.5,2500),.3)
 SES=A[2]!='-'
 if SES:
-    fs,v=wavfile.read(A[2]);v=v.astype(float)/(32768 if v.dtype==np.int16 else 2**31 if v.dtype==np.int32 else 1);v=v.mean(1) if v.ndim>1 else v
+    fs,v=wavfile.read(A[2]);v=v.astype(float)/(32768 if v.dtype==np.int16 else 2**31 if v.dtype==np.int32 else 1);v=v.mean(1) if v.ndim>1 else v;v=v*10**(np.interp(np.arange(len(v))/S,[E['test1']-.2,E['test1'],E['test1']+.7,E['test1']+1.4],[0,-3.5,-3,0])/20)  # telefon yüze yakınken irkiltmesin
     if fs!=S: v=resample_poly(v,S//np.gcd(S,fs),fs//np.gcd(S,fs))
     v=np.pad(v,(0,max(0,N-len(v))))[:N];v=flt(v,75,'high');v+=.12*flt(v,3200,'high')
     r=rms(v,.06);kon=maximum_filter1d((r>r.max()*.07).astype(float),int(.12*S));on=yum(maximum_filter1d(kon,int(.1*S)),.3);m=kon>.5
@@ -175,7 +175,7 @@ else: v=np.zeros(N);on=np.zeros(N);m=on>.5
 X=np.arange(N)/S;a,z=e['test0'],e['test1']
 def duz(X,w): return np.sqrt((rms(KW(X[0]),w,'wrap')**2+rms(KW(X[1]),w,'wrap')**2)/2)
 br=duz(M,1.0);ref=np.percentile(br,65)
-OT=[(0,0),(e['bak'],0),(a-1.2,-1),(a,-4),(z,-1),(z+.8,1),(e['kesit'],1),(e['hucre'],0),(e['boya'],0),(e['sus'],0),(tt[1],1),(e['iki']-.1,1),(e['iki'],1),(e['kandir']-.1,0),(e['kandir']+.1,3),(e['basa']-.1,3),(e['basa'],-1),(e['zipla'],0),(D,0)]
+OT=[(0,0),(e['bak'],0),(a-1.2,-1),(a,-4),(z,-4),(z+1.2,1),(e['kesit'],1),(e['hucre'],0),(e['boya'],0),(e['sus'],0),(tt[1],1),(e['iki']-.1,1),(e['iki'],1),(e['kandir']-.1,0),(e['kandir']+.1,3),(e['basa']-.1,3),(e['basa'],-1),(e['zipla'],0),(D,0)]
 oto=np.interp(X,*zip(*OT));M*=VL/ref*np.clip(ref/br,.3,3.5)**.7*10**((-19.5*on-12.5*(1-on)+oto)/20)
 M*=np.interp(X,[0,a-.3,a+.7,z-.01,z,D],[1,1,0,0,1,1])  # deneyde ezgi kuyruğu bile kalmaz
 for q,y in(tt,): # gerçek sessizlik

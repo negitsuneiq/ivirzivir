@@ -217,7 +217,8 @@ export function beyin(env){
   q.position.y=hava?u*(1.5+6.5*u):0;if(t>=46.5)q.visible=false;
   const par=[[.72,.86,.5],[.98+.17*cos(a),1.42+.17*sin(a),.62]],asa=[[.72,.66,.5],[.72,.72+.07*sin(t*13),.95]],yuk=i=>[[(i?1:-1)*.82,1.12,.15],[(i?1:-1)*.95,1.7,.25]],cmk=i=>[[(i?1:-1)*.75,.6,-.1],[(i?1:-1)*.85,.5,-.45]];
   let k1=KP(par,asa,b),k0=KP(DIN[0],[[-.66,.58,.1],[-.44,.48,.38]],1);k0=KP(k0,[[-.72,.66,.5],[-.72,.72+.07*sin(t*13),.95]],b);k1=KP(k1,cmk(1),cok);k0=KP(k0,cmk(0),cok);if(hava){const e=clamp(u*5);k1=KP(cmk(1),yuk(1),e);k0=KP(cmk(0),yuk(0),e)}
-  kol(1,...k1,eu(-.9*b,0,-.1-.12*cos(a)*(1-b)));kol(0,...k0,eu(-.9*b,0,.2));const isr=b<.4&&t<45.9;pati[1].par.visible=isr;pati[1].ayak.visible=!isr;q.kollar[1].el.scale.setScalar(isr?1.5:1.3);q.kollar[0].el.scale.setScalar(1+.3*b);
+  kol(1,...k1,eu(-.9*b,0,-.1-.12*cos(a)*(1-b)));kol(0,...k0,eu(-.9*b,0,.2));const isr=false; // açık pati
+  pati[1].par.visible=isr;pati[1].ayak.visible=!isr;q.kollar[1].el.scale.setScalar(isr?1.5:1.3);q.kollar[0].el.scale.setScalar(1+.3*b);
   const bo=gir*(1-cik);ok.visible=bo>.015;ok.position.set(0,1.42,-1.3);ok.scale.setScalar(Math.max(.01,bo));ok.rotation.z=(t-43.1)*2.1+2.6*cik*cik; // + yön = saatin tersi
   tozla(t-46.07,V(0,0,0),1.0,.45);
   const e=ss(45.4,46.5,t);kadra(cam,V(0,2.35,lerp(11.9,11.4,e)),V(0,1.2,0),30,lerp(.42,.41,e),0,0)};
