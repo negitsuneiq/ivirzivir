@@ -14,8 +14,9 @@ Her teslimde ve yayın haberinde güncellenir. Son güncelleme: 1 Ocak 2027. Dep
 | 08 | [Kontrollü yıkım](08-kontrollu-yikim/README.md) | 77 sn | Fatih | Hazır (31 Aralık). Sonunda 28 Aralık Esenyurt haberi var, bekletilirse eskir | [var](08-kontrollu-yikim/kapak.jpg) |
 | 09 | [En uzun yıl, 445 gün](09-en-uzun-yil/README.md) | 65 sn | Fatih (Sezar yorumu) | Hazır (1 Ocak). Yılbaşı konusu, yılın ilk günlerinde yayınlanmalı | [var](09-en-uzun-yil/kapak.jpg) |
 | 10 | [Sümela Manastırı nasıl yapıldı](10-sumela/README.md) | 72 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak) | [var](10-sumela/kapak.jpg) |
+| 11 | [Gemiler karadan yürüyor, İstanbul'un fethi](11-fetih/README.md) | 74 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak) | [var](11-fetih/kapak.jpg) |
 
-İşaretler: 03, 05, 06, 08, 09, 10'da abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
+İşaretler: 03, 05, 06, 08, 09, 10, 11'de abone ve beğeni. Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
 
 ## Biçim karşılaştırması
 
@@ -30,6 +31,7 @@ Yeni video yazılmadan önce son 3 satıra bakılır, en az iki sütunda farklı
 | 08 | Olayı gösterip geri sarma, sonra güncel haber | Gerçek fotoğraflar, olayın ortası | 77 sn | Gerçek fotoğraf + çöken bina animasyonu | Güncel haber ve tek cümlelik ders |
 | 09 | Tarihî kişi birinci ağızdan, alaycı | İzleyiciye laf atma, üstüne takvim düşmesi | 65 sn | Komik 3D çizgi film, konuşan karakter | Yarım bırakılan espri |
 | 10 | Kürdan deneyip çuvallıyor, sonra ustaların yolu (09 gibi birinci ağızdan) | Kahraman tehlikede, ipin ucunda | 72 sn | Komik 3D çizgi film, dağ ve manastır (09 gibi) | Baştaki şakanın sonda gerçek çıkması |
+| 11 | Kürdan'ın annesine mektubu, büyük olayı acemi bir kürekçinin gözünden | Her şey normal sanılırken kamera açılır: deniz yok | 74 sn | Komik 3D çizgi film, kalabalık tarihî sahneler, harita | Söylediği sözün o anda boşa çıkması (suya düşer) |
 
 ## Sıradaki fikirler
 
@@ -95,3 +97,9 @@ Yayınlanan başlık, önerilenden farklı olabilir.
 - **Açıklama:** Kürdan, 300 metrelik kayalıkta Sümela Manastırı'nın nasıl yapıldığını deneyerek anlatıyor. Duvarı üç saniye dayandı, ustalarınki yüzyıllar. Kuruluş hikâyesi efsanedir; taşların yukarı nasıl taşındığını anlatan bir kaynak bulamadık. Görüntüler mizahi canlandırmadır. Kaynaklar: sumela.gov.tr, Habertürk/DHA (360 tonluk kaya), Wikipedia. Sence o taşları nasıl çıkardılar? Yorumlara yaz!
 - **Hashtag:** #shorts #sümela #trabzon #mühendislik #ilginçbilgiler
 - **Etiketler:** sümela manastırı, sümela nasıl yapıldı, trabzon, maçka, kaya kilisesi, su kemeri, kemer nasıl çalışır, tarihi yapılar, ilginç bilgiler, kürdan
+
+### 11 İstanbul'un fethi
+- **Başlık:** Gemiler Karadan Nasıl Yürüdü? Kürdan Anlatıyor
+- **Açıklama:** Yıl 1453. Kürdan'ın ilk iş günü: kürek çekiyor ama ortada deniz yok! Fatih Sultan Mehmed'in gemileri karadan Haliç'e indirmesini acemi bir kürekçinin gözünden izle. Havada kürek çekildiğini dönemin tarihçisi Kritovulos yazıyor. Kürdan'ın maceraları ve konuşmalar mizahi canlandırmadır. Kaynaklar: Kritovulos, Nicolò Barbaro'nun günlüğü, Prof. Feridun Emecen. Sence gemiyi yokuş yukarı mı çekmek zor, yokuş aşağı mı tutmak?
+- **Hashtag:** #shorts #istanbulunfethi #fatihsultanmehmet #tarih #1453
+- **Etiketler:** istanbulun fethi, fatih sultan mehmet, gemiler karadan nasıl yürütüldü, 1453, haliç zinciri, osmanlı tarihi, kızak, ilginç bilgiler, kürdan

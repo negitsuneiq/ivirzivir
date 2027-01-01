@@ -1,0 +1,35 @@
+# Fetih + Kürdan: çekim planı (74 sn, komik çizgi film, hızlı). Kürdan acemi kürekçi; olanları ANNESİNE MEKTUP gibi anlatıyor.
+Kürdan kamera karşısında, abartılı beden oyunu (hazırlan-yap-tepki). Şaka hep Kürdan'a. Sultan Mehmed ağırbaşlı, YALNIZ ARKADAN (sultanArka), yüzü hiçbir karede görünmez, şaka konusu olmaz.
+Modüller: `import {kurdan} from './kurdan.js'` (poz sözlüğü dosyada), `import * as F from './fetih.js'` (gemi, kizak, kutukYolu, adam tipleri, sultanArka, sarikTak, deniz, sur, galata, sehir, zincir, karaka, otag, tug, top, zemin; isik, gokTex, bulut, orman). Bunları DEĞİŞTİRME; eksiği kendi modülünde yap. Kürdan'a HER çekimde `F.sarikTak(q)` (kırmızı sarık).
+Gemi +X'e bakar, omurga y=0, güverte F.GUV; kürekçiler kıça (-X) bakar. `g.add(F.kizak())` ile kızak; kütük yolunun üst kotu gemi y=-.55'te. `yol.don(s)`: gemi s metre ilerleyince. Gemi.cek(t,faz), gemi.yelken(t,k) her karede. gemi({bos:[sıra,yan]}) Kürdan'ın yeri; elleri kürek sapına (gemi.elYer(i,y)) değsin; sarık/diken komşulara girmesin (yanındaki oturakları boşaltmak için tayfa üyelerini gizle).
+İmza: her fonksiyon (t,k,agz,cam). t video saniyesi, k çekim içi 0..1, agz ağız açıklığı 0..1 (Kürdan yüzü görünüyorsa poz agiz:agz). Yazı koyma (etiketleri kurgu koyar).
+Yasak: kan, ölüm, yaralı, vurulan insan, dinî/millî alay, ay-yıldızlı bayrak, minareli Ayasofya, dürbün, tüylü yeniçeri, kamçı, kalyon Osmanlı gemisi, hayvanın gemi çekmesi. Taklit etme: Zonaro tablosu (kıyıda beyaz atlı eliyle işaret eden sultan, sağdan inen gemiler), burca bayrak dikme, kemer altından atlı giriş, gece meşaleli gemi çekme. Fetih coşkulu ve saygılı.
+
+## s1.js `tekne(env)` (A)
+- acilis(0–3.72) "Anne, ilk iş günüm! Gemideyim, kürek çekiyorum": ilk kare bile canlı. Kürdan'a yakın, iki eliyle hevesle kürek çekiyor, arkada yelken ve yalnız gökyüzü/bulut; her şey denizdeymiş gibi. 0.3'te eliyle kameraya selam.
+- yok(3.72–5.85) "Bir sorun var: Deniz yok!": 3.9 küreğine bakar, kürek çimen/çalı savurur; 4.85'te kamera HIZLA geri/yukarı açılır: gemi yemyeşil tepede, kızak ve kütükler üstünde! Bir keçi gemiye bakar, geviş getirir.
+- tirman(5.85–8.25) fısıltı "Gemi şu an, tepeye tırmanıyor": yandan geniş plan, yokuş ~17°, önde halat çeken askerler, yelken şişkin. Gemi yokuşla aynı açıda.
+- kaptan(8.25–12.05) 8.3 Kürdan çekinerek el kaldırır, arkasındaki iri bıyıklı kaptana (adam tip 'kaptan') döner: "Yanlış yola mı saptık?"; 10.64'te kaptan dev ağızla bağırır "Çek!", hava dalgası Kürdan'ın dikenlerini ve sarığını geriye yatırır; 11.3 Kürdan deli gibi kürek çeker. (8-14. sn: ekranın y≈%71'inde abone işareti var, orası sade.)
+## s2.js `sehirler(env)` (B)
+- kusatma(12.05–15.5): görkemli geniş plan: 1453 İstanbul'u, kara surları (sur kat:2), önünde otağ ve çadırlar, tuğlar; kamera alçaktan süzülür. Kürdan ön planda çadır önünde kürek taşırken yanlışlıkla bir şeyi devirir.
+- zincirli(15.5–20.0): Haliç ağzı; 16.6 dev zincir su üstünde gerilir (baklalar iri), 17.3 küçük Osmanlı gemisindeki Kürdan zincire tok diye dayanır; 18.1–19 zincirin arkasından dev karakalar yükselir, gölgeleri Kürdan'a düşer, yutkunur.
+- plan(20.0–24.3): tepede sultanArka, önünde Haliç/şehir manzarası (ya da masada kabartma harita). 20.4 sultan görünür (ağır, görkemli müzik); 21.8 "denizden" zincirli ağza kırmızı çarpı benzeri engel; 23.06 "karadan" kol uzanır, tepeyi aşan parlak altın çizgi çizilir ve Haliç'e iner. Kürdan kenardan bakar, ağzı açık kalır.
+- nobetci(54.95–58.85): Haliç surunda Bizans nöbetçisi (adam 'nobetci', mızrak elde) esner; 55.6 aşağı bakar; 56.0–56.9 gözünü ovuşturur; 57.0–58 bir daha; arkasında/altında Haliç dolusu kırmızı-beyaz yelken. Kürdan gemiden ona el sallar.
+- savunma(58.85–62.15): savunmacılar surda bir sağa bir sola koşuşur, sıra ikiye bölünür (üstten görünüş: şehir, iki kenar; insanlar kara surundan Haliç suruna akar). Tatlı karmaşa, çarpışan iki nöbetçi.
+- toplar(62.15–63.97): dev top (F.top) ateşler (62.9), duman halkası, sarsıntı; ekranda surdan taş toz kalkar (insan yok). Kürdan kulaklarını tıkamış, geri tepmeyle takla atar.
+- fetih(63.97–67.5) "Elli üç günün sonunda, İstanbul fethedildi": gün doğumu, altın ışık, Haliç'te sıralanmış gemiler, şehir; 65.8'de kamera yükselir, martılar, tuğlar; gemicilerin sevinci, sultanArka uzakta tepede sakin. Kürdan sarığını çıkarıp havaya atar. Görkemli ve saygılı.
+## s3.js `yol(env)` (C)
+- duzle(24.3–26.0): işçiler (adam asker) kazma kürekle tepede yolu düzler; Kürdan tokmakla dövüp kendini zıplatır.
+- kutuk(26.0–27.65): kütükler tak tak tak sırayla yere dizilir (ritmik), kamera önlerinde kayar; son kütük Kürdan'ın ayağının dibine.
+- yag(27.65–28.45): Kürdan fıçıdan/kovadan parlak sarı yağı döker (bol bol).
+- kay(28.45–30.72) "Yağı fazla kaçırmışlar": Kürdan bir adım atar, ayağı kayar; yerinde koşar, sonra kollar çırparak bütün yolu kayar, kameraya doğru gelir, yüzü kadraja yapışır.
+- kizak(30.72–33.85): 31.0–31.9 gemi kızağa oturur (suyun kıyısında ya da yukarıdan iner gibi), 32.1–33.6 askerler halatlara asılır "heyy"; halatlar gerilir; Kürdan halatın ucunda havada sallanır.
+- yuru(33.85–36.45): MÜHENDİSLİK anı, yakın ve net: dönen kütükler üstünde kızak ilerler; arkada kalan kütüğü işçi alıp öne koşturur; hareket okları/çizgileri. Kürdan bir kütüğün üstünde koşar (sirk topu gibi).
+- deneme(36.45–41.5): küçük bir gemi (gemi({L:7,...}) ya da scale .55); 37.3 küçüklüğü görünür, büyük gemilerin yanında oyuncak gibi; 39.06 "Ben hangisindeydim?" büyük gemiler sırayla gösterilir; 40.1 "Tabii ki onda": Kürdan mini gemide dizleri kulağında sıkışmış, donuk bakar; 40.9 gemi bir hopp eder.
+## s4.js `sefer(env)` (D)
+- havada(41.5–45.5) 41.8 yelkenler açık (yelken şişer), 42.9 davulcu (adam, göğsünde davul) gümletir, 43.8–45 bütün tayfa ve Kürdan havada kürek çeker: kürekler boşta; kamera geminin yanında kayar, altta kütükler döner. En neşeli an!
+- tarihci(45.5–49.15) "Uydurmuyorum, dönemin tarihçisi böyle yazmış": Kürdan kameraya ciddi, elini kalbine; 46.5 dev eski kitap açılır, içinde bu sahnenin eski usul çizimi (karada gemi, havada kürek; yazı yerine karalama satırlar), tüy kalem; Kürdan büyük kitabı gösterir.
+- zor(49.15–50.62): "Yokuş yukarı zordu": Kürdan ve askerler ter içinde gemiyi arkadan iter/halatla çeker, yüz mosmor.
+- asagi(50.62–52.52) "Yokuş aşağı, daha kötüymüş!": gemi tepeyi aşar, burnu aşağı düşer, hızla kayar! Kamera pruvada Kürdan'ın yüzünde: dikenler geriye yatık, yanaklar titrer, arkada askerler frenlemek için halata asılıp sürüklenir.
+- halic(52.52–54.95): ilk gemi Haliç'e ŞLAP diye iner (53.3), kamera yükselir: tepeden aşağı ve suda sıra sıra gemiler (InstancedMesh ya da basit kopya), onlarca yelken; karşıda şehir.
+- final(67.5–73.92): sakin Haliç, akşam ışığı. Kürdan küpeştede oturmuş, elinde mektup ve tüy kalem; 67.9 annesine gülümser, 68.7 göğsünü kabartır "artık denizciyim"; 70.0 "Hem, daha bir damla bile ıslanmadım": 71.5'te kendini beğenmiş geriye yaslanır, 72.05'te küpeşteden arkaya devrilir, 72.35 ŞLAP (su sütunu); 72.8 su yüzüne ağzından su fışkırtarak çıkar, gözlük yamuk, sarık başının üstünde yüzer; mektup yanına süzülür. 73.9'a kadar canlı.

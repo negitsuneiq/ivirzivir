@@ -1,0 +1,32 @@
+import {tekne} from './s1.js';import {sehirler} from './s2.js';import {yol} from './s3.js';import {sefer} from './s4.js';import {agizAc} from './agiz.js';
+const K={a:tekne,b:sehirler,c:yol,d:sefer};
+//---
+// çekim(başlangıç, bitiş, modül, fonksiyon, yazı, sert kesme)
+const cek=(a,b,k,fn,hud=()=>{},sert=1)=>{add(a,()=>get(k,K[k]).s,t=>get(k,K[k])[fn](t,u(a,b,t),agizAc(t),cam),hud);sh[sh.length-1].sert=sert};
+const dev=(t,t0,ad,s=130,c=BY,y=270)=>{const k=pop(t,t0);if(k){f(900,s);big(ad,W/2,y,Math.min(s,s*900/g.measureText(ad).width),c,1,k)}};
+const kucuk=(t,t0,ad,o={})=>{const k=pop(t,t0);k&&pill(ad,W/2,o.y||270,{k,s:54,c:SR,...o})};
+cek(0,3.72,'a','acilis',t=>dev(t,-.3,'İLK İŞ GÜNÜM',140,SR));
+cek(3.72,5.85,'a','yok',t=>dev(t,at(0,'deniz')-.05,'DENİZ YOK!',160,KZ));
+cek(5.85,8.25,'a','tirman');
+cek(8.25,12.05,'a','kaptan',t=>dev(t,at(1,'çek')-.05,'ÇEK!',210,KZ));
+cek(12.05,15.5,'b','kusatma',t=>dev(t,at(2,'bin')-.1,'1453',190,SR));
+cek(15.5,20,'b','zincirli',t=>t<at(2,'dev')-.1?kucuk(t,at(2,'zincir')-.05,'HALİÇ ZİNCİRİ'):0);
+cek(20,24.3,'b','plan',t=>t<at(3,'karadan')-.1?kucuk(t,at(3,'sultan'),'SULTAN MEHMED’İN PLANI'):dev(t,at(3,'karadan')-.05,'KARADAN!',160,SR));
+cek(24.3,26,'c','duzle',t=>kucuk(t,at(4,'yolu'),'1. YOLU DÜZLE'));
+cek(26,27.65,'c','kutuk',t=>kucuk(t,at(4,'kütükleri')-.05,'2. KÜTÜKLERİ DİZ'));
+cek(27.65,28.45,'c','yag',t=>kucuk(t,at(4,'yağlamışlar'),'3. YAĞLA'));
+cek(28.45,30.72,'c','kay');
+cek(30.72,33.85,'c','kizak',t=>kucuk(t,at(5,'kızağa')-.05,'KIZAK'));
+cek(33.85,36.45,'c','yuru',t=>kucuk(t,at(5,'döndükçe')-.05,'KÜTÜKLER DÖNER, GEMİ GİDER'));
+cek(36.45,41.5,'c','deneme',t=>t<at(6,'ben')-.1?kucuk(t,at(6,'denemeyi'),'İLK DENEME'):0);
+cek(41.5,45.5,'d','havada',t=>dev(t,at(7,'havada')-.05,'HAVADA KÜREK!',130,SR));
+cek(45.5,49.15,'d','tarihci',t=>kucuk(t,at(7,'dönemin'),'KRİTOVULOS, 15. YÜZYIL'));
+cek(49.15,50.62,'d','zor');
+cek(50.62,52.52,'d','asagi',t=>dev(t,at(8,'aşağı')-.05,'YOKUŞ AŞAĞI!',130,KZ));
+cek(52.52,54.95,'d','halic',t=>dev(t,at(9,'yetmiş')+.1,'70 KADAR GEMİ',140,SR));
+cek(54.95,58.85,'b','nobetci');
+cek(58.85,62.15,'b','savunma',t=>kucuk(t,at(10,'asker'),'SAVUNMA BÖLÜNÜR'));
+cek(62.15,63.97,'b','toplar');
+cek(63.97,67.5,'b','fetih',t=>t<at(11,'istanbul')-.1?dev(t,at(11,'elli')-.05,'53 GÜN',170,BY):dev(t,at(11,'istanbul')-.05,'İSTANBUL FETHEDİLDİ',130,SR));
+cek(67.5,DUR,'d','final');
+const EV={selam:.3,acil:4.85,kec:5.3,cek:10.64,devir:14.2,zincir:16.6,tok:17.3,karaka:18.1,sultan:20.4,cizgi:23.06,kutuk:26.1,yag:27.75,kay:28.6,yapis:30.3,otur:31.5,halat:32.3,hop:40.9,yelken:41.8,davul:42.9,kitap:46.5,dusus:50.9,slap:53.3,ovus:56,ovus2:57,kos:59,atesle:62.9,sevinc:65.8,devril:72.05,slap2:72.35,fiskir:72.8};
