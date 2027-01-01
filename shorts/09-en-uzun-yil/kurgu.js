@@ -1,0 +1,34 @@
+import {ezilme,taht} from './s12.js';import {tarla,rahipler} from './s34.js';import {gozlem,civi} from './s56.js';import {yeni,temmuz} from './s789.js';import {agizAc} from './agiz.js';
+//---
+const K={ez:ezilme,ta:taht,tr:tarla,rh:rahipler,go:gozlem,cv:civi,ye:yeni,te:temmuz};
+// çekim(başlangıç, bitiş, sahne, fonksiyon, yazı, sert kesme)
+const cek=(a,b,k,fn,hud=()=>{},sert=1)=>{add(a,()=>get(k,K[k]).s,t=>get(k,K[k])[fn](t,u(a,b,t),agizAc(t),cam),hud);sh[sh.length-1].sert=sert};
+const dev=(t,t0,ad,s=130,c=BY,y=270)=>{const k=pop(t,t0);if(k){f(900,s);big(ad,W/2,y,Math.min(s,s*900/g.measureText(ad).width),c,1,k)}};
+const kucuk=(t,t0,ad,o={})=>{const k=pop(t,t0);k&&pill(ad,W/2,o.y||265,{k,s:52,c:SR,...o})};
+cek(0,2.3,'ez','ezilmeWide');
+cek(2.3,5.9,'ez','ezilmeYakin',t=>dev(t,at(0,'445')-.1,'445 GÜN',170,SR,190));
+cek(5.9,9.2,'ta','tahtGiris',t=>dev(t,at(1,'jül')-.1,'JÜL SEZAR',150,SR),0);
+cek(9.2,11.15,'ta','tahtYakin');
+cek(11.15,13.95,'ta','tahtKavga');
+cek(13.95,16.95,'tr','senlik',t=>t<at(2,'yok')-.1?kucuk(t,14.05,'HASAT BAYRAMI'):dev(t,at(2,'yok')-.1,'HASAT YOK!',140,KZ),0);
+cek(16.95,19,'tr','filiz');
+cek(19,21.5,'tr','kayma');
+cek(21.5,23,'rh','suclu',t=>dev(t,at(3,'suçlu')-.05,'SUÇLU KİM?',140,SR),0);
+cek(23,25,'rh','gizlice');
+cek(25,27.5,'rh','uzat',t=>dev(t,at(3,'uzatıyorlar')-.1,'UZAT!',150,'#7be08a'));
+cek(27.5,29.9,'rh','kisalt',t=>dev(t,at(3,'kısa')-.1,'KISALT!',150,KZ));
+cek(29.9,33.45,'go','giris',t=>dev(t,at(4,'gök')-.1,'SOSİGENES',130,SR),0);
+cek(33.45,34.15,'go','parmak');
+cek(34.15,36.85,'go','kapat');
+cek(36.85,38.95,'cv','civiAy',t=>dev(t,at(5,'fazladan')-.1,'+ YENİ AYLAR',120,SR),0);
+cek(38.95,41.7,'cv','sayac');
+cek(41.7,45.4,'cv','karisik',t=>dev(t,at(5,'karışıklık')-.1,'KARIŞIKLIK YILI',120,KZ));
+cek(45.4,48.3,'ye','acilis',()=>{},0);
+cek(48.3,49.45,'ye','sayi');
+cek(49.45,52.65,'ye','artik');
+cek(52.65,54.95,'te','imza',()=>{},0);
+cek(54.95,58.9,'te','july');
+cek(58.9,60.75,'te','martaDon');
+cek(60.75,61.85,'te','yutkun');
+cek(61.85,64.8,'te','kacis');
+const EV={};
