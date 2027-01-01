@@ -37,6 +37,6 @@ window.PRE=1;window.frame=(t,fmt='image/jpeg')=>{let i=0;while(i+1<sh.length&&t>
  if(c.test){test();return cv.toDataURL(fmt,.97)}
  const draw=(o,k,a)=>{o.up(t);cam.updateProjectionMatrix();cam.updateMatrixWorld();re.render(o.sc(),cam);g.globalAlpha=a;const w=W*k,h=H*k;g.imageSmoothingQuality='high';g.drawImage(re.domElement,(W-w)/2,(H-h)/2,w,h);g.globalAlpha=1};
  const x=c.sert?9:(t-c.t0)/XF;if(i>0&&x<1){draw(sh[i-1],1+.12*x,1);draw(c,1.12-.12*eo(0,1,x),clamp(x*1.15))}else draw(c,1,1);
- g.fillStyle=vg;g.fillRect(0,0,W,H);if(!q.has('temiz')){c.hud(t);caption(t);if(t<10)begen(g,t);begen(g,t,{abone:false,t0:BEG})}
+ g.fillStyle=vg;g.fillRect(0,0,W,H);if(!q.has('temiz')){c.hud(t);if(t<TEST0||t>=at(3,'işte')-.04)caption(t);if(t<10)begen(g,t);begen(g,t,{abone:false,t0:BEG})}
  return cv.toDataURL(fmt,.94)};
 window.ready=true;

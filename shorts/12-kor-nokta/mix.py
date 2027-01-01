@@ -122,7 +122,9 @@ a,z=e['kandir'],e['basa'];B=olcu(a,z,8,.6)
 cal(pizz,B,'F3:1 r:1 Ab3:1 G3:1 Gb3:1 r:1 F3:1 E3:1',1.1,-.2);cal(bas,B,'F2:4 Db2:2 C2:2',.9);vur(B,8,'..f...f.',.5)
 put(M,islik(77,80,B(3)-B(1),.7,.15),B(1),.45,.35);put(M,islik(79,72,B(7)-B(4),1.6,.15),B(4),.45,.35)
 # 8) başa sar: açılış ezgisi tersten, do yedili üstünde; son vuruş bir sonraki turun konuşu
-a=e['basa'];B=olcu(a,D+e['kon'],16)
+a,z=e['basa'],e['fikir'];B=olcu(a,z,14)  # geri sarma, sonra soran ezgi
+cal(marimba,B,'G4:1 E4:1 C4:1 Bb3:1 C4:1 E4:1 r:2 G4:1 A4:1 Bb4:2 A4:1 C5:1',.9,-.15);cal(bas,B,'C2:4 r:4 C2:3 E2:3',.8);vur(B,14,'D..f..s.D..f.s',.5)
+a=e['fikir'];B=olcu(a,D+e['kon'],16)
 cal(marimba,B,'B4:1 D5:1 E5:2 Bb4:1 G4:1 r:1 Bb4:1 | C5:1 D5:1 F5:2',.95,-.15);cal(klarnet,B,'r:4 Bb4:1 G4:1 r:1 Bb4:1 | C5:1 D5:1 F5:1',.45,.25,.6)
 esl(B,'Gm C7 F',.85,.28);vur(B,11,'D.sfD.s.',.5)
 cal(pizz,B,'G4:1 A4:1 Bb4:1 B4:1',.8,-.1,1,12);cal(bas,B,'C2:2 C3:1 B2:1',.8,-.08,1,12)  # do -> fa: başa bağlar
@@ -157,7 +159,7 @@ fx(vus(.5,250,1200),e['iki']-.1,-14,-.6);fx(vus(.5,250,1200),e['iki'],-14,.6);fx
 # geri sarma: hızlanan vuş + geriye dönen çark tıkırtısı; zıplama yayı
 fx(vus(1.1,250,1900,.6)[::-1],e['basa']-.05,-9,-.2);q=e['basa']
 for i in range(11): q+=.05+.012*i;fx(tik(520-18*i),q,-15-.3*i,.5*np.cos(i))
-fx(vus(.7,250,1500),at(7,'başa')-.1,-12,.3);fx(yay_(170,.6),e['zipla'],-8);fx(islik(65,86,.5,.7),e['zipla']+.06,-14);fx(vus(.5),e['zipla']+.05,-10)
+fx(vus(.7,250,1500),at(7,'başa')-.1,-12,.3);[fx(tik(700+40*(i%3)),b+.14+i*.04,-20,-.15) for b in(at(7,'kaç')+.1,at(7,'sıradaki')+.1) for i in range(11)];fx(pit(560),at(7,'yorumlara')-.03,-14,0);fx(yay_(170,.6),e['zipla'],-8);fx(islik(65,86,.5,.7),e['zipla']+.06,-14);fx(vus(.5),e['zipla']+.05,-10)
 
 # ---- YANKI, DÖNGÜ, DENGE
 def ir(d,k,lp): x=rng.standard_normal((2,int(d*S)))*np.exp(-T(d)*k);x=flt(flt(x,lp),250,'high');return x/np.sqrt((x**2).sum(1,keepdims=True))
@@ -175,7 +177,7 @@ else: v=np.zeros(N);on=np.zeros(N);m=on>.5
 X=np.arange(N)/S;a,z=e['test0'],e['test1']
 def duz(X,w): return np.sqrt((rms(KW(X[0]),w,'wrap')**2+rms(KW(X[1]),w,'wrap')**2)/2)
 br=duz(M,1.0);ref=np.percentile(br,65)
-OT=[(0,0),(e['bak'],0),(a-1.2,-1),(a,-4),(z,-4),(z+1.2,1),(e['kesit'],1),(e['hucre'],0),(e['boya'],0),(e['sus'],0),(tt[1],1),(e['iki']-.1,1),(e['iki'],1),(e['kandir']-.1,0),(e['kandir']+.1,3),(e['basa']-.1,3),(e['basa'],-1),(e['zipla'],0),(D,0)]
+OT=[(0,0),(e['bak'],0),(a-1.2,-1),(a,-4),(z,-4),(z+1.2,1),(e['kesit'],1),(e['hucre'],0),(e['boya'],0),(e['sus'],0),(tt[1],1),(e['iki']-.1,1),(e['iki'],1),(e['kandir']-.1,0),(e['kandir']+.1,3),(e['basa']-.1,3),(e['basa'],-1),(e['yorum'],0),(e['fikir'],0),(e['zipla'],0),(D,0)]
 oto=np.interp(X,*zip(*OT));M*=VL/ref*np.clip(ref/br,.3,3.5)**.7*10**((-19.5*on-12.5*(1-on)+oto)/20)
 M*=np.interp(X,[0,a-.3,a+.7,z-.01,z,D],[1,1,0,0,1,1])  # deneyde ezgi kuyruğu bile kalmaz
 for q,y in(tt,): # gerçek sessizlik

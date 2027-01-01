@@ -5,4 +5,4 @@
 [confident] Gözünün arkasında, görme sinirinin çıktığı bir yer var. Orada ışığı algılayan hücre yok.
 [surprised] Beynin de bu boşluğu, etrafındaki renge boyuyor. [playful] Sana haber bile vermiyor!
 [warmly] İki gözün açıkken, biri diğerinin açığını kapatıyor.
-[playful] Vücudun seni kandırıyor! Kaybolmadıysam başa sar, bu sefer daha yavaş.
+[playful] Vücudun seni kandırıyor! [confident] Kaybolmadıysam başa sar! [curious] Kaç santimde kayboldum? [excited] Sıradaki video ne olsun? Yorumlara yaz!

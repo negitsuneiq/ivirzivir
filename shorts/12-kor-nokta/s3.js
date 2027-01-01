@@ -222,4 +222,5 @@ export function beyin(env){
   const bo=gir*(1-cik);ok.visible=bo>.015;ok.position.set(0,1.42,-1.3);ok.scale.setScalar(Math.max(.01,bo));ok.rotation.z=(t-43.1)*2.1+2.6*cik*cik; // + yön = saatin tersi
   tozla(t-46.07,V(0,0,0),1.0,.45);
   const e=ss(45.4,46.5,t);kadra(cam,V(0,2.35,lerp(11.9,11.4,e)),V(0,1.2,0),30,lerp(.42,.41,e),0,0)};
- return{s,boya,sus,iki,kandir,basa}}
+ const fikir=(t,k,ag,cam)=>{basa(t,k,ag,cam);ok.visible=false}; // aynı oyun, oksuz
+ return{s,boya,sus,iki,kandir,basa,fikir}}

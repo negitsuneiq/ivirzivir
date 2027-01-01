@@ -1,9 +1,9 @@
 # 12 · Gözündeki kör nokta (seri: Vücudun Seni Kandırıyor)
 
-İzleyici telefonu yüzüne yaklaştırır, Kürdan gözünün önünde kaybolur. 46,8 sn. Ses: Fatih Yıldırım (`eleven_v4`), testteki sessizlikler sonradan uzatıldı.
+İzleyici telefonu yüzüne yaklaştırır, Kürdan gözünün önünde kaybolur. 49,8 sn. Ses: Fatih Yıldırım (`eleven_v4`), testteki sessizlikler sonradan uzatıldı.
 
 ## Dosyalar
-- `metin.txt`, `ses/okuma.txt`: metin. `ses/ham.mp3`: ElevenLabs çıktısı. `ses/zaman.py`: sessizlikleri ekler; `el.mp3`, `voice.wav`, `timing.json` üretir (`hiza.py` kullanılmadı)
+- `metin.txt`, `ses/okuma.txt`: metin. `ses/ham.mp3`: ElevenLabs çıktısı; son satır `ses/ham2.mp3` (yorum çağrısı sonradan eklendi). `ses/zaman.py`: sessizlikleri ekler; `el.mp3`, `voice.wav`, `timing.json` üretir (`hiza.py` kullanılmadı)
 - `cati.js` içindeki `test()`: test ekranı. `kurdan_test.png`: oradaki Kürdan (`testresim.js` üretir)
 - `s1.js` açılış ve hazırlık, `s2.js` gözün içi, `s3.js` beyin ve final, `kurgu.js` kurgu, `mix.py` müzik, `PLAN.md` çekim planı
 
