@@ -19,6 +19,14 @@ Run `scripts/neon.sh check`.
 - `ERROR`: show the message; do not treat it as a sign-in problem.
 
 ### Sign in
+
+Short way, try it first (the user is on a phone, with no PC):
+1. `scripts/neon.sh login` prints a Google link. Give it to the user as a tappable link and ask for the code. Never ask for a password or 2FA code.
+2. `scripts/neon.sh code 'CODE'` finishes the sign-in and runs `check`. Each link works with its own code only; after a failure, run `login` again.
+3. Before sending any file, open `agy` in tmux as below and confirm data sharing is off; `agy login` does not show that screen.
+
+Full way, if the short one fails:
+
 1. In an empty folder: `tmux new-session -d -s agy -x 250 -y 50 ~/.local/bin/agy`, wait about 10 s, read it with `tmux capture-pane -p -J -t agy`.
 2. Choose "Continue with Google" (Enter). Give the user the full URL as a link (it may wrap over lines: join them) and ask for the authorization code. The user approves it; never ask for a password or 2FA code.
 3. Type the code with `tmux send-keys -t agy -l 'CODE'`, then Enter.
