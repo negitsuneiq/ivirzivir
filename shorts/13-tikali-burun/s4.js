@@ -204,11 +204,12 @@ export function beyinoda(env){
   l.rotation.z=PI/2;l.rotation.y=-a;
  }
  const otur=new THREE.Group();otur.position.set(0,.48,0);san.add(otur);
- cizili(new RoundedBoxGeometry(1.12,.16,.96,4,.07),sanM,[0,0,0],otur,'.018');
- const sirt=cizili(new RoundedBoxGeometry(1.06,1.15,.16,4,.07),sanM,[0,.64,-.42],otur,'.018');
+ cizili(new RoundedBoxGeometry(1.18,.16,.96,4,.07),sanM,[0,0,0],otur,'.018');
+ const sirt=cizili(new RoundedBoxGeometry(1.12,1.38,.16,4,.07),sanM,[0,.74,-.44],otur,'.018');
  sirt.rotation.x=-.12;
+ cizili(new RoundedBoxGeometry(.82,.14,.18,3,.05),parlak(0x27c5d2,.35),[0,1.42,-.5],otur,'.012');
  // kolçaklar
- for(const sx of[-.56,.56])cizili(new RoundedBoxGeometry(.12,.09,.62,3,.04),parlak(0x27c5d2,.35),[sx,.28,-.06],otur,'.012');
+ for(const sx of[-.58,.58])cizili(new RoundedBoxGeometry(.12,.09,.62,3,.04),parlak(0x27c5d2,.35),[sx,.28,-.06],otur,'.012');
 
  // --- KONTROL MASASI (konsol) ---
  const masa=new THREE.Group();masa.position.set(0,0,1.25);ODA.add(masa);
@@ -229,44 +230,44 @@ export function beyinoda(env){
  cizili(new THREE.CylinderGeometry(.17,.19,.08,24),mCer,[-1.25,1.02,-.2],masa,'.012');
  mesh(new THREE.CircleGeometry(.14,24).rotateX(-PI/2),duzM(0x163854),[-1.25,1.066,-.2],masa).castShadow=false;
 
- // --- KAR TANESİ LAMBASI (masanın üstünde, ortada-solda) ---
- const karG=new THREE.Group();karG.position.set(-.18,1.0,.02);masa.add(karG);
- cizili(new THREE.CylinderGeometry(.26,.3,.1,24),mCer,[0,.05,0],karG,'.013');
- const karKubM=new THREE.MeshPhysicalMaterial({color:0x66f0ff,emissive:0x1ad8ff,emissiveIntensity:1.2,roughness:.18,clearcoat:1});
- cizili(new THREE.SphereGeometry(.23,28,18,0,PI*2,0,PI*.62),karKubM,[0,.09,0],karG,'.014');
+ // --- KAR TANESİ LAMBASI (masanın üstünde, solda — ağzı kapatmasın) ---
+ const karG=new THREE.Group();karG.position.set(-.82,1.0,.02);masa.add(karG);
+ cizili(new THREE.CylinderGeometry(.25,.29,.1,24),mCer,[0,.05,0],karG,'.013');
+ const karKubM=new THREE.MeshPhysicalMaterial({color:0x22c8f0,emissive:0x009ce0,emissiveIntensity:.85,roughness:.2,clearcoat:1});
+ cizili(new THREE.SphereGeometry(.22,28,18,0,PI*2,0,PI*.62),karKubM,[0,.09,0],karG,'.014');
  // üstünde parlak kar tanesi amblemi
- const karSimT=tex(cv(256,256,g=>{g.clearRect(0,0,256,256);cizKar(g,128,128,96,'#ffffff',16)}));
- const karSim=new THREE.Mesh(new THREE.PlaneGeometry(.28,.28),new THREE.MeshBasicMaterial({map:karSimT,transparent:true,toneMapped:false,depthWrite:false}));
- karSim.position.set(0,.22,.19);karSim.rotation.x=-.45;karG.add(karSim);
- const karHalo=glow(0x4cf0ff,1.6,karG);karHalo.position.set(0,.26,0);
+ const karSimT=tex(cv(256,256,g=>{g.clearRect(0,0,256,256);cizKar(g,128,128,96,'#ffffff',18)}));
+ const karSim=new THREE.Mesh(new THREE.PlaneGeometry(.27,.27),new THREE.MeshBasicMaterial({map:karSimT,transparent:true,toneMapped:false,depthWrite:false}));
+ karSim.position.set(0,.22,.19);karSim.rotation.x=-.42;karG.add(karSim);
+ const karHalo=glow(0x36dcff,1.25,karG);karHalo.position.set(0,.24,0);
 
- // --- DEV YEŞİL KOL (onay sahnesinde masanın sağında) ---
- const kolG=new THREE.Group();kolG.position.set(.85,.99,.02);masa.add(kolG);
- cizili(new RoundedBoxGeometry(.44,.22,.56,4,.05),mCer,[0,.11,0],kolG,'.014');
- mesh(new THREE.BoxGeometry(.09,.06,.42),duzM(0x071220),[0,.22,0],kolG).castShadow=false;
+ // --- DEV YEŞİL KOL (onay sahnesinde masanın sağında, ekranda yukarı->aşağı net iner) ---
+ const kolG=new THREE.Group();kolG.position.set(.92,.99,.02);kolG.rotation.y=.35;masa.add(kolG);
+ cizili(new RoundedBoxGeometry(.54,.22,.44,4,.05),mCer,[0,.11,0],kolG,'.014');
+ mesh(new THREE.BoxGeometry(.42,.06,.09),duzM(0x071220),[0,.22,0],kolG).castShadow=false;
  const kolPiv=new THREE.Group();kolPiv.position.set(0,.16,0);kolG.add(kolPiv);
- cizili(new THREE.CylinderGeometry(.042,.048,.78,16),std(0xdbe6f2,.22,.82),[0,.39,0],kolPiv,'.012');
- const kolTopM=parlak(0x4fd37a,.22,{emissive:0x1ea84f,emissiveIntensity:.6});
- const kolTop=cizili(S(.17,24,18),kolTopM,[0,.82,0],kolPiv,'.016');
- const kolHalo=glow(0x4fd37a,1.2,kolPiv);kolHalo.position.set(0,.82,0);
+ cizili(new THREE.CylinderGeometry(.044,.05,.86,16),std(0xdbe6f2,.22,.82),[0,.43,0],kolPiv,'.012');
+ const kolTopM=parlak(0x2ee068,.24,{emissive:0x149c42,emissiveIntensity:.45});
+ const kolTop=cizili(S(.18,24,18),kolTopM,[0,.88,0],kolPiv,'.016');
+ const kolHalo=glow(0x36e870,1.0,kolPiv);kolHalo.position.set(0,.88,0);
 
  // --- TEPEDEKİ DEV BURUN ŞEKLİNDE LAMBA (onay sahnesi) ---
- const burunL=new THREE.Group();burunL.position.set(0,3.15,.55);ODA.add(burunL);
+ const burunL=new THREE.Group();burunL.position.set(0,3.18,.52);ODA.add(burunL);
  // tavan askısı
  cizili(new THREE.CylinderGeometry(.055,.055,1.2,14),koyM,[0,.98,0],burunL,'.012');
- cizili(new THREE.CylinderGeometry(.24,.18,.16,22),mCer,[0,.44,0],burunL,'.014');
- // sevimli çizgi film 3D burun biçimi (yuvarlak sırt + tombul uç + iki burun kanadı + iki koyu delik)
- const bLM=new THREE.MeshPhysicalMaterial({color:0xff5a4a,emissive:0xc92a1e,emissiveIntensity:.55,roughness:.22,clearcoat:.85});
- const bSirt=cizili(new THREE.CapsuleGeometry(.19,.34,10,20),bLM,[0,.12,-.02],burunL,'.018');bSirt.rotation.x=-.22;
- const bUc=cizili(S(.27,26,20),bLM,[0,-.12,.14],burunL,'.018');bUc.scale.set(1.06,.92,1.12);
+ cizili(new THREE.CylinderGeometry(.22,.16,.16,22),mCer,[0,.44,0],burunL,'.014');
+ // sevimli çizgi film 3D burun biçimi (dar kemer + tombul burun ucu + iki yan kanat + önden okunan 2 koyu delik)
+ const bLM=new THREE.MeshPhysicalMaterial({color:0xff5a4a,emissive:0xb8241a,emissiveIntensity:.42,roughness:.24,clearcoat:.85});
+ const bSirt=cizili(new THREE.CapsuleGeometry(.155,.36,10,20),bLM,[0,.14,-.02],burunL,'.018');bSirt.rotation.x=-.24;
+ const bUc=cizili(S(.265,26,20),bLM,[0,-.11,.15],burunL,'.018');bUc.scale.set(1.06,.92,1.14);
  for(const sx of[-1,1]){
-  const kan=cizili(S(.175,20,16),bLM,[sx*.23,-.19,.04],burunL,'.016');kan.scale.set(1.05,.82,1.0);
-  const del=mesh(S(.062,14,10),duzM(0x0b1a14),[sx*.14,-.28,.12],burunL);del.scale.set(1.1,.45,1.3);del.castShadow=false;
+  const kan=cizili(S(.175,20,16),bLM,[sx*.235,-.19,.04],burunL,'.016');kan.scale.set(1.04,.82,1.0);
+  const del=mesh(S(.068,14,10),duzM(0x091612),[sx*.145,-.24,.18],burunL);del.scale.set(1.12,.58,1.1);del.rotation.z=sx*-.22;del.castShadow=false;
  }
- const bHalo=glow(0x4fd37a,2.6,burunL);bHalo.position.set(0,-.1,.22);
+ const bHalo=glow(0x38e872,2.2,burunL);bHalo.position.set(0,-.1,.18);
  // ışık huzmeleri (yeşil yanınca parlar)
- const hizG=new THREE.Group();hizG.position.set(0,-.1,.05);burunL.add(hizG);
- const hizM=duzM(0x88ffb0,{transparent:true,opacity:.85});
+ const hizG=new THREE.Group();hizG.position.set(0,-.1,.04);burunL.add(hizG);
+ const hizM=duzM(0x6eff9e,{transparent:true,opacity:.85});
  for(let i=0;i<8;i++){
   const a=i*PI/4;
   const r=new THREE.Mesh(new THREE.CapsuleGeometry(.024,.22,4,8),hizM);
@@ -275,21 +276,21 @@ export function beyinoda(env){
 
  // --- FENER (yakala sahnesinde Kürdan'ın elinde) ---
  const fener=new THREE.Group();q.kollar[1].el.add(fener);
- fener.position.set(0,.12,.04);fener.rotation.set(PI/2,0,0);
+ fener.position.set(0,.12,.04);
  cizili(new THREE.CylinderGeometry(.065,.058,.32,18),parlak(0x283058,.35,{metalness:.4}),[0,0,0],fener,'.012');
  cizili(new THREE.CylinderGeometry(.11,.068,.12,20),parlak(0xf3c34a,.25,{metalness:.65}),[0,.21,0],fener,'.012');
  mesh(new THREE.CircleGeometry(.098,20).rotateX(-PI/2),duzM(0xfffbe0),[0,.272,0],fener).castShadow=false;
- // fener ışık konisi (yumuşak saydam hüzme)
- const koniG=new THREE.ConeGeometry(1.35,4.8,28,1,true);koniG.translate(0,-2.4,0);
- const koniM=new THREE.MeshBasicMaterial({color:0xfff3b8,transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
- const koni=new THREE.Mesh(koniG,koniM);koni.position.set(0,.28,0);koni.rotation.x=PI;fener.add(koni);
+ // fener ışık konisi (yumuşak saydam hüzme; ucu +Y yönünde genişler)
+ const koniG=new THREE.ConeGeometry(1.18,4.2,28,1,true);koniG.translate(0,-2.1,0);koniG.rotateX(PI);
+ const koniM=new THREE.MeshBasicMaterial({color:0xfff3b8,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,fog:false});
+ const koni=new THREE.Mesh(koniG,koniM);koni.position.set(0,.28,0);fener.add(koni);
 
  // --- TER DAMLASI (yakala sahnesinde beynin yanında) ---
  const ter=new THREE.Group();b.govde.add(ter);
- const terM=parlak(0x52e0ff,.12,{emissive:0x1ba8e0,emissiveIntensity:.35,clearcoat:1});
- cizili(S(.095,18,14),terM,[0,0,0],ter,'.012').scale.set(.85,1.1,.85);
- cizili(new THREE.ConeGeometry(.076,.17,16),terM,[0,.12,0],ter,'.012');
- mesh(S(.024,10,8),duzM(0xffffff),[-.028,.02,.068],ter).castShadow=false;
+ const terM=parlak(0x4ae0ff,.1,{emissive:0x14a0e0,emissiveIntensity:.4,clearcoat:1});
+ cizili(S(.11,18,14),terM,[0,0,0],ter,'.013').scale.set(.85,1.12,.85);
+ cizili(new THREE.ConeGeometry(.088,.2,16),terM,[0,.14,0],ter,'.013');
+ mesh(S(.028,10,8),duzM(0xffffff),[-.032,.025,.08],ter).castShadow=false;
 
  // =====================================================
  // 2) SABIKA FOTOĞRAFI DUVARI (SAB): itiraf
@@ -322,17 +323,17 @@ export function beyinoda(env){
  // üstte sorgu lambası çerçevesi (siluet derinliği)
  cizili(new THREE.BoxGeometry(10,.18,.12),parlak(0x1b2742,.5),[0,.09,-1.04],SAB,'.012');
 
- // Boş sabıka levhası (beynin elinde, YAZISIZ!)
+ // Boş sabıka levhası (beynin elinde, YAZISIZ — ağzı kapatmayacak boyda!)
  const levha=new THREE.Group();SAB.add(levha);
- cizili(new RoundedBoxGeometry(1.12,.68,.055,3,.03),parlak(0x1c2542,.55),[0,0,0],levha,'.014');
+ cizili(new RoundedBoxGeometry(.88,.44,.05,3,.025),parlak(0x1c2542,.55),[0,0,0],levha,'.014');
  // iç çerçeve çizgileri (boş levha estetiği, yazı yok)
- const lT=tex(cv(512,300,g=>{
-  g.fillStyle='#1b233d';g.fillRect(0,0,512,300);
-  g.strokeStyle='#dce6f7';g.lineWidth=10;g.strokeRect(18,18,476,264);
+ const lT=tex(cv(512,256,g=>{
+  g.fillStyle='#1b233d';g.fillRect(0,0,512,256);
+  g.strokeStyle='#dce6f7';g.lineWidth=10;g.strokeRect(18,18,476,220);
   g.strokeStyle='rgba(220,230,247,.38)';g.lineWidth=4;
-  g.beginPath();g.moveTo(46,115);g.lineTo(466,115);g.moveTo(46,185);g.lineTo(466,185);g.stroke();
+  g.beginPath();g.moveTo(46,98);g.lineTo(466,98);g.moveTo(46,158);g.lineTo(466,158);g.stroke();
  }));
- mesh(new THREE.PlaneGeometry(1.02,.58),std(0xffffff,.6,0,{map:lT}),[0,0,.03],levha).castShadow=false;
+ mesh(new THREE.PlaneGeometry(.78,.36),std(0xffffff,.6,0,{map:lT}),[0,0,.028],levha).castShadow=false;
 
  // Flaş parlaması (ekran önü beyaz parıltı sprite'ı)
  const flasSp=glow(0xffffff,9,s);flasSp.visible=false;
@@ -359,11 +360,12 @@ export function beyinoda(env){
 
   s.background.copy(mod=='kar'?BG_KAR:mod=='sab'?BG_SAB:BG_ODA);
   s.fog.color.copy(s.background);
-  s.environmentIntensity=mod=='kar'?.12:mod=='sab'?.65:.52;
-  amb.intensity=mod=='kar'?.18:mod=='sab'?1.05:.88;
-  ana.intensity=mod=='kar'?.22:mod=='sab'?2.35:2.05;
+  s.environmentIntensity=mod=='kar'?.10:mod=='sab'?.65:.52;
+  amb.intensity=mod=='kar'?.14:mod=='sab'?1.05:.88;
+  ana.intensity=mod=='kar'?.18:mod=='sab'?2.35:2.05;
   ana.position.set(2.8,6.5,7.5);ana.target.position.set(0,1,0);
-  dolgu.intensity=mod=='kar'?.12:mod=='sab'?.5:1.5;
+  dolgu.intensity=mod=='kar'?.08:mod=='sab'?.5:1.5;
+  dugM.forEach(dm=>dm.emissiveIntensity=mod=='kar'?.04:.35);
   yesilL.intensity=0;
   karL.intensity=0;
   fenerL.intensity=0;
@@ -376,7 +378,6 @@ export function beyinoda(env){
  // =====================================================
  const panel=(t,k,ag,cam)=>{
   reset('oda');
-  const k_=clamp(k);
   // 32.98'de alarm çakar, 33.06 "serin hava geliyor" -> beyin heyecanla doğrulur!
   const alrm=ss(32.92,33.08,t);
   const dog=geri(33.04,33.48,t,1.65);
@@ -386,33 +387,33 @@ export function beyinoda(env){
   const zevk=ss(33.42,33.6,t);
   const nabiz=.5+.5*sin((t-32.9)*26);
 
-  // kar tanesi lambası yanıp söner
-  const par=alrm*(.45+.55*nabiz);
-  karKubM.emissiveIntensity=.25+2.2*par;
-  karKubM.color.setHex(par>.3?0x8cf8ff:0x2d8fa8);
-  karHalo.visible=par>.08;karHalo.scale.setScalar(1.1+.9*par);karHalo.material.opacity=.35+.55*par;
-  karL.intensity=3.8*par;karL.position.set(-.18,1.35,1.25);
+  // kar tanesi lambası doygun buz mavisi yanıp söner (beyaza patlamaz!)
+  const par=alrm*(.4+.6*nabiz);
+  karKubM.emissiveIntensity=.22+1.05*par;
+  karKubM.color.setHex(par>.25?0x3ce8ff:0x1b7c9c);
+  karHalo.visible=par>.08;karHalo.scale.setScalar(.95+.55*par);karHalo.material.opacity=.28+.42*par;
+  karL.intensity=2.1*par;karL.position.set(-.82,1.35,1.25);
 
   // arkadaki ekran: serin rüzgâr okları
   ekranCiz('serin',t,.3+.7*alrm);
 
   // sandalye beyinle hafif yaylanır
-  san.position.set(0,0,-.32);
-  otur.rotation.y=lerp(.12,0,d1)+.03*sin(t*5)*zevk;
-  otur.rotation.x=lerp(-.22,.06,d1);
+  san.position.set(.05,0,-.34);
+  otur.rotation.y=lerp(.16,0,d1)+.03*sin(t*5)*zevk;
+  otur.rotation.x=lerp(-.24,.06,d1);
 
-  // beyin: başta sandalyede arkaya yaslı, ayaklar masada -> heyecanla öne doğrulur!
-  b.position.set(0,.44,-.18+lerp(-.08,.36,d1));
-  const aySol=L3([-.32,.56,.88,-.85],[-.26,-.42,.35,0],d1);
-  const aySag=L3([.30,.56,.86,-.85],[.26,-.42,.35,0],d1);
-  // eller: başta başın arkasında/yanında rahat -> sonra öne masaya/kar lambasına heyecanlı
-  const elSolP=L3([-.72,1.18,-.15],[-.78,.86+.06*sin(t*16)*zevk,.74],d1);
-  const elSagP=L3([.72,1.18,-.15],[.76,.92-.06*sin(t*16)*zevk,.72],d1);
+  // beyin: başta sandalyede arkaya yaslı, AYAKLAR MASANIN ÜSTÜNDE -> heyecanla öne doğrulur!
+  b.position.set(.05,.58,-.18+lerp(-.1,.34,d1));
+  const aySol=L3([-.12,.45,1.16,-1.18],[-.26,-.52,.28,0],d1);
+  const aySag=L3([.44,.47,1.12,-1.15],[.26,-.52,.28,0],d1);
+  // eller: başta başın arkasında rahat -> sonra heyecanla kar lambasına/öne!
+  const elSolP=L3([-.72,1.22,-.15],[-.78,.86+.06*sin(t*16)*zevk,.74],d1);
+  const elSagP=L3([.72,1.22,-.15],[.76,.94-.06*sin(t*16)*zevk,.72],d1);
   b.poz(t,{
-   y:.08*hop+.04*Math.abs(sin(t*11))*zevk,
+   y:.09*hop+.04*Math.abs(sin(t*11))*zevk,
    esne:-.12*ant+.16*hop+.06*sonen(t-33.46,18,6),
-   don:[lerp(-.26,.16,d1)+.04*sin(t*11)*zevk,lerp(.08,-.04,d1),.05*sin(t*7)*zevk],
-   bak:[lerp(0,-.15,d1),lerp(-.15,-.32,d1)],
+   don:[lerp(-.26,.16,d1)+.04*sin(t*11)*zevk,lerp(.12,-.06,d1),.05*sin(t*7)*zevk],
+   bak:[lerp(.05,-.32,d1),lerp(-.12,-.24,d1)],
    kapak:lerp(.46,0,ss(32.96,33.12,t)),
    kasY:lerp(.05,.95,d1),
    kas:lerp(0,-.25,d1),
@@ -425,10 +426,10 @@ export function beyinoda(env){
    ayak:[aySol,aySag]
   });
 
-  // kamera: kontrol odasını, beyni, kar lambasını ve arka rüzgâr ekranını dolu kadrajla göster
-  const cz=lerp(7.6,6.85,ss(33.0,33.8,t));
-  const cy=lerp(2.25,2.15,d1);
-  kadra(cam,V(lerp(.65,.35,d1),cy,cz),V(0,1.65,.1),34,.42,0,.008*sin(t*2.4));
+  // 3/4 açı: ayaklar masada + sandalye sırtı + kar lambası + arka rüzgâr ekranı hepsi net!
+  const cz=lerp(7.55,6.95,ss(33.0,33.8,t));
+  const cy=lerp(2.42,2.25,d1);
+  kadra(cam,V(lerp(1.55,.85,d1),cy,cz),V(-.05,1.65,.15),35,.41,0,.008*sin(t*2.4));
  };
 
  // =====================================================
@@ -439,7 +440,7 @@ export function beyinoda(env){
   kolG.visible=true;
   burunL.visible=true;
 
-  // 34.60 "açık": dev yeşil kol iner, burun lambası yeşil yanar, beyin kendini alkışlar
+  // 34.60 "açık": dev yeşil kol yukarıdan aşağı iner, burun lambası yeşil yanar, beyin kendini alkışlar
   const ant=tepe(34.24,34.44,t);
   const indir=clamp((t-34.42)/.19);
   const inS=eo(0,1,indir);
@@ -447,46 +448,45 @@ export function beyinoda(env){
   const acik=ss(34.57,34.63,t);
   const alkis=ss(34.72,34.88,t);
 
-  // kol açısı: başlangıçta yukarı/arkaya (-0.52), 34.6'da öne/aşağı (+0.68)
-  const kolAci=lerp(-.52,.68,inS)+.14*otur_;
-  kolPiv.rotation.x=kolAci;
-  kolTopM.color.setHex(acik>.5?0x4fd37a:0xf7c948);
-  kolTopM.emissive.setHex(acik>.5?0x1ec858:0xd98a1a);
-  kolTopM.emissiveIntensity=.4+1.3*acik;
-  kolHalo.visible=acik>.2;kolHalo.scale.setScalar(.9+.6*acik+.2*sin(t*14));
+  // kol açısı Z ekseninde: başlangıçta yüksek (+0.48), 34.6'da aşağı (-0.72) net hareket!
+  kolPiv.rotation.set(0,0,lerp(.48,-.72,inS)-.14*otur_);
+  kolTopM.color.setHex(acik>.5?0x2ee068:0xf5be38);
+  kolTopM.emissive.setHex(acik>.5?0x109c3e:0xb87210);
+  kolTopM.emissiveIntensity=.32+.62*acik;
+  kolHalo.visible=acik>.2;kolHalo.scale.setScalar(.8+.45*acik+.15*sin(t*14));kolHalo.material.opacity=.55*acik;
 
-  // tepedeki dev burun lambası: 34.6'da YEŞİL yanar!
-  bLM.color.setHex(acik>.5?0x4fd37a:0xff5a4a);
-  bLM.emissive.setHex(acik>.5?0x22d962:0x991e16);
-  bLM.emissiveIntensity=.35+1.8*acik;
-  bHalo.visible=acik>.1;bHalo.scale.setScalar(2.2+1.0*acik+.25*sin(t*16));bHalo.material.opacity=.85*acik;
-  hizG.visible=acik>.2;hizG.scale.setScalar(.7+.45*acik+.08*sin(t*18));hizG.rotation.z=t*.9;
-  yesilL.intensity=4.5*acik;
+  // tepedeki dev burun lambası: 34.6'da DOYGUN YEŞİL yanar (beyaza patlamaz!)
+  bLM.color.setHex(acik>.5?0x32e86c:0xff5a4a);
+  bLM.emissive.setHex(acik>.5?0x12a844:0x991e16);
+  bLM.emissiveIntensity=.32+.72*acik;
+  bHalo.visible=acik>.1;bHalo.scale.setScalar(1.9+.7*acik+.2*sin(t*16));bHalo.material.opacity=.52*acik;
+  hizG.visible=acik>.2;hizG.scale.setScalar(.72+.4*acik+.08*sin(t*18));hizG.rotation.z=t*.9;
+  yesilL.intensity=3.2*acik;
 
-  // kar tanesi lambası yumuşak mavi kalsın
-  karKubM.emissiveIntensity=.75;karHalo.visible=true;karHalo.scale.setScalar(1.0);karHalo.material.opacity=.35;
+  // kar tanesi lambası solda yumuşak mavi kalsın
+  karKubM.emissiveIntensity=.6;karHalo.visible=true;karHalo.scale.setScalar(.85);karHalo.material.opacity=.28;
   ekranCiz(acik>.5?'yesil':'serin',t,1);
 
   // sandalye
-  san.position.set(-.15,0,-.45);otur.rotation.set(0,.05,0);
+  san.position.set(-.18,0,-.45);otur.rotation.set(0,.05,0);
 
-  // beyin konumu: masanın arkasında ayakta/yükselmiş ki kolu rahat indirsin ve alkışlasın
+  // beyin: masanın arkasında yükseltilmiş ki ağzı ve alkışlayan elleri net görünsün
   const hop=alkis*Math.abs(sin((t-34.72)*11))*.14;
-  b.position.set(-.12,.45+hop,.12);
+  b.position.set(-.15,.58+hop,.12);
   b.updateMatrixWorld(true);
 
-  // kol topunun beyin yerel koordinatındaki yeri (el tam kolun üstünde dursun!)
+  // kol topunun beyin yerel koordinatındaki yeri (el tam kol topunu kavrar!)
   masa.updateMatrixWorld(true);
   const topW=kolTop.getWorldPosition(V(0,0,0));
   const topL=b.worldToLocal(topW.clone());
 
-  // alkış hareketi
+  // alkış hareketi: çene/göğüs hizasında (gözleri kapatmadan!)
   const clap=.5+.5*sin((t-34.75)*24);
-  const cX=lerp(.12,.38,clap);
-  const elSolAlk=[-cX,.98+.04*clap,.82];
-  const elSagAlk=[cX,.98+.04*clap,.82];
-  const elSolHaz=[-.82,1.12+.14*ant,.55];
-  const elSagKol=[topL.x-.04,topL.y+.02,topL.z];
+  const cX=lerp(.10,.36,clap);
+  const elSolAlk=[-cX,.68+.04*clap,.88];
+  const elSagAlk=[cX,.68+.04*clap,.88];
+  const elSolHaz=[-.82,1.08+.14*ant,.52];
+  const elSagKol=[topL.x-.03,topL.y+.02,topL.z];
 
   const elSolP=L3(elSolHaz,elSolAlk,alkis);
   const elSagP=L3(elSagKol,elSagAlk,alkis);
@@ -494,22 +494,22 @@ export function beyinoda(env){
   b.poz(t,{
    y:0,
    esne:.14*ant-.22*tepe(34.50,34.72,t)+.08*sonen(t-34.62,20,6)+.06*sin((t-34.75)*24)*alkis,
-   don:[lerp(-.08,.18,inS)*(1-alkis)-.06*alkis,lerp(-.22,0,alkis),.08*sin(t*11)*alkis],
-   bak:[lerp(.55,0,alkis),lerp(-.2,.45,alkis)],
+   don:[lerp(-.06,.16,inS)*(1-alkis)-.05*alkis,lerp(-.24,0,alkis),.08*sin(t*11)*alkis],
+   bak:[lerp(.55,0,alkis),lerp(-.15,.42,alkis)],
    kasY:.75+.25*acik,
    kas:-.2,
    agiz:acik>.5?'ac':'gul',
    a:.82,
    el:[
-    {p:elSolP,r:[lerp(-.4,-1.2,alkis),lerp(0,.5,alkis),lerp(.8,-.55,alkis)],m:'ac',b:[-.32,-.1,.2]},
-    {p:elSagP,r:[lerp(-.9,-1.2,alkis),lerp(0,-.5,alkis),lerp(-.3,.55,alkis)],m:alkis>.35?'ac':'yum',b:[.32,-.08,.22]}
+    {p:elSolP,r:[lerp(-.4,.35,alkis),lerp(0,1.25,alkis),lerp(.8,-.18,alkis)],m:'ac',b:[-.32,-.16,.24]},
+    {p:elSagP,r:[lerp(-.6,.35,alkis),lerp(0,-1.25,alkis),lerp(-.4,.18,alkis)],m:alkis>.35?'ac':'yum',b:[.32,-.14,.24]}
    ],
-   ayak:[[-.26,-.42,.12,0],[.26,-.42,.12,0]]
+   ayak:[[-.26,-.52,.12,0],[.26,-.52,.12,0]]
   });
 
-  // kamera: hem tepedeki dev burun lambası, hem beyin, hem dev yeşil kol kadrajda!
+  // kamera: tepedeki dev yeşil burun lambası, beyin, dev yeşil kol hepsi dolu kadrajda!
   const sars=sonen(t-34.60,42,10)*.05;
-  kadra(cam,V(lerp(.25,.0,alkis),2.45+sars,lerp(7.9,8.35,alkis)),V(.08,2.05,.25),37,.41,0,0);
+  kadra(cam,V(lerp(.25,.0,alkis),2.5+sars,lerp(8.1,8.45,alkis)),V(.08,2.08,.25),37,.41,0,0);
  };
 
  // =====================================================
@@ -519,7 +519,8 @@ export function beyinoda(env){
   reset('kar');
   ekranCiz('karanlik',t,0);
   san.visible=false;
-  masa.visible=true;masa.position.set(.75,0,.35);
+  masa.visible=true;masa.position.set(.85,-.22,.45);
+  karKubM.color.setHex(0x13384a);karKubM.emissiveIntensity=.04;karHalo.visible=false;
   fener.visible=true;
   ter.visible=true;
 
@@ -528,8 +529,8 @@ export function beyinoda(env){
   const sok=ss(35.64,35.80,t);
   const tit=sok*sin(t*48)*.018;
 
-  // Beyin: sağ-ortada, yakalanmış, eller yukarı donakalır!
-  const bPos=V(.78,.28,-.35);
+  // Beyin: sağda, eller yukarı donakalır, masanın üstünde tam görünür!
+  const bPos=V(.82,.42,-.52);
   b.position.copy(bPos);
   b.rotation.y=-.26;
   const zpl=tepe(35.62,35.86,t)*.28;
@@ -537,25 +538,25 @@ export function beyinoda(env){
    y:zpl,
    x:tit,
    esne:.22*tepe(35.64,35.85,t)-.08*sonen(t-35.84,22,7),
-   don:[-.08*sok,0,.04*sin(t*36)*sok],
+   don:[-.06*sok,0,.04*sin(t*36)*sok],
    bak:[-.75,.05],
    kapak:0,
    kasY:1.0*sok,
    kas:-.75*sok,
    agiz:sok>.35?'o':'gul',
-   a:.85,
+   a:.88,
    el:[
-    {p:L3([-.85,.8,.4],[-.76,1.76+tit,.22],sok),r:[0,0,.18],m:'ac',b:[-.35,.05,.15]},
-    {p:L3([.85,.8,.4],[.76,1.76-tit,.22],sok),r:[0,0,-.18],m:'ac',b:[.35,.05,.15]}
+    {p:L3([-.85,.8,.4],[-.74,1.72+tit,.24],sok),r:[0,0,.18],m:'ac',b:[-.35,.05,.15]},
+    {p:L3([.85,.8,.4],[.74,1.72-tit,.24],sok),r:[0,0,-.18],m:'ac',b:[.35,.05,.15]}
    ],
-   ayak:[[-.24,-.26,.05,0],[.24,-.26,.05,0]]
+   ayak:[[-.24,-.38,.05,0],[.24,-.38,.05,0]]
   });
 
-  // Ter damlası: beynin şakağından belirip aşağı kayar
-  const td=ss(35.78,36.55,t);
-  ter.visible=t>35.76;
-  ter.position.set(.62,lerp(.34,-.08,td),.48);
-  ter.scale.setScalar(ss(35.76,35.88,t)*1.15);
+  // Ter damlası: beynin şakağında (ekran içi net görünür!)
+  const td=ss(35.76,36.55,t);
+  ter.visible=t>35.74;
+  ter.position.set(.62,lerp(.36,-.08,td),.48);
+  ter.scale.setScalar(ss(35.74,35.86,t)*1.25);
 
   // Kürdan: sol önde, şapkalı, elinde fener, muzaffer!
   kur(t,{
@@ -569,27 +570,33 @@ export function beyinoda(env){
    kafa:[-.04,.38,-.08+.03*sin(t*6)],
    esne:.05*sonen(t-35.65,18,6)
   });
-  q.position.set(-1.12,0,1.65);
+  q.position.set(-.96,0,1.25);
   q.rotation.y=.52;
-  // sol kol belde/havalı, sağ kol feneri beyne doğrultur
   kol(0,[-.68,.78,.12],[-.42,.56,.36],eu(0,0,.5));
-  const fnEl=L3([.55,1.02,.52],[.58,1.06,.78],yak);
-  kol(1,[.62,.84,.36],fnEl,eu(-.18,.38,-.12));
+  const fnEl=L3([.55,1.02,.52],[.58,1.08,.76],yak);
+  kol(1,[.62,.84,.36],fnEl,eu(0,0,0));
 
-  // Fener ışığı Kürdan'ın elinden Beyne vurur
+  // Feneri ve koniyi doğrudan beynin yüzüne doğrult!
+  q.updateMatrixWorld(true);
+  const hedef=V(lerp(2.6,bPos.x-.05,yak),lerp(1.9,bPos.y+1.18,yak),bPos.z+.15);
+  const fW0=q.kollar[1].el.localToWorld(V(0,.12,.04));
+  const dirW=hedef.clone().sub(fW0).normalize();
+  const parQ=q.kollar[1].el.getWorldQuaternion(new THREE.Quaternion());
+  fener.quaternion.copy(parQ.invert()).multiply(new THREE.Quaternion().setFromUnitVectors(Y,dirW));
+
   q.updateMatrixWorld(true);
   const fW=fener.localToWorld(V(0,.28,0));
-  const hedef=V(lerp(2.4,bPos.x,yak),lerp(1.9,bPos.y+1.15,yak),bPos.z+.15);
   fenerL.position.copy(fW);
   fenerL.target.position.copy(hedef);
-  fenerL.intensity=18*ss(35.55,35.65,t);
+  fenerL.intensity=22*ss(35.55,35.65,t);
+  koniM.opacity=.18*ss(35.55,35.65,t);
 
   // Kürdan'ın yüzü asla karanlıkta kalmasın (sıcak dolgu ışığı)
-  yuzL.intensity=2.6;
-  yuzL.position.set(-1.55,1.95,3.2);
+  yuzL.intensity=2.9;
+  yuzL.position.set(-1.35,2.05,2.95);
 
-  // Masa konumu resetten bağımsız kalsın diye sonraki sahne için not: panel/onay reset'te tekrar konumlanmıyor -> düzeltelim
-  kadra(cam,V(-.15,1.88,lerp(6.8,6.25,ss(35.6,36.5,t))),V(-.05,1.25,.5),34,.42,0,-.015*yak);
+  // Daha ferah kadraj: hem Kürdan (şapka+fener) hem Beyin (iki el+ter damlası) tam kadrajda!
+  kadra(cam,V(-.06,2.02,lerp(8.55,7.95,ss(35.6,36.5,t))),V(-.06,1.34,.25),36,.42,0,-.012*yak);
  };
 
  // =====================================================
@@ -600,37 +607,37 @@ export function beyinoda(env){
   levha.visible=true;
 
   // 44.30'da FLAŞ PATLAR! Sonrasında beyin masum sırıtıp omuz silker
-  const flas=Math.exp(-Math.pow((t-44.30)/.09,2));
+  const flas=Math.exp(-Math.pow((t-44.30)/.085,2));
   const sonra=ss(44.32,44.56,t);
-  const silk=sonra*(1+.15*sonen(t-44.52,16,5));
+  const silk=sonra*(1+.16*sonen(t-44.52,16,5));
 
-  // Beyin solda/ortada boy çizgili duvarın önünde
-  b.position.set(-.62,0,.12);
+  // Beyin solda boy çizgili duvarın önünde
+  b.position.set(-.68,0,.12);
   b.rotation.y=.08;
   const gzBak=sonra>.3?[0,.12]:[sin(t*4.5)*.65,.05];
-  const omuzY=.09*clamp(silk);
+  const omuzY=.12*clamp(silk);
   b.poz(t,{
    y:omuzY,
    esne:-.06*tepe(44.28,44.44,t)+.07*sonen(t-44.42,18,6),
-   don:[.02,.04*sin(t*3),lerp(0,.16,clamp(silk))],
+   don:[.02,.04*sin(t*3),lerp(0,.21,clamp(silk))],
    bak:gzBak,
    kapak:tepe(44.27,44.37,t)*.85, // flaşta göz kısma
-   kasY:lerp(.3,.95,clamp(silk)),
-   kas:lerp(-.15,-.48,clamp(silk)),
+   kasY:lerp(.25,1.0,clamp(silk)),
+   kas:lerp(-.15,-.55,clamp(silk)),
    agiz:sonra>.25?'gul':'duz',
    el:[
-    {p:[-.56,.58+omuzY*1.1,.56],r:[-.2,0,.18*clamp(silk)],m:'yum',b:[-.25,-.12,.14]},
-    {p:[.56,.58+omuzY*1.1,.56],r:[-.2,0,-.18*clamp(silk)],m:'yum',b:[.25,-.12,.14]}
+    {p:[-.46,.42+omuzY*1.25,.58],r:[-.18,0,.22*clamp(silk)],m:'yum',b:[-.28,-.14,.14]},
+    {p:[.46,.42+omuzY*1.25,.58],r:[-.18,0,-.22*clamp(silk)],m:'yum',b:[.28,-.14,.14]}
    ],
    ayak:[[-.24,0,.06,0],[.24,0,.06,0]]
   });
 
-  // Boş sabıka levhası tam beynin iki elinin arasında dursun
-  levha.position.set(-.62,.62+omuzY*1.1,.72);
-  levha.rotation.set(-.08,.08,.09*clamp(silk));
+  // Boş sabıka levhası aşağıda: beynin masum sırıtışı 100% açık!
+  levha.position.set(-.68,.43+omuzY*1.25,.70);
+  levha.rotation.set(-.08,.08,.11*clamp(silk));
 
   // Kürdan sağda: kollarını kavuşturmuş, bıkkın/alaycı, başını sallar!
-  const kafaSal=.26*sin((t-43.6)*7.8);
+  const kafaSal=.28*sin((t-43.6)*7.8);
   kur(t,{
    agiz:ag,
    gul:.25,
@@ -643,23 +650,22 @@ export function beyinoda(env){
    kafa:[.04,kafaSal-.22,-.07+.04*sin(t*4)],
    esne:.02*sin(t*5)
   });
-  q.position.set(.95,0,.18);
+  q.position.set(.86,0,.18);
   q.rotation.y=-.16;
   const nf=.02*sin(t*5);
-  // kollar göğüste kavuşuk (ornek_s3 kandir gibi temiz)
   kol(0,[-.62,.62,.34],[.20,.74+nf,.66],eu(0,0,-1.45));
   kol(1,[.62,.64,.36],[-.24,.64+nf,.70],eu(0,0,1.5));
 
-  // Flaş etkisi (44.3)
-  flasL.intensity=14*flas;
-  ana.intensity=2.35+4.5*flas;
+  // Flaş etkisi (44.3) — keskin ama siluet okunur
+  flasL.intensity=8.5*flas;
+  ana.intensity=2.35+2.4*flas;
   flasSp.visible=flas>.05;
   flasSp.position.set(0,1.6,4.2);
-  flasSp.scale.setScalar(6+6*flas);
-  flasSp.material.opacity=.85*flas;
+  flasSp.scale.setScalar(5+5*flas);
+  flasSp.material.opacity=.45*flas;
 
   const sars=flas*.035*sin(t*90);
-  kadra(cam,V(.14,1.65+sars,lerp(7.35,7.05,clamp(k))),V(.14,1.15,0),34,.42,0,0);
+  kadra(cam,V(.08,1.72+sars,lerp(8.4,8.05,clamp(k))),V(.08,1.18,0),34,.42,0,0);
  };
 
  // masa konumunu panel/onay öncesi düzeltmek için sarıcı:
