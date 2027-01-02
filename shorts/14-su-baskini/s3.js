@@ -27,21 +27,77 @@ function kesitDuvarTex() {
 }
 
 function kesitZeminOnTex() {
-  return tex(cv(512, 128, g => {
-    // Üst parke katmanı
-    g.fillStyle = '#a8693c';
-    g.fillRect(0, 0, 512, 26);
-    g.fillStyle = '#8b512a';
-    for (let x = 0; x < 512; x += 64) g.fillRect(x, 0, 3, 26);
-    // Alt beton/ahşap kiriş kesiti
-    g.fillStyle = '#6c5a52';
-    g.fillRect(0, 26, 512, 102);
-    g.fillStyle = 'rgba(255,255,255,0.06)';
-    for (let y = 34; y < 128; y += 18) g.fillRect(0, y, 512, 4);
+  return tex(cv(1024, 512, g => {
+    // Y ekseni: 0..512 => dünya y = 0 .. -3.2 (her 160 px = 1.0 birim)
+    // 1) Üst parke / döşeme tahtası (0..26 px => ~0.16 birim)
+    g.fillStyle = '#bd7b48';
+    g.fillRect(0, 0, 1024, 28);
+    g.fillStyle = '#a36334';
+    for (let x = 0; x < 1024; x += 64) {
+      g.fillRect(x, 0, 4, 28);
+      g.fillStyle = 'rgba(255,225,188,0.16)';
+      g.fillRect(x + 8, 5, 48, 5);
+      g.fillStyle = '#a36334';
+    }
+
+    // 2) Döşeme altı kiriş kuşağı (28..88 px => ~0.38 birim): koyu boşluk + düzgün ahşap kirişler
+    g.fillStyle = '#201d42';
+    g.fillRect(0, 28, 1024, 62);
+    // Yatay alt destek kirişi (ince sıcak ahşap şerit)
+    g.fillStyle = '#8b532c';
+    g.fillRect(0, 76, 1024, 14);
+    g.fillStyle = '#a4683b';
+    g.fillRect(0, 78, 1024, 4);
+
+    // Düzgün aralıklı dikey ahşap kiriş kesitleri (her 128 px bir kiriş)
+    for (let x = 22; x < 1024; x += 128) {
+      const w = 52, y = 30, h = 46;
+      g.fillStyle = '#a96c3d';
+      g.fillRect(x, y, w, h);
+      // İç ahşap halka/damar çizgisi
+      g.strokeStyle = '#7c4824';
+      g.lineWidth = 2.5;
+      g.strokeRect(x + 7, y + 7, w - 14, h - 14);
+      g.strokeStyle = 'rgba(255,220,178,0.22)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(x + 12, y + 18); g.lineTo(x + w - 12, y + 18);
+      g.moveTo(x + 12, y + 29); g.lineTo(x + w - 12, y + 29);
+      g.stroke();
+      // Lacivert kontur
+      g.strokeStyle = '#14173a';
+      g.lineWidth = 4;
+      g.strokeRect(x, y, w, h);
+    }
+
+    // Kuşak ayırıcı lacivert çizgiler
     g.strokeStyle = '#14173a';
     g.lineWidth = 6;
-    g.beginPath(); g.moveTo(0, 26); g.lineTo(512, 26); g.stroke();
-  }), true, [2, 1]);
+    g.beginPath();
+    g.moveTo(0, 28); g.lineTo(1024, 28);
+    g.moveTo(0, 90); g.lineTo(1024, 90);
+    g.stroke();
+
+    // 3) Alt bölüm (90..512 px): sade lacivert-mor tuğla dokusu
+    g.fillStyle = '#1c193b'; // derz rengi
+    g.fillRect(0, 90, 1024, 422);
+    const tuglaRenk = ['#2d2858', '#332e62', '#282450', '#38326a', '#2f2a5c'];
+    const rowH = 38;
+    const brickW = 102.4; // 10 tuğla / 1024 px -> kusursuz tekrar!
+    for (let r = 0; r < 12; r++) {
+      const y = 94 + r * rowH;
+      const off = (r % 2) * (brickW * 0.5);
+      for (let c = -1; c <= 10; c++) {
+        const bx = c * brickW + off;
+        const idx = (r * 7 + c * 3 + 30) % tuglaRenk.length;
+        g.fillStyle = tuglaRenk[idx];
+        g.fillRect(bx + 3, y + 2, brickW - 6, rowH - 6);
+        // Çok hafif üst kenar ışığı (sade kalsın, altyazıyla yarışmasın)
+        g.fillStyle = 'rgba(170,158,235,0.07)';
+        g.fillRect(bx + 6, y + 4, brickW - 12, 4);
+      }
+    }
+  }), true, [2.5, 1]);
 }
 
 function kesitHaliTex() {
@@ -91,28 +147,27 @@ function kesitSahneKur() {
   // İnce bel çıtası (sadece oda tarafı, y=1.32)
   mesh(new THREE.BoxGeometry(7.9, 0.06, 0.03), kremMat, [-4.0, 1.32, Z_BACK + 0.015], g).castShadow = false;
 
-  // ---- ZEMİN KESİTİ (y: -2.4 .. 0 — alt kenar asla boş kalmaz) ----
+  // ---- ZEMİN KESİTİ (y: -3.2 .. 0 — alt kenar asla boş kalmaz) ----
   // Sol zemin (oda, parke)
   const solZem = new THREE.Mesh(
-    new THREE.BoxGeometry(8.0, 2.4, DEPTH),
+    new THREE.BoxGeometry(8.0, 3.2, DEPTH),
     [zeminOnMat, zeminOnMat, parkeUstMat, zeminOnMat, zeminOnMat, zeminOnMat]
   );
-  solZem.position.set(-4.0, -1.2, Z_MID);
+  solZem.position.set(-4.0, -1.6, Z_MID);
   solZem.receiveShadow = true;
   g.add(solZem);
 
   // Sağ zemin (koridor, kuru)
   const sagZem = new THREE.Mesh(
-    new THREE.BoxGeometry(8.0, 2.4, DEPTH),
+    new THREE.BoxGeometry(8.0, 3.2, DEPTH),
     [zeminOnMat, zeminOnMat, korZemUstMat, zeminOnMat, zeminOnMat, zeminOnMat]
   );
-  sagZem.position.set(4.0, -1.2, Z_MID);
+  sagZem.position.set(4.0, -1.6, Z_MID);
   sagZem.receiveShadow = true;
   g.add(sagZem);
 
   // Zemin kesit ön çizgisi (lacivert çerçeve)
-  mesh(new THREE.BoxGeometry(16.0, 0.032, 0.032), new THREE.MeshBasicMaterial({color: LC}), [0, 0.004, Z_CUT + 0.006], g).castShadow = false;
-  mesh(new THREE.BoxGeometry(16.0, 0.032, 0.032), new THREE.MeshBasicMaterial({color: LC}), [0, -0.42, Z_CUT + 0.006], g).castShadow = false;
+  mesh(new THREE.BoxGeometry(16.0, 0.030, 0.030), new THREE.MeshBasicMaterial({color: LC}), [0, 0.004, Z_CUT + 0.006], g).castShadow = false;
 
   // Kuru koridor halısı (x > 0.25, kuru olduğunu vurgular)
   const korHali = mesh(new THREE.BoxGeometry(3.2, 0.035, 1.75), std(0xffffff, 0.9, 0, {map: kesitHaliTex()}), [1.95, 0.018, Z_MID + 0.08], g);
@@ -307,10 +362,10 @@ function kesitSahneKur() {
   const N_OK = 6;
   const KAPI_SOL_X = -0.068;
   for (let i = 0; i < N_OK; i++) {
-    // i=0 en üstte (yüzeye yakın, neredeyse sıfır), i=5 en altta (en uzun)
-    const y = 0.78 - i * 0.136; // 0.78, 0.644, 0.508, 0.372, 0.236, 0.100
-    const derinlik = SU_H - y;  // 0.07 .. 0.75
-    const uzunluk = Math.max(0.14, derinlik * 1.76); // 0.14 .. 1.32 (tam doğrusal, kadraja sığar!)
+    // i=0 en üstte (yüzeye yakın, en kısa), i=5 en altta (en uzun) — derinlikle TAM doğrusal!
+    const y = 0.75 - i * 0.132; // 0.750, 0.618, 0.486, 0.354, 0.222, 0.090
+    const derinlik = SU_H - y;  // 0.100, 0.232, 0.364, 0.496, 0.628, 0.760
+    const uzunluk = derinlik * 1.24; // 0.124 .. 0.942 (TAM doğrusal, kadraja sığar!)
 
     const og = new THREE.Group();
     // Yerel orijin OKUN UCU (x=0 -> dünya x=KAPI_SOL_X)!
@@ -318,10 +373,10 @@ function kesitSahneKur() {
     og.position.set(KAPI_SOL_X, y, Z_CUT + 0.06);
     oklarG.add(og);
 
-    const headLen = Math.min(0.17, uzunluk * 0.55);
-    const shaftLen = Math.max(0.02, uzunluk - headLen);
-    const shaftH = lerp(0.036, 0.058, i / (N_OK - 1));
-    const headH = lerp(0.082, 0.115, i / (N_OK - 1));
+    const headLen = Math.min(0.145, uzunluk * 0.65);
+    const shaftLen = Math.max(0.015, uzunluk - headLen);
+    const shaftH = lerp(0.032, 0.052, i / (N_OK - 1));
+    const headH = lerp(0.072, 0.102, i / (N_OK - 1));
 
     // Ok şekli (2D Extrude -> kusursuz tek parça çizgi film oku + lacivert dış çizgi!)
     const sh = new THREE.Shape();
@@ -667,7 +722,7 @@ export function kapisahne(env) {
   // 1) ODA + SU + SIÇRAMA (cekis, iceri)
   const od = oda(s, env);
   const w = su(s);
-  const sc = sicrat(s, 18);
+  const sc = sicrat(s, 7);
   const hay = hayaletKur();
   s.add(hay.g);
 
@@ -711,8 +766,8 @@ export function kapisahne(env) {
 
   // =========================================================================
   // 1) cekis (21.4 – 23.6): Kürdan belinde su, sarı kolu iki patisiyle çeker.
-  // 21.5 ilk asılma: kapı KIPIRDAMAZ, 21.5-22.4 donmuş gerginlik,
-  // 22.4'ten sonra bir ayağını kapıya dayar, geriye asılır, yüzü kızarır.
+  // 21.5 ilk asılma: kapı KIPIRDAMAZ, 21.5-22.8 donmuş gerginlik,
+  // 22.8'den sonra bir ayağını kapıya dayar, geriye asılır, yüzü kızarır.
   // =========================================================================
   const cekis = (t, k, ag, cam) => {
     modAyar('oda');
@@ -722,7 +777,7 @@ export function kapisahne(env) {
     // Fazlar
     const tut = ss(21.40, 21.56, t);       // kola yapışma
     const ger = ss(21.52, 21.75, t);       // gerginlik başlar
-    const ayak = eo(22.38, 22.64, t);      // 22.4'te ayağını kapıya dayar!
+    const ayak = eo(22.80, 23.08, t);      // 22.8'den sonra bir ayağını kapıya dayar!
     const tit = ger * sin(t * 58) * (0.014 + 0.012 * ayak);
 
     // Kapı HEP KAPALI, sadece kol aşağı iner
@@ -732,48 +787,51 @@ export function kapisahne(env) {
     // Su dalgası + Kürdan etrafında gergin halkalar
     w.set(t, {
       y: 0.85,
-      dalga: 0.042,
-      halka: [[3.28, 0.35, 0.45 + 0.45 * ayak]]
+      dalga: 0.040,
+      halka: [[3.15, 0.35, 0.45 + 0.45 * ayak]]
     });
 
-    // Kürdan konumu: eller sarı kapı kolunu (dünya ~(3.81, 1.35, 0.42)) HER KAREDE gerçekten tutsun!
-    // Ayağını kapıya dayadığında gövde geriye eğilirken eller sarı koldan ayrılmaz.
-    const qx = lerp(3.45, 3.39, ayak) + tit * 0.4;
-    const qy = lerp(0.10, 0.17, ayak); // bel hâlâ suda (y=0.85)
-    const qz = 0.34;
+    // Kürdan konumu: kapı menteşe tarafında durup öne-sağa (+x,+z) sarı kola uzanır!
+    // 22.8'den sonra ayağını kapıya dayayıp (taban kapıya yaklaşır) gövdeyi geriye asılır (egil=-0.34),
+    // böylece iki patisi sarı koldan HİÇ ayrılmaz ve yüzden tamamen ayrı, açıkta, büyük görünür!
+    const qx = lerp(3.50, 3.60, ayak) + tit * 0.35;
+    const qy = lerp(0.18, 0.28, ayak); // bel suda (y=0.85), 22.8'den sonra ayağını kapıya dayayıp asılır
+    const qz = lerp(0.11, 0.17, ayak);
     q.position.set(qx, qy, qz);
-    q.rotation.set(0, PI * 0.42, lerp(0.05, 0.23, ayak) + tit * 1.1);
+    q.rotation.set(0, PI * 0.25, tit * 0.9);
 
-    // Eller kolu sıkıca tutsun: kollar öne-yukarı uzanıp sarı kola kilitlenir
-    const kolX = lerp(-2.12, -2.24, ayak);
-    const dirX = lerp(-0.08, -0.02, ayak);
-    // 22.4'ten sonra sağ bacağını (-1.45) kapıya dayar!
-    const bac = [lerp(0.08, -1.45, ayak), lerp(-0.12, 0.36, ayak)];
+    // İki kol ileri-sağa uzanıp sarı kolu (3.81, 1.35, 0.44) sıkıca ve açıkta tutar!
+    // Gövde geriye eğildikçe (-0.34 rad) kolları ona göre öne (-2.00 -> -1.64) telafi ederek kolda kilitli tutarız!
+    const kolX = lerp(-2.00, -1.64, ayak);
+    const dirX = lerp(-0.10, -0.02, ayak);
+    // 22.8'den sonra kapı tarafındaki ayağını (bac[1] = -1.62) kapıya dayayıp geriye asılır!
+    const bac = [lerp(-0.08, 0.38, ayak), lerp(0.06, -1.62, ayak)];
 
     q.poz(t, {
-      agiz: t > 22.38 ? Math.max(ag, 0.38) : 0,
+      agiz: t > 22.80 ? Math.max(ag, 0.45) : 0,
       gul: -1,
       kas: 0.85 + 0.25 * ayak,
       kasY: -0.25,
-      kapak: lerp(0.30, 0.42, ayak) * (t < 22.4 ? 1 : 0.72),
-      bak: t < 22.4 ? [-0.82, 0.12] : [-0.45, 0.22], // 21.5-22.4 donmuş göz kenarı bakışı!
-      dik: 0.18 + 0.36 * ayak + 0.08 * sin(t * 40) * ger,
-      sag: [kolX, -0.10, dirX],
-      sol: [kolX, -0.16, dirX],
+      kapak: lerp(0.24, 0.36, ayak) * (t < 22.8 ? 1 : 0.72),
+      bak: t < 22.8 ? [0.42, -0.10] : [0.22, -0.05],
+      dik: 0.18 + 0.38 * ayak + 0.08 * sin(t * 40) * ger,
+      sag: [kolX, -0.34, dirX],
+      sol: [kolX, -0.26, dirX],
       bac,
-      kafa: [lerp(-0.06, -0.16, ayak), lerp(-0.46, -0.60, ayak), tit * 1.8],
-      egil: lerp(-0.06, -0.11, ayak),
+      kafa: [lerp(-0.02, 0.14, ayak), lerp(-0.22, -0.28, ayak), tit * 1.4],
+      egil: lerp(-0.04, -0.34, ayak),
       esne: -0.03 * ger + 0.04 * sin(t * 45) * ayak,
       gozlukY: 0.18 * ayak
     });
 
-    kiz.set(ss(22.42, 23.0, t), t);
+    kiz.set(ss(22.80, 23.25, t), t);
 
-    // Kamera: +z ön-çaprazdan (Kürdan'ın yüzü + sarı kol + kırmızı kapı + su net! z < 8.5 ve su üstünde!)
-    const h = V(lerp(3.48, 3.42, kk), lerp(1.36, 1.32, kk), 0.32);
-    const uz = lerp(4.85, 4.25, ss(0, 1, kk));
-    const yon = V(lerp(-0.26, -0.36, kk), lerp(0.14, 0.09, kk), lerp(0.95, 0.93, kk));
-    kadra(cam, h, 535, 845, uz, yon, 42);
+    // Kamera: +z sol-ön çaprazdan -> Kürdan'ın yüzü üç çeyrek (y~620-780 px),
+    // sarı kol + iki pati yüzden ayrı, açıkta, büyük (y~860-960 px), kapı ve kasası okunur!
+    const h = V(lerp(3.58, 3.55, kk), lerp(1.42, 1.40, kk), 0.28);
+    const uz = lerp(4.75, 4.30, ss(0, 1, kk));
+    const yon = V(lerp(-0.44, -0.38, kk), lerp(0.11, 0.09, kk), lerp(0.89, 0.92, kk));
+    kadra(cam, h, 535, 865, uz, yon, 42);
   };
 
   // =========================================================================
@@ -802,27 +860,27 @@ export function kapisahne(env) {
     hay.ac(hAc);
     hay.fanMat.opacity = 0.50 + 0.12 * sin(t * 7);
 
-    // Suya çarpma anında sıçrama!
+    // Suya çarpma anında zarif küçük sıçrama!
     const carp1 = t - 24.12;
     const carp2 = t - 24.76;
     if (carp1 >= 0 && carp1 < 0.65) {
-      sc.set(carp1, V(3.38, 0.85, 0.52), 1.15);
+      sc.set(carp1, V(3.38, 0.85, 0.52), 0.50);
     } else if (carp2 >= 0 && carp2 < 0.5) {
-      sc.set(carp2, V(3.62, 0.85, 0.62), 0.75);
+      sc.set(carp2, V(3.62, 0.85, 0.62), 0.36);
     }
 
     w.set(t, {
       y: 0.85,
-      dalga: 0.045,
+      dalga: 0.042,
       halka: [
-        [3.38, 0.52, carp1 >= 0 && carp1 < 0.9 ? 1.1 : 0.3],
-        [1.75, -0.75, 0.35]
+        [3.38, 0.52, carp1 >= 0 && carp1 < 0.9 ? 0.85 : 0.25],
+        [1.95, -0.70, 0.30]
       ]
     });
 
-    // Kürdan açılma yayının dışında (sol-arkada), yüzü kapıya ve kameraya dönük -> yelpaze 100% açık!
-    q.position.set(1.88, 0, -1.12);
-    q.rotation.set(0, PI * 0.26, 0);
+    // Kürdan açılma yayının dışında (sol-arkada), başı tamamen kadrajda, sarı yelpaze ortada!
+    q.position.set(2.05, 0, -0.72);
+    q.rotation.set(0, PI * 0.28, 0);
     q.poz(t, {
       agiz: ag,
       gul: -0.4,
@@ -836,11 +894,11 @@ export function kapisahne(env) {
       egil: 0.08
     });
 
-    // Yukarıdan çapraz kamera (cekis'ten açıkça farklı yüksek açı! z < 8.5)
-    const h = V(lerp(2.86, 2.78, kk), lerp(1.06, 1.00, kk), -0.10);
-    const uz = lerp(6.75, 6.15, kk);
-    const yon = V(lerp(-0.46, -0.38, kk), lerp(0.72, 0.66, kk), lerp(0.52, 0.65, kk));
-    kadra(cam, h, 540, 815, uz, yon, 44);
+    // Yukarıdan çapraz kamera: geri/sola alınmış -> Kürdan'ın başı kesilmez, sarı yelpaze tam ortada!
+    const h = V(lerp(2.64, 2.58, kk), lerp(1.06, 1.00, kk), -0.20);
+    const uz = lerp(7.95, 7.35, kk);
+    const yon = V(lerp(-0.44, -0.36, kk), lerp(0.70, 0.65, kk), lerp(0.56, 0.67, kk));
+    kadra(cam, h, 540, 825, uz, yon, 44);
   };
 
   // =========================================================================
@@ -880,70 +938,54 @@ export function kapisahne(env) {
       esne: -0.02 + 0.02 * sin(t * 9.5)
     });
 
-    // Kamera +z'den bakar: başta genel kesit (sol oda+su, orta ince kapı, sağ kuru koridor),
-    // sonra kapının alt yarısına yaklaşır!
+    // Kamera +z'den bakar: kadraj yukarıda -> su yüzeyi y~720 px, zemin y~1080 px (altyazı üstünde!),
+    // Kürdan'ın yüzü y 430-700 arasında!
     const zoom = ss(0.12, 0.95, kk);
-    const h = V(lerp(-0.18, -0.30, zoom), lerp(1.32, 0.96, zoom), 0);
-    const uz = lerp(6.85, 5.25, zoom);
-    const yon = V(lerp(0.04, -0.02, zoom), lerp(0.10, 0.06, zoom), 1);
-    kadra(cam, h, 540, 820, uz, yon, 40);
+    const h = V(lerp(-0.22, -0.28, zoom), 0.425, 0.45);
+    const uz = lerp(6.60, 6.20, zoom);
+    const yon = V(lerp(0.03, -0.02, zoom), lerp(0.04, 0.02, zoom), 1);
+    kadra(cam, h, 540, 912, uz, yon, 40);
   };
 
   // =========================================================================
-  // 4) oklar (28.4 – 31.45): Aynı kesit, daha yakın. 6 ok sudan KAPIYA DOĞRU
-  // (soldan sağa), yüzeyde ~0, derinle doğrusal büyür, ucu kapıya değer.
-  // 30.9'da kapı çıtaya gıcırdayıp titrer. Üst y 150-430 sade! Kürdan arkada.
+  // 4) oklar (28.4 – 31.45): Aynı kesit, kapının ALT yarısına yakın.
+  // 6 ok sudan KAPIYA DOĞRU (soldan sağa), derinlikle TAM doğrusal, en alttaki her an en uzun.
+  // Nabız bütün oklarda aynı anda ve aynı oranda atar. Su y~560 px, zemin y~1080 px.
   // =========================================================================
   const oklar = (t, k, ag, cam) => {
     modAyar('kesit');
     const kk = clamp(k);
-    kes.setSu(t, 0.020);
+    kes.setSu(t, 0.018);
     kes.oklarG.visible = true;
+    q.visible = false; // Okların üstünü kapatmasın, odak tamamen basınç okları + kapı + kuru koridor!
 
-    // 6 ok sırayla çıkar (28.45..29.65), nabız gibi atar; ucu HEP kapıya değer (scale.x)
+    // 6 ok sırayla çıkar (28.44..29.35), nabız bütün oklarda AYNI ANDA ve AYNI ORANDA atar!
     const itme = ss(30.85, 31.02, t);
+    const ortakNabiz = 0.055 * sin(t * 9.0) * ss(29.30, 29.60, t);
+    const ortakItme = 0.065 * itme;
     for (const ok of kes.okList) {
-      const t0 = 28.44 + ok.idx * 0.19;
-      const ac = eo(t0, t0 + 0.26, t);
-      const asma = 0.14 * sonen(t - (t0 + 0.16), 20, 7);
-      const nabiz = 0.055 * sin(t * 9.5 - ok.idx * 0.55) * ss(t0 + 0.22, t0 + 0.45, t);
-      const extra = 0.09 * itme * (0.4 + 0.6 * (ok.idx / 5));
-      const sx = Math.max(0.001, ac + asma + nabiz + extra);
+      const t0 = 28.42 + ok.idx * 0.14;
+      const ac = eo(t0, t0 + 0.22, t);
+      const sx = Math.max(0.001, ac * (1 + ortakNabiz + ortakItme));
       ok.g.visible = ac > 0.01;
-      ok.g.scale.set(sx, lerp(0.5, 1, ac), 1);
+      ok.g.scale.set(sx, lerp(0.55, 1, ac), 1);
     }
 
     // 30.9'da kapı çıtaya gıcırdayıp titrer!
     const titGuc = ss(30.88, 30.96, t);
     if (titGuc > 0.01) {
-      const sars = sin(t * 72) * 0.022 * titGuc;
+      const sars = sin(t * 72) * 0.020 * titGuc;
       kes.kapiG.position.x = 0.018 * titGuc + sars;
       kes.kapiG.rotation.z = -0.008 * titGuc + sars * 0.5;
       kes.gicirtiG.visible = true;
-      kes.gicirtiG.scale.setScalar(0.85 + 0.25 * sin(t * 40));
+      kes.gicirtiG.scale.setScalar(0.82 + 0.22 * sin(t * 40));
     }
 
-    // Kürdan okların ARKASINDA ve solunda (z=-0.88, x=-1.45), hafif eğilmiş -> üst y 150-430 tamamen sade!
-    q.position.set(-1.48, -0.10, -0.88);
-    q.rotation.set(0, PI * 0.36, 0);
-    q.poz(t, {
-      agiz: ag,
-      gul: -0.6,
-      kas: -0.35,
-      kasY: 0.45,
-      bak: [0.75, -0.35],
-      dik: 0.12 + 0.25 * titGuc,
-      sag: [-0.85, 0.45, -0.75],
-      sol: [-0.85, 0.45, -0.75],
-      kafa: [0.16, 0.14, 0],
-      egil: 0.18
-    });
-
-    // Yakın kesit kamerası: 6 ok + kapı + sağdaki çıta + gıcırtı net; ekranın üst bölümü (y 150-430) 100% sade!
-    const h = V(lerp(-0.44, -0.32, kk), lerp(0.66, 0.62, kk), 0.15);
-    const uz = lerp(5.15, 4.75, ss(0, 1, kk));
-    const yon = V(lerp(-0.04, 0.02, kk), 0.06, 1);
-    kadra(cam, h, 540, 1125, uz, yon, 38);
+    // Kapının alt yarısına yaklaş: su yüzeyi y~560 px, zemin y~1080 px, sağda kuru koridor net!
+    const h = V(lerp(-0.34, -0.30, kk), 0.425, kes.Z_CUT);
+    const uz = lerp(4.70, 4.45, ss(0, 1, kk));
+    const yon = V(lerp(-0.02, 0.02, kk), 0.02, 1);
+    kadra(cam, h, 540, 820, uz, yon, 38);
   };
 
   // =========================================================================
@@ -994,10 +1036,10 @@ export function kapisahne(env) {
       gozlukY: 0.22 * bik
     });
 
-    // Kamera: +z'den hafif sol-alttan, 3.15 birimlik iri su adam + Kürdan + kapı + kuru koridor net!
-    const h = V(lerp(-0.74, -0.70, kk), lerp(1.52, 1.56, kk), 0);
-    const uz = lerp(7.0, 6.45, ss(0, 1, kk));
-    const yon = V(lerp(-0.14, -0.06, kk), lerp(0.06, 0.10, kk), 1);
+    // Kamera: +z'den hafif sol-alttan, her iki yüz de y 450-1080 px (başlık altı, altyazı üstü)!
+    const h = V(lerp(-0.74, -0.70, kk), lerp(1.56, 1.60, kk), 0);
+    const uz = lerp(7.80, 7.30, ss(0, 1, kk));
+    const yon = V(lerp(-0.14, -0.06, kk), lerp(0.05, 0.08, kk), 1);
     kadra(cam, h, 535, 845, uz, yon, 42);
   };
 

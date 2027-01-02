@@ -25,7 +25,7 @@ cek(20.2,21.4,'a','kapiya');
 // 4 kapı
 cek(21.4,23.6,'c','cekis',t=>dev(t,at(4,'açılmıyor')-.05,'AÇILMIYOR!',150,KZ));
 cek(23.6,25,'c','iceri',t=>dev(t,at(4,'içeri')-.05,'İÇERİ AÇILIYOR',135,SR));
-cek(25,28.4,'c','kesit',t=>{if(t<at(4,'yarım')-.05){kucuk(t,25.3,'ODA',{x:300,c:BZ});kucuk(t,25.5,'KORİDOR: KURU',{x:770,s:46,c:'#fff'})}else dev(t,at(4,'yarım')-.05,'SADECE 50 CM SU',130,BZ)});
+cek(25,28.4,'c','kesit',t=>{if(t<at(4,'yarım')-.05){kucuk(t,25.3,'ODA',{x:300,y:200,c:BZ});kucuk(t,25.5,'KORİDOR: KURU',{x:770,y:200,s:46,c:'#fff'})}else dev(t,at(4,'yarım')-.05,'SADECE 50 CM SU',130,BZ,215)});
 cek(28.4,31.45,'c','oklar',t=>{dev(t,28.45,'50 CM SU =',120,BZ,225);dev(t,at(4,'yaklaşık')-.05,'YAKLAŞIK 110 KG',135,SR,360)});
 cek(31.45,34.2,'c','adam');
 // 5 uyarı: iki simge

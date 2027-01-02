@@ -241,7 +241,7 @@ export function macera(env) {
     sl.egil(indi ? 0.38 * Math.exp(-5.5 * Math.max(0, xIn)) * Math.max(0, cos(10 * Math.max(0, xIn))) : 0.04 * sin(t * 4));
 
     // t=0'da tüm Kürdan kadrajda sığacak yükseklikte havada panik, sonra şilteye düşüp seker
-    const havaY = lerp(0.68, 0.0, dus * dus) + 0.1 * tepe(0.0, 0.4, t);
+    const havaY = lerp(0.54, 0.0, dus * dus) + 0.08 * tepe(0.0, 0.4, t);
     const sekme = indi ? Math.max(0, 0.22 * sin(PI * clamp((t - 0.78) / 0.34))) : 0;
     const qY = slY + 0.21 + havaY + sekme;
     const esne = !indi
@@ -307,16 +307,16 @@ export function macera(env) {
       sc2.set(t - 0.68, V(-0.45, 0.85, 0.12), 1.05);
     }
 
-    // Kamera: yakın, hafif alttan, t=0'da başı ve dikenleri tam kadrajda + üstte başlık boşluğu!
+    // Kamera: yakın, hafif alttan, gözler y>=480 px (başlık altında kalmasın), yatak ve su görünür!
     const sars = indi ? sonen(xIn, 48, 10) * 0.08 : 0;
-    const hedefY = lerp(2.14, 1.72, eo(0.35, 0.85, t)) + sars;
+    const hedefY = lerp(2.05, 1.65, eo(0.35, 0.85, t)) + sars;
     camKoy(
       cam,
       V(0.0, hedefY, 0.25),
       540,
-      lerp(935, 925, kk),
-      lerp(6.45, 6.05, kk),
-      V(lerp(0.12, 0.2, kk), lerp(0.02, 0.08, kk), 1.0),
+      lerp(1185, 1065, kk),
+      lerp(6.65, 6.15, kk),
+      V(lerp(0.12, 0.2, kk), lerp(0.04, 0.09, kk), 1.0),
       44
     );
   };
@@ -393,22 +393,22 @@ export function macera(env) {
     const islan = ss(3.92, 4.06, t);
     const silkel = ss(4.06, 4.6, t);
 
-    w.set(t, {y: 0.85, dalga: 0.045, halka: [[0.45, -0.2, 0.85]]});
+    w.set(t, {y: 0.85, dalga: 0.045, halka: [[0.28, -0.2, 0.85]]});
 
     // Duvar borusu arka duvarda SOL-ÜSTTE tamamen görünür, akış Kürdan'ın kafasına doğru yay çizer!
     br.visible = true;
-    br.position.set(-1.62, 3.62, -3.18);
-    br.rotation.set(-0.16, 0.65, 0);
+    br.position.set(-1.58, 3.62, -3.18);
+    br.rotation.set(-0.16, 0.62, 0);
     br.scale.setScalar(1.25);
     const boruGuc = lerp(1.15, 1.65, ss(3.68, 4.04, t));
     br.set(t, boruGuc);
 
-    const sy = w.yuk(0.62, 0.05, t);
-    sl.position.set(0.62, sy + 0.055, 0.05);
+    const sy = w.yuk(0.28, 0.05, t);
+    sl.position.set(0.28, sy + 0.055, 0.05);
     sl.rotation.set(0.03 * sin(t * 3), 0.16, 0.03 * cos(t * 2.5));
 
-    q.position.set(0.62, sy + 0.265, 0.05);
-    q.rotation.set(0, -0.22, 0);
+    q.position.set(0.28, sy + 0.265, 0.05);
+    q.rotation.set(0, -0.18, 0);
 
     const tanit = ss(3.12, 3.34, t) * (1 - ss(3.86, 4.02, t));
     const salla = sin(t * 38) * silkel;
@@ -439,16 +439,16 @@ export function macera(env) {
     });
 
     // Kafadan silkelenen temiz çizgi film su damlaları (yatay halka artefaktı yok!)
-    kafaDamla.set(t, islan, V(0.62, sy + 2.05, 0.05));
+    kafaDamla.set(t, islan, V(0.28, sy + 2.05, 0.05));
 
-    // Kamera: sol üstte patlak boru + fışkıran su yayı, sağ önde büyük Kürdan!
+    // Kamera: sol üstte patlak boru + fışkıran su yayı, ortaya yakın büyük Kürdan!
     camKoy(
       cam,
-      V(-0.08, sy + 1.72, -0.45),
+      V(0.0, sy + 1.65, -0.32),
       540,
-      900,
-      lerp(5.75, 5.25, kk),
-      V(lerp(0.16, 0.1, kk), lerp(0.12, 0.14, kk), 1.0),
+      890,
+      lerp(6.25, 6.05, kk),
+      V(lerp(0.10, 0.06, kk), lerp(0.10, 0.12, kk), 1.0),
       44
     );
   };
@@ -548,21 +548,21 @@ export function macera(env) {
     const slY = sy + 0.055 + slCok;
     sl.position.set(0, slY, 0.1);
     sl.rotation.set(
-      0.13 * egilK + (indi ? 0.12 * sonen(xIn, 15, 5) : 0.03 * sin(t * 2.5)),
+      0.16 * egilK + (indi ? 0.12 * sonen(xIn, 15, 5) : 0.03 * sin(t * 2.5)),
       0.15,
       -0.05 * egilK + (indi ? 0.14 * sonen(xIn, 13, 4.5) : 0.03 * cos(t * 2.3))
     );
     sl.egil(indi ? 0.25 * Math.exp(-6 * Math.max(0, xIn)) : 0);
 
     const sevinc = ss(7.42, 7.62, t);
-    // Kürdan ön kenarda kameraya dönük çömelip patisini suya sokar, sonra sevinçle zıplar!
+    // Kürdan ön kenarda kameraya dönük eğilip patisini suya sokar, sonra sevinçle zıplar!
     const qx = lerp(0.05, 0.0, sevinc);
-    const qz = lerp(0.68, 0.18, ss(7.44, 7.82, t));
-    const comel = 0.18 * egilK;
+    const qz = lerp(0.76, 0.18, ss(7.44, 7.82, t));
+    const comel = 0.12 * egilK;
     const qY = slY + 0.21 - comel + 0.44 * zip;
 
     q.position.set(qx, qY, qz);
-    q.rotation.set(0, lerp(-0.32, -0.06, sevinc), 0);
+    q.rotation.set(0, lerp(-0.14, -0.05, sevinc), 0);
 
     q.poz(t, {
       agiz: Math.max(ag, sevinc * 0.45),
@@ -571,17 +571,17 @@ export function macera(env) {
       kasY: lerp(0.35, 0.95, sevinc) + 0.25 * dokun,
       tek: 0.7 * (1 - sevinc),
       dik: 0.18 + 0.42 * zip,
-      bak: [0, lerp(-0.8, 0.1, sevinc)],
-      // Sağ kol ön kenardan dümdüz suya uzanır (t=7.2'de suya batar!), sonra iki kol sevinçle havaya!
+      bak: [0, lerp(-0.65, 0.1, sevinc)],
+      // Sağ kol ön kenardan dümdüz aşağı suya uzanır (t=7.2'de suya batar!), sonra iki kol sevinçle havaya!
       sag: sevinc < 0.5
-        ? [lerp(-0.45, -1.08, dokun), lerp(0.25, -0.05, dokun), lerp(-0.35, -0.04, dokun)]
+        ? [lerp(-0.55, -0.92, dokun), lerp(0.22, -0.04, dokun), lerp(-0.25, -0.04, dokun)]
         : [-2.22, 0.75, -0.35],
       sol: sevinc < 0.5
         ? [-0.32, 0.58, -0.45]
         : [-2.22, 0.75, -0.35],
-      bac: zip > 0.05 ? [-0.85 * zip, 0.65 * zip] : [-0.85 * egilK, -0.75 * egilK],
-      kafa: [lerp(0.35, -0.12, sevinc), lerp(-0.08, 0, sevinc), 0.08 * sin(t * 5)],
-      egil: 0.62 * egilK - 0.12 * zip,
+      bac: zip > 0.05 ? [-0.85 * zip, 0.65 * zip] : [-0.45 * egilK, -0.35 * egilK],
+      kafa: [lerp(-0.40 * egilK, -0.10, sevinc), lerp(0.06, 0, sevinc), 0.08 * sin(t * 5)],
+      egil: 0.80 * egilK - 0.10 * zip,
       esne: -0.16 * hazir + 0.16 * zip - (indi ? 0.2 * Math.exp(-8 * Math.max(0, xIn)) * cos(18 * Math.max(0, xIn)) : 0)
     });
 
@@ -601,11 +601,11 @@ export function macera(env) {
 
     camKoy(
       cam,
-      V(0.08, slY + 0.96 + 0.18 * zip, 0.35),
+      V(0.02, slY + lerp(0.58, 0.85, sevinc) + 0.24 * zip, lerp(1.15, 0.30, sevinc)),
       540,
-      920,
-      lerp(6.05, 5.55, dokun) + 0.55 * sevinc,
-      V(lerp(-0.62, -0.38, kk), lerp(0.32, 0.26, kk), 0.95),
+      lerp(1080, 1050, sevinc) + 160 * zip,
+      lerp(5.75, 5.55, dokun) + 0.65 * sevinc + 0.25 * zip,
+      V(lerp(-0.26, -0.15, kk), lerp(-0.06, 0.06, sevinc), 1.0),
       44
     );
   };

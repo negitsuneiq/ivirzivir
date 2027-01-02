@@ -17,8 +17,9 @@ Her teslimde ve yayın haberinde güncellenir. Son güncelleme: 1 Ocak 2027. Dep
 | 11 | [Gemiler karadan yürüyor, İstanbul'un fethi](11-fetih/README.md) | 74 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak) | [var](11-fetih/kapak.jpg) |
 | 12 | [Gözündeki kör nokta](12-kor-nokta/README.md) (seri: Vücudun Seni Kandırıyor) | 50 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak). Yayından önce telefonda denenmeli | [var](12-kor-nokta/kapak.jpg) |
 | 13 | [Burnum açık mı, tıkalı mı?](13-tikali-burun/README.md) (seri: Vücudun Seni Kandırıyor) | 52 sn | Fatih (Kürdan yorumu) | Hazır (1 Ocak). Kış ve nezle konusu, kışın yayınlanmalı | [var](13-tikali-burun/kapak.jpg) |
+| 14 | [Evi su basarsa yatağınla kaçabilir misin?](14-su-baskini/README.md) | 48 sn | Fatih (Kürdan yorumu) | Hazır (2 Ocak) | [var](14-su-baskini/kapak.jpg) |
 
-İşaretler: 03, 05, 06, 08, 09, 10, 11, 12, 13'te abone ve beğeni (12'de beğeni 37. saniyede, test ekranı boş kalsın diye). Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
+İşaretler: 03, 05, 06, 08, 09, 10, 11, 12, 13, 14'te abone ve beğeni (12'de beğeni 37. saniyede, test ekranı boş kalsın diye). Yayındaki 07'de yalnız beğeni. 01, 02, 04'te ikisi de yok.
 
 ## Biçim karşılaştırması
 
@@ -36,6 +37,7 @@ Yeni video yazılmadan önce son 3 satıra bakılır, en az iki sütunda farklı
 | 11 | Kürdan'ın annesine mektubu, büyük olayı acemi bir kürekçinin gözünden | Her şey normal sanılırken kamera açılır: deniz yok | 74 sn | Komik 3D çizgi film, kalabalık tarihî sahneler, harita | Söylediği sözün o anda boşa çıkması (suya düşer) |
 | 12 | İzleyiciye kendi gözünde deney yaptırma, sonra açıklaması | Meydan okuma: "beni yok edeceksin" | 50 sn | Sade sarı stüdyo, bomboş test ekranı, gözün içi | Yorum çağrısı: kaç santimde kayboldu, sıradaki video ne olsun |
 | 13 | Dedektif davası: çelişkili iki tanık, geri sarma, suçlunun yakalanması | Çelişki: "açıldı" diyor, alet "tıkalı" diyor | 52 sn | Kara film bürosu, burnun içi, beyin odası | Suçlu beyin yakalanır; evdeki yöntemi sorar, yeni dava ister |
+| 14 | Kürdan'ın başına gelen macera: plan, aksilik, yeni plan | Felaketin tam ortası: su, yüzen yatak, havada Kürdan | 48 sn | Su dolu renkli oda, süngerin içi, kapının yandan kesiti | Patlayan şişme yatak ve boş bakış; neyle kaçardın sorusu |
 
 ## Sıradaki fikirler
 
@@ -119,3 +121,9 @@ Yayınlanan başlık, önerilenden farklı olabilir.
 - **Açıklama:** Burnun tıkanınca evde ne yaparlardı? Yorumlara yaz, sıradaki davayı da sen seç! Dedektif Kürdan önce karanfili, sonra naneli pastili deniyor. Burnu "açıldım" diyor, alet "hâlâ tıkalı" diyor. Bilgilendirme ve mizah amaçlıdır, tedavi önerisi değildir; uzun süren tıkanıklıkta doktora danış. Kaynaklar: Eccles ve ark. 1990 (62 kişilik deney), Harvey ve ark. 2024, MedlinePlus. Görüntüler canlandırmadır. Seri: Vücudun Seni Kandırıyor.
 - **Hashtag:** #shorts #burun #nezle #bilim #ilginçbilgiler
 - **Etiketler:** burun tıkanıklığı, tıkalı burun, nane burnu açar mı, mentol, nezle, beyin nasıl çalışır, vücudun seni kandırıyor, kürdan
+
+### 14 Su baskını
+- **Başlık:** Evi Su Basarsa Yatağınla Kaçabilir misin?
+- **Açıklama:** Sen neyle kaçardın? Yorumlara yaz! Kürdan'ın odasını su basar, yatağı gemi olur, kapı açılmaz. 90 cm'lik kapıya 50 cm su yaklaşık 110 kg'lık güçle yüklenir (koridor kuruyken). Su yükselmeden çık, elektriğe dokunma. Görüntüler canlandırmadır, evde deneme.
+- **Hashtag:** #shorts #subaskını #bilim #fizik #ilginçbilgiler
+- **Etiketler:** su baskını, su basıncı, kapı neden açılmaz, ilginç bilgiler, kürdan

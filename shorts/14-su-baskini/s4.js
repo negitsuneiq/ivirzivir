@@ -223,11 +223,11 @@ export function son(env) {
       esne: 0.05 * sonen(t - 34.5, 16, 6) - 0.07 * tepe(36.12, 36.4, t)
     });
 
-    // Kamera: pencereli arka duvar önünde, Kürdan'ın başı y >= 780 px!
-    // Üst yarı (y 380-760 px) tamamen sade duvar+pencere, üst kenarda gökyüzü şeridi görünmez.
-    const uz = lerp(5.55, 5.15, ss(0, 1, kk));
-    const yon = V(lerp(-0.12, 0.10, kk), lerp(0.36, 0.32, kk), 1);
-    kadra(cam, V(0, 1.32, 0.35), 540, 1345, uz, yon, 44);
+    // Kamera: pencereli arka duvar önünde, simgeler y 235-660, altyazı y 1120-1240;
+    // baş tepesi y~690, çene y~1090 px, gövde ve su çizgisi altyazının arkasında/altında.
+    const uz = lerp(8.45, 8.15, ss(0, 1, kk));
+    const yon = V(lerp(-0.09, 0.08, kk), lerp(0.16, 0.14, kk), 1);
+    kadra(cam, V(0, 1.40, 0.35), 540, 965, uz, yon, 44);
   };
 
   // =========================================================================
@@ -263,12 +263,12 @@ export function son(env) {
       dik: 0.1 + 0.22 * nefes + 0.15 * tepe(38.8, 39.1, t),
       bak: [lerp(0.3, 0, clamp(kaldir)), lerp(-0.35, 0.08, clamp(kaldir))],
       kafa: [
-        lerp(0.16, -0.22, nefes) + lerp(0, 0.18, ufle * (1 - clamp(kaldir))) - 0.10 * clamp(kaldir),
+        lerp(0.10, -0.18, nefes) + lerp(0, 0.04, ufle * (1 - clamp(kaldir))) - 0.10 * clamp(kaldir),
         lerp(-0.25, 0.06, clamp(cek)),
-        lerp(-0.10, 0.08, clamp(kaldir))
+        lerp(-0.08, 0.08, clamp(kaldir))
       ],
-      egil: -0.20 * nefes + 0.14 * ufle * (1 - clamp(kaldir)) - 0.10 * clamp(kaldir),
-      esne: 0.14 * nefes - 0.08 * sin(ufle * PI) + 0.14 * sonen(t - 38.9, 18, 6)
+      egil: -0.18 * nefes + 0.01 * ufle * (1 - clamp(kaldir)) - 0.10 * clamp(kaldir),
+      esne: 0.14 * nefes + 0.14 * sonen(t - 38.9, 18, 6)
     });
 
     // Şişme yatak: önce sırtta küçük/buruşuk -> öne gelir -> üfleyince 0..1 şişer -> gururla baş üstüne kalkar!
@@ -276,33 +276,33 @@ export function son(env) {
     const sisMiktar = clamp(lerp(0.06, 1.0, eo(38.35, 38.92, t)));
     sm.sis(sisMiktar);
 
-    // Yatağın boyutu: buruşukken elde katlı gibi (0.42), şişerken tam boya (0.80) büyür
-    const smSc = lerp(0.42, 0.80, eo(38.32, 38.92, t)) * (1 + 0.05 * sonen(t - 38.92, 16, 6));
+    // Yatağın boyutu: buruşukken elde katlı gibi (0.42), şişerken tam boya (0.76) büyür
+    const smSc = lerp(0.42, 0.76, eo(38.32, 38.92, t)) * (1 + 0.05 * sonen(t - 38.92, 16, 6));
     sm.scale.setScalar(smSc);
 
-    // Konum: sırttan -> ağız önü/altı (düz ve alçakta: yüzü/gözleri ASLA kapatmaz!) -> baş üstü (dikenlere değmez, y=2.66!)
+    // Konum: sırttan -> çenesinin altında/hafif yanda (ağız ve gözler üflerken TAMAMEN AÇIK!) -> baş üstü
     const pSirt = V(-0.55, 1.15, -0.25);
-    const pOn = V(-0.10, lerp(1.02, 0.86, ufle), lerp(0.95, 1.45, ufle));
+    const pOn = V(lerp(-0.05, 0.24, ufle), lerp(0.84, 0.62, ufle), lerp(0.92, 1.25, ufle));
     const pUst = V(-0.22, 2.66, 0.48);
     const smPos = pSirt.clone().lerp(pOn, clamp(cek)).lerp(pUst, clamp(kaldir));
     sm.position.copy(smPos);
     sm.rotation.set(
-      lerp(1.2, lerp(0.06, 0.22, clamp(kaldir)), clamp(cek)),
-      lerp(-0.4, 0.14, clamp(cek)),
-      lerp(0.45, lerp(0.04, -0.04, clamp(kaldir)), clamp(cek))
+      lerp(1.2, lerp(-0.08, 0.22, clamp(kaldir)), clamp(cek)),
+      lerp(-0.4, lerp(0.28, 0.14, clamp(kaldir)), clamp(cek)),
+      lerp(0.45, lerp(-0.10, -0.04, clamp(kaldir)), clamp(cek))
     );
     sm.updateMatrixWorld(true);
 
     // İki pati yatağın sol ve sağ alt kenarını gerçekten tutar!
-    const solTut = sm.localToWorld(V(-0.82, -0.10, 0.42));
-    const sagTut = sm.localToWorld(V(0.82, -0.10, 0.42));
+    const solTut = sm.localToWorld(V(-0.82, -0.05, 0.38));
+    const sagTut = sm.localToWorld(V(0.82, -0.05, 0.38));
     kolHedef(0, solTut, V(-0.85, -0.4, -0.2));
     kolHedef(1, sagTut, V(0.85, -0.4, -0.2));
 
     // Kamera: sağ-çapraz (uyari'dan tamamen farklı açı!), karakter + şişme yatak tam kadrajda
-    const uz = lerp(5.15, 5.85, clamp(kaldir));
-    const yon = V(lerp(0.55, 0.30, kk), lerp(0.26, 0.16, kk), 0.85);
-    kadra(cam, V(-0.20, lerp(1.38, 1.72, clamp(kaldir)), 0.45), 540, 880, uz, yon, 44);
+    const uz = lerp(5.35, 5.95, clamp(kaldir));
+    const yon = V(lerp(0.50, 0.28, kk), lerp(0.20, 0.14, kk), 0.87);
+    kadra(cam, V(-0.18, lerp(1.38, 1.72, clamp(kaldir)), 0.45), 540, 845, uz, yon, 44);
   };
 
   // =========================================================================
@@ -482,7 +482,7 @@ export function son(env) {
         sol: [lerp(0.05, -2.0, saskin), lerp(0.16, 0.85, saskin), lerp(-0.1, -0.3, saskin)],
         bac: saskin > 0.2 ? [-0.8 * saskin, 0.6 * saskin] : [0, 0],
         kafa: [0, 0, 0],
-        esne: -0.18 * tepe(41.4, 41.58, t)
+        esne: -0.10 * tepe(41.4, 41.58, t)
       });
     } else {
       // 41.6'dan sonra TAM HAREKETSİZLİK!
@@ -527,12 +527,15 @@ export function son(env) {
       kafaParca.scale.setScalar(1.38);
     }
 
-    // Kamera: patlamada biraz geniş + sarsıntı, 41.6'da tam cepheden yakın ve TAŞ GİBİ SABİT!
+    // Kamera: 41.2-41.5 arası gözler y 450-900 arasında kalır ('PAT!' yazısı y 950-1230),
+    // 41.6'dan sonra tam cepheden yakın ve TAŞ GİBİ SABİT!
     const yaklas = eo(41.15, 41.6, t);
-    const sars = !durgun ? sonen(dt, 45, 9) * 0.07 : 0;
-    const uz = lerp(6.0, 4.35, yaklas);
-    const yon = V(lerp(0.22, 0.0, yaklas), lerp(0.28, 0.08, yaklas), 1);
-    kadra(cam, V(0.45, lerp(2.05, 1.48, yaklas) + sars, 0.2), 540, 880, uz, yon, lerp(46, 39, yaklas));
+    const sars = !durgun ? sonen(dt, 45, 9) * 0.06 : 0;
+    const uz = lerp(6.1, 4.75, yaklas);
+    const yon = V(lerp(0.22, 0.0, yaklas), lerp(0.24, 0.08, yaklas), 1);
+    const hedefY = lerp(qY + 1.42, 1.45, ss(41.44, 41.6, t));
+    const hedefPy = lerp(690, 795, ss(41.52, 41.62, t));
+    kadra(cam, V(0.45, hedefY + sars, 0.2), 540, hedefPy, uz, yon, lerp(46, 40, yaklas));
   };
 
   // =========================================================================
@@ -613,10 +616,10 @@ export function son(env) {
     const silk0 = q.govde.localToWorld(V(-0.62, 1.12, 0.45));
     kolHedef(0, dinlen0.clone().lerp(silk0, clamp(silk)), V(-0.9, -0.35, -0.2));
 
-    // Kamera: yakın plan, soldan hafif çapraz (pat'tan farklı açı!), pati ve lastik parçaları tam kadrajda!
-    const uz = lerp(4.35, 4.55, kk);
-    const yon = V(lerp(-0.34, -0.06, kk), lerp(0.14, 0.10, kk), 0.95);
-    kadra(cam, V(0.50, 1.48, 0.25), 540, 890, uz, yon, 40);
+    // Kamera: yakın plan, soldan hafif çapraz (pat'tan farklı açı!); çene y <= 1090 px (altyazı üstünde!)
+    const uz = lerp(5.15, 5.35, kk);
+    const yon = V(lerp(-0.32, -0.06, kk), lerp(0.12, 0.08, kk), 0.95);
+    kadra(cam, V(0.50, 1.46, 0.25), 540, 800, uz, yon, 40);
   };
 
   // =========================================================================
@@ -660,11 +663,11 @@ export function son(env) {
       dik: 0.12 + 0.15 * tepe(46.5, 46.9, t),
       bak: [lerp(0, -0.35, al * (1 - clamp(koy))), lerp(0, 0.25, salla)],
       kafa: [
-        lerp(0.08, -0.1, egilme) + 0.05 * sin(t * 6) * salla,
+        lerp(0.06, -0.06, egilme) + 0.04 * sin(t * 6) * salla,
         lerp(0.04, -0.25, al * (1 - clamp(koy))) + 0.08 * sin(t * 5) * salla,
-        lerp(0.1, -0.06, salla)
+        lerp(0.08, -0.06, salla)
       ],
-      egil: 0.22 * egilme - 0.06 * salla,
+      egil: 0.12 * egilme - 0.05 * salla,
       esne: 0.08 * sonen(t - 46.92, 16, 6) + 0.04 * sin(t * 8) * salla
     });
 
@@ -689,26 +692,28 @@ export function son(env) {
     );
 
     // Sağ kol (ekranda sol, i=0): önce ördeği alır ve kafaya koyar (46.2-47.0), sonra neşeyle yana açılır!
-    const din0 = q.govde.localToWorld(V(-0.55, 0.78, 0.25));
+    const din0 = q.govde.localToWorld(V(-0.55, 0.86, 0.22));
     const tutOrd = ordPos.clone().add(V(-0.1, 0.1, 0.05));
-    const ac0 = q.govde.localToWorld(V(-0.62, 1.18 + 0.08 * sin(t * 10), 0.42));
+    const ac0 = q.govde.localToWorld(V(-0.68, 1.22 + 0.08 * sin(t * 10), 0.32));
     let el0 = din0.clone().lerp(tutOrd, al);
     if (t > 46.96) {
       el0 = tutOrd.clone().lerp(ac0, ss(46.96, 47.25, t));
     }
     kolHedef(0, el0, V(-0.9, -0.3, -0.2));
 
-    // Sol kol (ekranda sağ, i=1): 44.8-46.1 SU ÜSTÜNDE izleyiciyi işaret eder -> 46.85+ neşeyle el sallar!
-    const isaret = q.govde.localToWorld(V(0.30, 1.32 + 0.04 * sin(t * 10), 1.18));
-    const elSalla = q.govde.localToWorld(V(0.64 + elSallaZ * 0.65, 1.48, 0.52));
-    const din1 = q.govde.localToWorld(V(0.55, 0.80, 0.28));
+    // Sol kol (ekranda sağ, i=1): 44.8-46.1 SU ÜSTÜNDE (yorum balonu y 1310-1460 üstünde!) izleyiciyi işaret eder ->
+    // 46.85+ yan tarafta neşeyle el sallar (son karede gözün önüne GELMEZ!)
+    const isaret = q.govde.localToWorld(V(0.68, 1.32 + 0.04 * sin(t * 10), 0.78));
+    const elSalla = q.govde.localToWorld(V(0.82 + elSallaZ * 0.45, 1.46 + 0.06 * cos(t * 15) * salla, 0.26));
+    const din1 = q.govde.localToWorld(V(0.55, 0.86, 0.24));
     const el1 = din1.clone().lerp(isaret, clamp(goster)).lerp(elSalla, salla);
-    kolHedef(1, el1, V(0.8, -0.25, -0.15));
+    kolHedef(1, el1, V(0.85, -0.25, -0.15));
 
-    // Kamera: sağ-üstten eğlenceli 3/4 açıdan yaklaşıp hafifçe aşağı iner, dinamik final!
-    const uz = lerp(4.65, 4.28, ss(0, 1, kk));
-    const yon = V(lerp(0.38, 0.08, kk), lerp(0.32, 0.14, kk), 0.92);
-    kadra(cam, V(0.06, lerp(1.42, 1.62, clamp(koy)), 0.35), 540, 880, uz, yon, 42);
+    // Kamera: çene y <= 1090 px; 46.1'den sonra ördek kafasındayken ördeğin tepesi y >= 390 px ('SIRADAKİ VİDEO?' y 220-360)!
+    const uzak = ss(45.75, 46.55, t);
+    const uz = lerp(5.8, 7.35, uzak);
+    const yon = V(lerp(0.32, 0.08, kk), lerp(0.18, 0.12, kk), 0.94);
+    kadra(cam, V(0.06, lerp(1.46, 1.56, uzak), 0.35), 540, lerp(810, 865, uzak), uz, yon, 42);
   };
 
   // =========================================================================
@@ -730,7 +735,7 @@ export function son(env) {
 
     // Kürdan belinde su, kırmızı kapının solunda geriye asılıyor;
     // gövde kapıya dönük, iki kol sağa uzanıp sarı kolu kavrıyor, YÜZÜ KAMERAYA DÖNÜK!
-    q.position.set(2.74, 0, 0.26);
+    q.position.set(2.68, 0, 0.26);
     q.rotation.set(0, 0.65, 0.15); // geriye (-x) asılma + kapıya dönük gövde!
 
     q.poz(1.0, {
@@ -750,15 +755,15 @@ export function son(env) {
 
     // Sarı kapı kolunun dünya konumunu al ve İKİ PATİYİ doğrudan kolun üstüne yerleştir!
     const kolMerkez = od.kapi.kolYeri(); // ~ (3.81, 1.38, 0.42)
-    // İki pati yan yana sarı kolun üstünde, kolu gerçekten kavrıyor ve sarı kol da net görünüyor!
-    const solPatiHedef = kolMerkez.clone().add(V(-0.04, -0.02, -0.09));
-    const sagPatiHedef = kolMerkez.clone().add(V(-0.04, -0.02, 0.03));
-    kolHedef(0, solPatiHedef, V(-0.1, -0.85, -0.4));
-    kolHedef(1, sagPatiHedef, V(0.1, -0.85, 0.4));
+    // İki pati birbirini kapatmadan sarı kolun üstünde ayrı ayrı net görünür!
+    const solPatiHedef = kolMerkez.clone().add(V(-0.07, 0.06, -0.04));
+    const sagPatiHedef = kolMerkez.clone().add(V(-0.03, -0.07, 0.07));
+    kolHedef(0, solPatiHedef, V(-0.1, -0.55, -0.5));
+    kolHedef(1, sagPatiHedef, V(0.1, -0.95, 0.4));
 
     // Kamera: odanın içinden sağdaki kırmızı kapıya ve Kürdan'a bakar (z < 8.5, y > 1.2).
     // Kürdan'ın yüzü ve sarı kol ekran y 620-1350 px arasında; üst (y<600) sade duvar/kapı, alt (y>1400) sade su!
-    kadra(cam, V(3.04, 1.36, 0.34), 555, 1050, 6.75, V(-0.35, 0.11, 0.93), 42);
+    kadra(cam, V(3.04, 1.36, 0.34), 555, 1040, 6.75, V(-0.35, 0.11, 0.93), 42);
   };
 
   return {s, uyari, cikar, atla, pat, bakis, soru, kapak};
