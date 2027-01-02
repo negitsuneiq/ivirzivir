@@ -36,12 +36,12 @@ cek(11.7,14.2,'b','tasir',t=>dev(t,at(2,'taşıyabilir')-.05,'BAŞTA TAŞIR',140
 cek(14.2,16.75,'a','kurek',t=>dev(t,at(2,'tam')-.05,'TAM YOL İLERİ!',140,BY));
 // 3 batış
 cek(16.75,19.1,'b','dolar',t=>dev(t,at(3,'çektikçe')-.05,'SU ÇEKTİ, AĞIRLAŞTI',125,BZ));
-cek(19.1,20.2,'a','batiyor',t=>dev(t,at(3,'batıyor')-.05,'BATIYOR!',165,KZ));
+cek(19.1,20.2,'a','batiyor',t=>dev(t,at(3,'gemim')-.05,'GEMİM BATIYOR!',135,KZ));
 cek(20.2,21.4,'a','kapiya');
 // 4 kapı
 cek(21.4,23.6,'c','cekis',t=>dev(t,at(4,'açılmıyor')-.05,'AÇILMIYOR!',150,KZ));
 cek(23.6,25,'c','iceri',t=>dev(t,at(4,'içeri')-.05,'İÇERİ AÇILIYOR',135,SR));
-cek(25,28.4,'c','kesit',t=>{if(t<at(4,'yarım')-.05){kucuk(t,25.3,'ODA',{x:300,y:200,c:BZ});kucuk(t,25.5,'KORİDOR: KURU',{x:770,y:200,s:46,c:'#fff'})}else dev(t,at(4,'yarım')-.05,'SADECE 50 CM SU',130,BZ,215)});
+cek(25,28.4,'c','kesit',t=>{if(t<at(4,'sadece')-.05){kucuk(t,25.3,'ODA',{x:300,y:200,c:BZ});kucuk(t,25.5,'KORİDOR: KURU',{x:770,y:200,s:46,c:'#fff'})}else dev(t,at(4,'sadece')-.05,'SADECE 50 CM SU',130,BZ,215)});
 cek(28.4,31.45,'c','oklar',t=>{dev(t,28.45,'50 CM SU =',120,BZ,225);dev(t,at(4,'yaklaşık')-.05,'YAKLAŞIK 110 KG',135,SR,360)});
 cek(31.45,34.2,'c','adam');
 // 5 uyarı: iki simge
@@ -69,7 +69,7 @@ const pop=(t,t0)=>{const x=clamp((t-t0)/.28);return x<=0?0:1+Math.sin(x*Math.PI)
 sh.sort((a,b)=>a.t0-b.t0);
 // altyazı grupları
 const caps=[];L.forEach(l=>{let c=[];const fl=()=>{c.length&&caps.push(c);c=[]};l.w.forEach(w=>{const n=c.map(x=>x[0]).join(' ').length+w[0].length;if(c.length>=3||n>17)fl();c.push(w);if(/[.,?!:]$/.test(w[0]))fl()});fl()});
-function caption(t){let i=caps.findIndex((c,k)=>t>=c[0][1]-.04&&t<(caps[k+1]?.[0][1]-.04||DUR));if(i<0)return;const c=caps[i];if(t>c[c.length-1][2]+.45)return;const s=84;f(900,s);const tx=c.map(w=>w[0].replace(/[.,:]$/,''));const sp=24,ws=tx.map(x=>g.measureText(x).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(tx.length-1);const k=Math.min(1,900/tot)*(.92+.08*eo(0,.1,t-c[0][1]+.04));g.save();g.translate(W/2-20,1180);g.scale(k,k);let x=-tot/2;g.textAlign='left';g.textBaseline='middle';g.lineJoin='round';tx.forEach((w,j)=>{const a=t>=c[j][1]-.03&&(j==tx.length-1||t<c[j+1][1]-.03);g.lineWidth=17;g.strokeStyle='rgba(2,8,14,.95)';g.strokeText(w,x,0);g.fillStyle=a?'#ffd23f':'#fff';g.fillText(w,x,0);x+=ws[j]+sp});g.restore()}
+function caption(t){let i=caps.findIndex((c,k)=>t>=c[0][1]-.04&&t<(caps[k+1]?.[0][1]-.04||DUR));if(i<0)return;const c=caps[i];const so=c[c.length-1][2],kes=sh.find(x=>x.t0>so-.12);if(t>so+.45||(kes&&t>=kes.t0&&t>so-.12))return;const s=84;f(900,s);const tx=c.map(w=>/\.\.\.$/.test(w[0])?w[0]:w[0].replace(/[.,:]$/,''));const sp=24,ws=tx.map(x=>g.measureText(x).width),tot=ws.reduce((a,b)=>a+b,0)+sp*(tx.length-1);const k=Math.min(1,900/tot)*(.92+.08*eo(0,.1,t-c[0][1]+.04));g.save();g.translate(W/2-20,1180);g.scale(k,k);let x=-tot/2;g.textAlign='left';g.textBaseline='middle';g.lineJoin='round';tx.forEach((w,j)=>{const a=t>=c[j][1]-.03&&(j==tx.length-1||t<c[j+1][1]-.03);g.lineWidth=17;g.strokeStyle='rgba(2,8,14,.95)';g.strokeText(w,x,0);g.fillStyle=a?'#ffd23f':'#fff';g.fillText(w,x,0);x+=ws[j]+sp});g.restore()}
 const XF=.16;
 const vg=(()=>{const r=g.createRadialGradient(W/2,H*.46,H*.3,W/2,H*.5,H*.68);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(4,7,16,.42)');return r})();
 window.DUR=DUR;window.SHOTS=sh.map(x=>x.t0);window.EV={...EV,L:L.map(l=>l.s),E:L.map(l=>l.e)};

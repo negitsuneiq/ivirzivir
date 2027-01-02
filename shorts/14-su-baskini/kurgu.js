@@ -20,12 +20,12 @@ cek(11.7,14.2,'b','tasir',t=>dev(t,at(2,'taşıyabilir')-.05,'BAŞTA TAŞIR',140
 cek(14.2,16.75,'a','kurek',t=>dev(t,at(2,'tam')-.05,'TAM YOL İLERİ!',140,BY));
 // 3 batış
 cek(16.75,19.1,'b','dolar',t=>dev(t,at(3,'çektikçe')-.05,'SU ÇEKTİ, AĞIRLAŞTI',125,BZ));
-cek(19.1,20.2,'a','batiyor',t=>dev(t,at(3,'batıyor')-.05,'BATIYOR!',165,KZ));
+cek(19.1,20.2,'a','batiyor',t=>dev(t,at(3,'gemim')-.05,'GEMİM BATIYOR!',135,KZ));
 cek(20.2,21.4,'a','kapiya');
 // 4 kapı
 cek(21.4,23.6,'c','cekis',t=>dev(t,at(4,'açılmıyor')-.05,'AÇILMIYOR!',150,KZ));
 cek(23.6,25,'c','iceri',t=>dev(t,at(4,'içeri')-.05,'İÇERİ AÇILIYOR',135,SR));
-cek(25,28.4,'c','kesit',t=>{if(t<at(4,'yarım')-.05){kucuk(t,25.3,'ODA',{x:300,y:200,c:BZ});kucuk(t,25.5,'KORİDOR: KURU',{x:770,y:200,s:46,c:'#fff'})}else dev(t,at(4,'yarım')-.05,'SADECE 50 CM SU',130,BZ,215)});
+cek(25,28.4,'c','kesit',t=>{if(t<at(4,'sadece')-.05){kucuk(t,25.3,'ODA',{x:300,y:200,c:BZ});kucuk(t,25.5,'KORİDOR: KURU',{x:770,y:200,s:46,c:'#fff'})}else dev(t,at(4,'sadece')-.05,'SADECE 50 CM SU',130,BZ,215)});
 cek(28.4,31.45,'c','oklar',t=>{dev(t,28.45,'50 CM SU =',120,BZ,225);dev(t,at(4,'yaklaşık')-.05,'YAKLAŞIK 110 KG',135,SR,360)});
 cek(31.45,34.2,'c','adam');
 // 5 uyarı: iki simge
