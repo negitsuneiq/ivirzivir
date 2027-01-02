@@ -1,0 +1,8 @@
+[panicked] Evi su bastı! [curious] Yatağınla kaçabilir misin?
+[energetic] Ben Kürdan. Uyandım, odam havuz olmuş! [surprised] Ama bir dakika... Yatağım yüzüyor!
+[confident] Süngerin içi minik hava boşluklarıyla dolu. O yüzden yatak başta seni gerçekten taşıyabilir. [proudly] Kaptan Kürdan, tam yol ileri!
+[worried] Ama sünger su çektikçe ağırlaşıyor. [panicked] Gemim batıyor! Çabuk, kapıya!
+[panicked] Kapı açılmıyor! [serious] Çünkü içeri açılıyor, su da onu kapalı tutuyor. [surprised] Su sadece yarım metre, ama kapıyı yaklaşık yüz on kiloluk bir güçle itiyor! [playful] Sanki kapıya iri bir adam yaslanmış.
+[serious] O yüzden su yükselmeden çık, elektriğe de dokunma!
+[proudly] Neyse ki yedek planım var: şişme yatak! [long pause] [deadpan] Dikenlerimi unutmuşum...
+[playful] Sen neyle kaçardın? Yorumlara yaz!
