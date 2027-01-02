@@ -30,13 +30,13 @@ cek(28.4,31.45,'c','oklar',t=>{dev(t,28.45,'50 CM SU =',120,BZ,225);dev(t,at(4,'
 cek(31.45,34.2,'c','adam');
 // 5 uyarı: iki simge
 const simge=(t,t0,x,y,ren,ciz,ad)=>{const k=pop(t,t0);if(!k)return;g.save();g.translate(x,y);g.scale(k,k);g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=22;g.shadowOffsetY=8;g.fillStyle=ren;g.beginPath();g.roundRect(-165,-165,330,330,56);g.fill();g.shadowColor='transparent';g.lineWidth=12;g.strokeStyle='#14173a';g.stroke();g.lineCap=g.lineJoin='round';ciz();g.restore();pill(ad,x,y+225,{k,s:48,c:'#fff'})};
-const cikis=()=>{g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=18;g.beginPath();g.moveTo(-10,-105);g.lineTo(95,-105);g.lineTo(95,105);g.lineTo(-10,105);g.stroke();g.lineWidth=24;g.beginPath();g.moveTo(-110,0);g.lineTo(25,0);g.stroke();g.beginPath();g.moveTo(-18,-46);g.lineTo(34,0);g.lineTo(-18,46);g.stroke()};
-const priz=()=>{g.fillStyle='#fff';g.beginPath();g.arc(0,0,98,0,7);g.fill();g.lineWidth=9;g.strokeStyle='#14173a';g.beginPath();g.arc(0,0,72,0,7);g.stroke();g.fillStyle='#14173a';for(const s of[-1,1]){g.beginPath();g.arc(s*29,0,13,0,7);g.fill()}for(const[w,c]of[[40,'#fff'],[24,'#e23b2e']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.moveTo(-98,-98);g.lineTo(98,98);g.stroke()}};
+const cikis=()=>{g.strokeStyle='#fff';g.fillStyle='#fff';g.lineWidth=18;g.beginPath();g.moveTo(5,-60);g.lineTo(5,-108);g.lineTo(-105,-108);g.lineTo(-105,108);g.lineTo(5,108);g.lineTo(5,60);g.stroke();g.lineWidth=24;g.beginPath();g.moveTo(-50,0);g.lineTo(108,0);g.stroke();g.beginPath();g.moveTo(62,-48);g.lineTo(114,0);g.lineTo(62,48);g.stroke()};
+const priz=()=>{g.fillStyle='#fff';g.beginPath();g.arc(0,0,98,0,7);g.fill();g.lineWidth=9;g.strokeStyle='#14173a';g.beginPath();g.arc(0,0,72,0,7);g.stroke();g.fillStyle='#14173a';for(const s of[-1,1]){g.beginPath();g.arc(s*40,0,15,0,7);g.fill()}for(const[w,c]of[[32,'#fff'],[20,'#e23b2e']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.moveTo(-98,-98);g.lineTo(98,98);g.stroke()}};
 cek(34.2,37.4,'d','uyari',t=>{simge(t,at(5,'yükselmeden')-.05,300,400,'#1f9d57',cikis,'ERKEN ÇIK');simge(t,at(5,'elektriğe')-.05,750,400,'#2b3a8c',priz,'DOKUNMA')});
 // 6 yedek plan
 cek(37.4,39.1,'d','cikar',t=>dev(t,at(6,'yedek')-.05,'YEDEK PLAN!',145,SR));
 cek(39.1,40.98,'d','atla',t=>t<40.3&&dev(t,at(6,'şişme')-.05,'ŞİŞME YATAK',140,BY));
-cek(40.98,42.6,'d','pat',t=>t<41.75&&dev(t,40.9,'PAT!',260,KZ,330));
+cek(40.98,42.6,'d','pat',t=>t<41.75&&dev(t,40.9,'PAT!',290,KZ,1090));
 cek(42.6,44.7,'d','bakis');
 // 7 yorum
 cek(44.7,DUR,'d','soru',t=>{if(t<at(7,'yorumlara')-.05){dev(t,at(7,'sen')-.05,'SEN NEYLE',130,BY,235);dev(t,at(7,'kaçardın')-.3,'KAÇARDIN?',145,SR,370);yaz(t,at(7,'neyle'),46.1,'Ben leğenle ...')}else{dev(t,at(7,'yorumlara')-.03,'SIRADAKİ VİDEO?',125,SR,290);yaz(t,at(7,'yorumlara')+.05,DUR+9,'Şunu da yap: ...')}});
