@@ -1165,7 +1165,7 @@ fon = fon * yum(-maximum_filter1d(-g_f, int(0.03 * S)), 0.04)
 
 # Kuru, dolu ve ezilmemiş BALON PATLAMASI (ev.pat): konuşma yok, videonun EN yüksek anı
 P_dry = np.zeros((2, U))
-put(P_dry, sfx_pat(), e['pat'], 0.425, 0.0)
+put(P_dry, sfx_pat(), e['pat'], 0.31, 0.0)
 fon = fon + P_dry[:, :N]
 
 # Son 0.30 sn yumuşak bitiş (çıtırtısız kapanış)
