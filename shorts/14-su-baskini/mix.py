@@ -696,6 +696,92 @@ def sfx_suda_yuru(dur=1.05):
         x[k:k + m_len] += sp[:m_len]
     return x
 
+def sfx_kapi_ana():
+    """ev.gicirti (21.5-22.4): temiz ve komik kapı sesi:
+    önce kol 'klik-tak', sonra iki kısa yükselen ahşap stick-slip gıcırtısı (400-1200 Hz),
+    sonda kapının çıtaya 'tok' diye vurması. Alçak uğultu yok, 2.5 kHz üstü kısık."""
+    dur = 0.86
+    n = int(round(dur * S))
+    x = np.zeros(n)
+
+    def ekle(sig, t0):
+        k = int(round(t0 * S))
+        m = min(len(sig), n - k)
+        if k >= 0 and m > 0:
+            x[k:k + m] += sig[:m]
+
+    # 1) Kol 'klik-tak' (0.015 sn ve 0.085 sn)
+    t1 = T(0.035)
+    klik = (
+        0.55 * np.sin(TP * 1420.0 * t1) * np.exp(-t1 * 150.0)
+        + 0.35 * np.sin(TP * 960.0 * t1) * np.exp(-t1 * 120.0)
+        + flt(nz(0.035), [850, 2100], 'band', 2) * np.exp(-t1 * 180.0) * 0.55
+    ) * np.minimum(1.0, t1 / 0.0012)
+    ekle(klik * 0.78, 0.015)
+
+    t2 = T(0.048)
+    tak = (
+        0.65 * np.sin(TP * 740.0 * t2) * np.exp(-t2 * 95.0)
+        + 0.40 * np.sin(TP * 1120.0 * t2) * np.exp(-t2 * 130.0)
+        + flt(nz(0.048), [550, 1750], 'band', 2) * np.exp(-t2 * 140.0) * 0.50
+    ) * np.minimum(1.0, t2 / 0.0012)
+    ekle(tak * 0.92, 0.085)
+
+    # 2) İki kısa, yükselen perdeli, tane tane ahşap stick-slip gıcırtısı (400-1200 Hz)
+    def ahsap_gicirti(cdur, f_bas, f_son, aralik_bas, aralik_son, guc=1.0):
+        cn = int(round(cdur * S))
+        y = np.zeros(cn)
+        q = 0.0
+        idx = 0
+        while q < cdur - 0.016:
+            u = q / max(cdur, 1e-6)
+            f0 = f_bas + (f_son - f_bas) * (u ** 1.15)
+            # Her stick-slip tanesi: keskin mikro-ahşap tıkı + kısa ahşap rezonans vuruşu
+            gdur = 0.020
+            gt = T(gdur)
+            f_g = f0 * (1.0 + 0.025 * (gt / gdur))
+            ph = TP * np.cumsum(f_g) / S
+            wood_click = flt(nz(gdur), [max(380, f0 * 0.75), min(2100, f0 * 2.1)], 'band', 2) * np.exp(-gt * 280.0) * 0.65
+            grain = (
+                0.88 * np.sin(ph) * np.exp(-gt * 145.0)
+                + 0.34 * np.sin(1.48 * ph + 0.4) * np.exp(-gt * 195.0) * (1.48 * f0 < 2050)
+                + 0.20 * np.sin(2.02 * ph + 0.8) * np.exp(-gt * 230.0) * (2.02 * f0 < 2150)
+                + wood_click
+            )
+            grain *= np.minimum(1.0, gt / 0.0009)
+            # Tane tane belirginlik için zarf ve doğal mikro-değişim
+            amp = (0.58 + 0.42 * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.55) * (0.78 + 0.36 * ((idx * 37) % 11) / 10.0)
+            k = int(round(q * S))
+            m = min(len(grain), cn - k)
+            if m > 0:
+                y[k:k + m] += grain[:m] * amp
+            # Stick-slip aralığı: belirgin tane tane duyulsun (yaklaşık 28 ms -> 17 ms)
+            step = aralik_bas + (aralik_son - aralik_bas) * u
+            jitter = 1.0 + 0.14 * np.sin(idx * 2.7)
+            q += step * jitter
+            idx += 1
+        y = flt(flt(y, 380, 'high', 3), 2200, 'low', 3)
+        return y * env(cn, 0.006, 0.022) * guc
+
+    ekle(ahsap_gicirti(0.20, 420.0, 800.0, 0.028, 0.018, 0.96), 0.175)
+    ekle(ahsap_gicirti(0.24, 520.0, 1140.0, 0.026, 0.016, 1.06), 0.435)
+
+    # 3) Sonda kapının çıtaya 'tok' diye vurması (0.725 sn)
+    t3 = T(0.11)
+    f_tok = 265.0 + 95.0 * np.exp(-t3 * 58.0)
+    tok = (
+        1.15 * np.sin(TP * np.cumsum(f_tok) / S) * np.exp(-t3 * 34.0)
+        + 0.58 * np.sin(TP * 535.0 * t3) * np.exp(-t3 * 48.0)
+        + 0.28 * np.sin(TP * 880.0 * t3) * np.exp(-t3 * 82.0)
+        + flt(nz(0.11), [420, 1800], 'band', 2) * np.exp(-t3 * 120.0) * 0.62
+    ) * np.minimum(1.0, t3 / 0.0010)
+    tok = flt(tok, 190, 'high', 2)
+    ekle(tok * 1.45, 0.725)
+
+    # Alçak uğultu olmasın, 2.5 kHz üstü kısık
+    x = flt(flt(x, 190, 'high', 3), 2250, 'low', 4)
+    return x * env(n, 0.004, 0.030)
+
 def sfx_kapi_gicirti(dur=0.82, agir=True):
     """Net, gerçekçi tahta/menteşe gıcırdaması (düşük vızıltı yok, ahşap/menteşe stick-slip)."""
     t = T(dur)
@@ -831,20 +917,69 @@ def sfx_lastik_gicirti():
     return x * env(len(t), 0.015, 0.015)
 
 def sfx_pat():
-    """PAT! (40.98): Net, dolu, kısa şişme yatak / balon patlaması!"""
-    dur = 0.24
+    """PAT! (40.98): Keskin, dolu, kuru BALON PATLAMASI:
+    1-2 ms'de başlayan geniş bant çıtlama, 150-250 Hz gövde, 0.15 sn'de sönen kuyruk,
+    ardından 0.3 sn lastik çırpınması."""
+    dur = 0.48
     t = T(dur)
-    # 1) Tok, dolgun alt-bas darbesi
-    sub = np.sin(TP * np.cumsum(210.0 * np.exp(-t * 48.0) + 46.0) / S) * np.exp(-t * 22.0) * 1.30
-    # 2) Net, kısa balon/lastik patlama şaklaması (geniş bantlı ama temiz)
-    snap = (
-        flt(nz(dur), [220, 1800], 'band') * np.exp(-t * 28.0) * 1.20
-        + flt(nz(dur), [1600, 4200], 'band') * np.exp(-t * 44.0) * 0.85
+    n = len(t)
+
+    # 1) 1-2 ms'de başlayan keskin geniş bant çıtlama (şok önü + kuru balon şaklaması)
+    att = np.minimum(1.0, t / 0.0013)
+    # Kısa basınç şoku (keskin ilk darbe, ~3 ms)
+    sok = np.sin(TP * 250.0 * t) * np.exp(-t * 240.0) * 1.45
+    # Geniş bant çıtlama (300 Hz - 9.5 kHz, ilk 20 ms'de dolu ve çok keskin)
+    cit_hizli = flt(nz(dur), [350, 9500], 'band', 2) * np.exp(-t * 72.0) * 2.45
+    cit_orta = flt(nz(dur), [240, 5200], 'band', 2) * np.exp(-t * 30.0) * 1.65
+
+    # 2) 150-250 Hz dolu, kuru balon gövdesi (alçak uğultu yok, güçlü ve tok gövde)
+    f_gov = 160.0 + 88.0 * np.exp(-t * 42.0)
+    ph_gov = TP * np.cumsum(f_gov) / S
+    govde = (
+        1.75 * np.sin(ph_gov) * np.exp(-t * 23.0)
+        + 0.52 * np.sin(2.0 * ph_gov + 0.3) * np.exp(-t * 42.0)
     )
-    # 3) Kısa hava boşalması kuyruğu
-    kuyruk = flt(nz(dur), [150, 880], 'band') * np.exp(-t * 16.0) * 0.32
-    x = (sub + snap + kuyruk) * np.minimum(1.0, t / 0.001) * env(len(t), 0.0005, 0.05)
-    return np.tanh(x * 0.90)
+    govde = flt(govde, [135, 520], 'band', 2) * 1.45
+
+    # 3) 0.15 sn'de sönen kuru patlama kuyruğu
+    kuyruk_zarf = np.exp(-t * 21.0) * np.clip((0.155 - t) / 0.035, 0.0, 1.0)
+    kuyruk = (
+        flt(nz(dur), [180, 1750], 'band', 2) * 0.78
+        + flt(nz(dur), [1500, 4400], 'band', 2) * 0.34
+    ) * kuyruk_zarf
+
+    pat_ana = (sok + cit_hizli + cit_orta + govde + kuyruk) * att
+    pat_ana = flt(pat_ana, 100, 'high', 2)
+    # Dolgunluk için yumuşak doygunluk (sınırlayıcıya ezdirmeden dolu gövde)
+    pat_ana = np.tanh(pat_ana * 1.15) / 1.15
+
+    # 4) Ardından 0.3 sn lastik çırpınması (0.13 - 0.43 sn: sönen balon lastiği pırpır/şaklamaları)
+    cirp = np.zeros(n)
+    q = 0.130
+    idx = 0
+    while q < 0.430:
+        u = (q - 0.130) / 0.30
+        fdur = 0.017
+        ft = T(fdur)
+        f_rub = 330.0 + 185.0 * (1.0 - 0.45 * u) + 55.0 * np.sin(idx * 1.9)
+        flap = (
+            flt(nz(fdur), [480, 3400], 'band', 2) * np.exp(-ft * 205.0) * 0.95
+            + np.sin(TP * np.cumsum(f_rub * (1.0 - 0.28 * ft / fdur)) / S) * np.exp(-ft * 155.0) * 0.52
+        ) * np.minimum(1.0, ft / 0.0010)
+        amp = np.sin(np.pi * np.clip(u ** 0.68, 0.0, 1.0)) * (1.0 - 0.32 * u) * (0.72 + 0.38 * ((idx * 29) % 10) / 9.0)
+        k = int(round(q * S))
+        m = min(len(flap), n - k)
+        if m > 0:
+            cirp[k:k + m] += flap[:m] * amp
+        # Başta hızlı çırpınma (~19 ms), sonda yavaşlayarak sönme (~36 ms)
+        q += (0.019 + 0.017 * u) * (0.86 + 0.28 * ((idx * 17) % 7) / 6.0)
+        idx += 1
+    cirp = flt(flt(cirp, 240, 'high', 2), 4600, 'low', 2)
+
+    # Lastik çırpınması patlamanın ardından net duyulsun ama patlamayı gölgelemesin
+    cirp *= 0.28 * (np.abs(pat_ana).max() / max(np.abs(cirp).max(), 1e-6))
+    x = (pat_ana + cirp) * env(n, 0.0005, 0.035)
+    return x / max(np.abs(x).max(), 1e-6)
 
 def sfx_su_damlasi(f0=780.0):
     """durgun - bakis sessizliğinde tek, berrak, hafif su damlası ('plip!')."""
@@ -890,8 +1025,8 @@ fx(sfx_baloncuk(5, 0.75, 240, 560), e['batiyor'] + 0.05, -11.0, -0.10)
 fx(sfx_sicrama(0.75, 0.40), e['batiyor'] + 0.30, -11.0, 0.10)
 fx(sfx_suda_yuru(1.05), e['kapiya'], -11.5, 0.0)
 
-# KAPI: sessiz_bas - sessiz_son arasında NET tahta/menteşe gıcırdaması!
-fx(sfx_kapi_gicirti(0.82, agir=True), e['gicirti'] + 0.03, -9.0, 0.12)
+# KAPI: sessiz_bas - sessiz_son arasında temiz ve komik kapı sesi!
+fx(sfx_kapi_ana(), e['gicirti'] + 0.02, -6.0, 0.10)
 fx(sfx_kapi_gicirti(0.42, agir=False), e['asil2'], -12.0, 0.15)
 fx(sfx_suya_carp(), e['carp'], -10.5, -0.10)
 fx(sfx_tik_hafif(680.0), e['olcu'], -16.5, 0.0)
@@ -908,9 +1043,9 @@ fx(sfx_sisti_pop(), e['sisti'], -10.0, 0.0)
 fx(sfx_zipla_islik(), e['zipla2'], -10.5, 0.0)
 fx(sfx_kon_esne(), e['kon'], -10.0, 0.0)
 fx(sfx_lastik_gicirti(), e['geril'], -9.0, 0.0)
-fx(sfx_pat(), e['pat'], -3.5, 0.0)
+# PAT (40.98) kuru ve ezilmeden videonun en yüksek anı olsun diye aşağıda P_dry olarak eklenir.
 # PAT sonrası Kürdan suya oturur (kısa sıçrama)
-fx(sfx_sicrama(0.70, 0.34), e['pat'] + 0.18, -10.5, 0.0)
+fx(sfx_sicrama(0.70, 0.34), e['pat'] + 0.24, -11.5, 0.0)
 
 # durgun - bakis sessizliğinde hafif su damlası!
 fx(sfx_su_damlasi(780.0), e['durgun'] + 0.24, -14.5, 0.18)
@@ -1028,6 +1163,11 @@ tv_f = VL * 10 ** ((-13.0 * on - 4.5 * (1.0 - on)) / 20.0)
 g_f = np.minimum(1.0, tv_f / p) ** 0.85
 fon = fon * yum(-maximum_filter1d(-g_f, int(0.03 * S)), 0.04)
 
+# Kuru, dolu ve ezilmemiş BALON PATLAMASI (ev.pat): konuşma yok, videonun EN yüksek anı
+P_dry = np.zeros((2, U))
+put(P_dry, sfx_pat(), e['pat'], 0.425, 0.0)
+fon = fon + P_dry[:, :N]
+
 # Son 0.30 sn yumuşak bitiş (çıtırtısız kapanış)
 f_end = int(0.30 * S)
 fon[:, -f_end:] *= np.linspace(1.0, 0.0, f_end) ** 1.6
@@ -1054,7 +1194,7 @@ def sinir(B, c_lim):
     return B * np.minimum(1.0, fftconvolve(g, h / h.sum(), 'same'))
 
 gn = 10 ** ((-14.0 - lufs(Y0)) / 20.0)
-tv_lim = 0.805
+tv_lim = 0.835
 for _ in range(5):
     Y = sinir(Y0 * gn, tv_lim)
     gn *= 10 ** ((-14.0 - lufs(Y)) / 20.0)

@@ -210,8 +210,10 @@ function kesitSahneKur() {
   cizili(new THREE.CylinderGeometry(0.028, 0.028, 0.22, 12).rotateZ(PI / 2), kolMat, [-0.11, 0, 0], kolSap, 0.008);
   cizili(new THREE.CapsuleGeometry(0.038, 0.24, 6, 14).rotateX(PI / 2), kolMat, [-0.21, 0, 0.09], kolSap, 0.01);
   // Koridor tarafı kol (sağda)
-  cizili(new THREE.CylinderGeometry(0.024, 0.024, 0.13, 12).rotateZ(PI / 2), kolMat, [0.125, 1.40, -0.05], kapiG, 0.008);
-  cizili(new THREE.CapsuleGeometry(0.032, 0.18, 6, 12).rotateX(PI / 2), kolMat, [0.18, 1.40, 0.04], kapiG, 0.009);
+  const sagKolG = new THREE.Group();
+  kapiG.add(sagKolG);
+  cizili(new THREE.CylinderGeometry(0.024, 0.024, 0.13, 12).rotateZ(PI / 2), kolMat, [0.125, 1.40, -0.05], sagKolG, 0.008);
+  cizili(new THREE.CapsuleGeometry(0.032, 0.18, 6, 12).rotateX(PI / 2), kolMat, [0.18, 1.40, 0.04], sagKolG, 0.009);
 
   // ---- SOLDA SU KESİTİ (x: -7.95 .. -0.068, y: 0 .. 0.85) — KAPIYA ASLA GEÇMEZ! ----
   const SU_W = 7.88;
@@ -428,7 +430,7 @@ function kesitSahneKur() {
 
   setSu(0);
   return {
-    g, kapiG, kolSap, citaG, suG, setSu, olcuG, oklarG, okList, gicirtiG, suAdam,
+    g, kapiG, kolG, sagKolG, kolSap, citaG, suG, setSu, olcuG, oklarG, okList, gicirtiG, suAdam,
     Z_CUT, KAPI_SOL_X
   };
 }
@@ -750,6 +752,8 @@ export function kapisahne(env) {
     kes.suAdam.visible = false;
     kes.kapiG.position.set(0, 0, 0);
     kes.kapiG.rotation.set(0, 0, 0);
+    kes.kolG.visible = true;
+    kes.sagKolG.visible = true;
     kes.kolSap.rotation.x = 0;
 
     od.kapi.ac(0);
@@ -956,6 +960,8 @@ export function kapisahne(env) {
     modAyar('kesit');
     const kk = clamp(k);
     kes.setSu(t, 0.018);
+    kes.kolG.visible = false;
+    kes.sagKolG.visible = false;
     kes.oklarG.visible = true;
     q.visible = false; // Okların üstünü kapatmasın, odak tamamen basınç okları + kapı + kuru koridor!
 
@@ -997,6 +1003,7 @@ export function kapisahne(env) {
     modAyar('kesit');
     const kk = clamp(k);
     kes.setSu(t, 0.022);
+    kes.kolG.visible = false; // Kapı kolu su adamın gövdesine saplanmasın (arkasında kalır)
 
     // Su adam: 31.45-32.10 sudan yükselir, kapıya (x=-0.06) sırtını yaslar — kapıdan sağa ASLA geçmez!
     const cik = eo(31.45, 32.08, t);
@@ -1004,21 +1011,21 @@ export function kapisahne(env) {
     const asma = 0.05 * sonen(t - 32.92, 16, 6);
 
     kes.suAdam.visible = true;
-    // Su adam oda tarafında (x=-0.72, sırtı kapıya yaslı, yüzü sola-kameraya dönük -> kapıdan taşma SIFIR!)
-    kes.suAdam.position.set(-0.72, lerp(-1.15, 0, cik), -0.18);
-    kes.suAdam.rotation.set(0, -PI * 0.36, -0.05 * cik);
+    // Su adam oda tarafında, sırtı kapıya (x=-0.06) değecek biçimde yaslı, yüzü sola-kameraya dönük
+    kes.suAdam.position.set(-0.47, lerp(-1.15, 0, cik), -0.18);
+    kes.suAdam.rotation.set(0, -PI * 0.42, -0.06 * cik);
     kes.suAdam.scale.set(lerp(0.85, 1, cik), Math.max(0.05, cik), lerp(0.85, 1, cik));
     kes.suAdam.poz(t, {
       kavustur: clamp(kav + asma),
       esne: asma * 0.6,
-      kafa: [0.06 * kav, lerp(0.14, 0.28, kav), -0.05 * kav]
+      kafa: [0.06 * kav, lerp(0.24, 0.36, kav), -0.05 * kav]
     });
 
     // Kürdan solda: önce (31.45-32.65) kola uzanıp çekmeye çalışır,
     // sonra (32.75+) hafif geri çekilip dev su adama bıkkın bıkkın bakar!
     const bik = ss(32.65, 33.08, t);
     const cek = (1 - bik) * sin(t * 10) * 0.035;
-    q.position.set(lerp(-1.38, -1.72, bik) + cek, 0, 0.16);
+    q.position.set(lerp(-1.86, -2.00, bik) + cek, 0, -0.08);
     q.rotation.set(0, lerp(PI * 0.44, PI * 0.22, bik), lerp(0.12, -0.04, bik));
     q.poz(t, {
       agiz: ag,

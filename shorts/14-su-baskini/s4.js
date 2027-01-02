@@ -122,18 +122,25 @@ export function son(env) {
     return q.govde.worldToLocal(v.clone());
   };
 
-  const kolHedef = (i, hedefDunya, dirsekYon = V(0, -0.5, -0.4), elQ = null) => {
+  const kolHedef = (i, hedefDunya, dirsekYon = V(0, -0.5, -0.4), elQ = null, sabitBoy = false) => {
     const H = govdeN(hedefDunya);
     const S = q.kollar[i].position.clone();
     const diff = H.clone().sub(S);
     const dist = diff.length();
-    const L1 = 0.30, L2 = 0.28;
+    const L1 = sabitBoy ? 0.27 : 0.30, L2 = sabitBoy ? 0.25 : 0.28;
     const maxL = L1 + L2;
     let E;
     const dir = diff.clone().normalize();
     const hint = dirsekYon.clone().addScaledVector(dir, -dirsekYon.dot(dir));
     if (hint.lengthSq() < 1e-4) hint.set(i ? 1 : -1, -0.5, 0);
     hint.normalize();
+    if (sabitBoy && dist >= maxL * 0.995) {
+      // Kol ölçeğini bozmadan (L1=0.27, L2=0.25) hedefe doğru doğal uzanma
+      const Hc = S.clone().addScaledVector(dir, maxL * 0.995);
+      E = S.clone().addScaledVector(dir, L1 * 0.995).addScaledVector(hint, 0.025);
+      kol(i, [E.x, E.y, E.z], [Hc.x, Hc.y, Hc.z], elQ);
+      return;
+    }
     if (dist >= maxL * 0.96) {
       // Hafif çizgi film uzaması + küçük bükülme
       E = S.clone().addScaledVector(diff, L1 / maxL).addScaledVector(hint, 0.08);
@@ -241,8 +248,8 @@ export function son(env) {
 
     const cek = geri(37.42, 37.98, t, 1.5);       // sırtından öne çıkarma
     const nefes = tepe(37.95, 38.38, t);          // derin nefes alma (geriye yaslan)
-    const ufle = ss(38.32, 38.94, t);             // üfleyip şişirme (38.4-39.0)
-    const kaldir = geri(38.82, 39.08, t, 1.9);    // gururla havaya kaldırma
+    const ufle = ss(38.32, 38.82, t);             // üfleyip şişirme (38.32-38.82)
+    const kaldir = ss(38.62, 38.98, t);           // gururla baş üstüne ve hafif öne kaldırma (dikenlerden geçmeden)
 
     w.set(t, {y: 0.85, dalga: 0.04, halka: [[-0.25, 0.25, 0.4 + 0.3 * clamp(kaldir)]]});
 
@@ -280,24 +287,25 @@ export function son(env) {
     const smSc = lerp(0.42, 0.76, eo(38.32, 38.92, t)) * (1 + 0.05 * sonen(t - 38.92, 16, 6));
     sm.scale.setScalar(smSc);
 
-    // Konum: sırttan -> çenesinin altında/hafif yanda (ağız ve gözler üflerken TAMAMEN AÇIK!) -> baş üstü
+    // Konum: sırttan -> çenesinin altında/hafif yanda -> baş üstünde ama biraz önde (dikenlerden GEÇMEZ!)
     const pSirt = V(-0.55, 1.15, -0.25);
-    const pOn = V(lerp(-0.05, 0.24, ufle), lerp(0.84, 0.62, ufle), lerp(0.92, 1.25, ufle));
-    const pUst = V(-0.22, 2.66, 0.48);
-    const smPos = pSirt.clone().lerp(pOn, clamp(cek)).lerp(pUst, clamp(kaldir));
+    const pOn = V(lerp(-0.08, 0.06, ufle), lerp(0.84, 0.72, ufle), lerp(0.88, 1.06, ufle));
+    const pUst = V(-0.06, 2.38, 0.88);
+    const smPos = pSirt.clone().lerp(pOn, clamp(cek)).lerp(pUst, kaldir);
+    smPos.z += sin(kaldir * PI) * 0.28; // kalkarken yüz ve dikenlerin önünden yay çizerek geçer
     sm.position.copy(smPos);
     sm.rotation.set(
-      lerp(1.2, lerp(-0.08, 0.22, clamp(kaldir)), clamp(cek)),
-      lerp(-0.4, lerp(0.28, 0.14, clamp(kaldir)), clamp(cek)),
-      lerp(0.45, lerp(-0.10, -0.04, clamp(kaldir)), clamp(cek))
+      lerp(1.2, lerp(-0.08, 0.16, kaldir), clamp(cek)),
+      lerp(-0.4, lerp(0.24, 0.12, kaldir), clamp(cek)),
+      lerp(0.45, lerp(-0.08, -0.03, kaldir), clamp(cek))
     );
     sm.updateMatrixWorld(true);
 
-    // İki pati yatağın sol ve sağ alt kenarını gerçekten tutar!
-    const solTut = sm.localToWorld(V(-0.82, -0.05, 0.38));
-    const sagTut = sm.localToWorld(V(0.82, -0.05, 0.38));
-    kolHedef(0, solTut, V(-0.85, -0.4, -0.2));
-    kolHedef(1, sagTut, V(0.85, -0.4, -0.2));
+    // İki pati kol ölçeğini BOZMADAN (sabitBoy=true) yatağa uzanır ve kaldırır!
+    const solTut = sm.localToWorld(V(-0.88, -0.10, -0.12));
+    const sagTut = sm.localToWorld(V(0.88, -0.10, -0.12));
+    kolHedef(0, solTut, V(-0.92, -0.30, -0.10), null, true);
+    kolHedef(1, sagTut, V(0.92, -0.30, -0.10), null, true);
 
     // Kamera: sağ-çapraz (uyari'dan tamamen farklı açı!), karakter + şişme yatak tam kadrajda
     const uz = lerp(5.35, 5.95, clamp(kaldir));
@@ -634,12 +642,12 @@ export function son(env) {
 
     const goster = geri(44.8, 45.22, t, 1.7) * (1 - ss(46.05, 46.32, t)); // izleyiciyi gösterme
     const egilme = ss(44.75, 45.15, t) * (1 - ss(46.15, 46.48, t));
-    const al = ss(46.22, 46.52, t);           // ördeğe uzanma
-    const koy = geri(46.52, 46.96, t, 1.4);   // ördeği kafasına koyma
+    const al = ss(45.92, 46.15, t);           // ördeğe uzanıp tutma
+    const tasi = ss(46.15, 46.75, t);         // 46.15-46.75 arası sürekli yay çizerek kafaya kaldırma
     const salla = ss(46.82, 47.12, t);        // son anda canlı el sallama!
 
-    // Ördek arkadan yüzerek Kürdan'ın sağ yanına gelir (44.7 -> 46.45)
-    const ordYuz = ss(44.7, 46.4, t);
+    // Ördek arkadan yüzerek Kürdan'ın sağ yanına gelir (44.7 -> 46.15)
+    const ordYuz = ss(44.7, 46.15, t);
     const ordSuX = lerp(-2.05, -0.58, ordYuz);
     const ordSuZ = lerp(-1.25, 0.42, ordYuz);
     const ordSuY = w.yuk(ordSuX, ordSuZ, t) - 0.04;
@@ -647,65 +655,110 @@ export function son(env) {
     w.set(t, {
       y: 0.85,
       dalga: 0.04,
-      halka: [[0.1, 0.35, 0.35], [ordSuX, ordSuZ, 0.45 * (1 - clamp(koy))]]
+      halka: [[0.1, 0.35, 0.35], [ordSuX, ordSuZ, 0.45 * (1 - tasi)]]
     });
 
     q.position.set(0.1, 0, 0.35);
     q.rotation.set(0, lerp(-0.12, 0.08, salla), 0);
 
     const elSallaZ = sin(t * 15) * 0.25 * salla;
+    // Ağız yalnız 'ag' değerine bağlı; ag=0 iken kapalı ve gülümser (gul: 1)
     q.poz(t, {
-      agiz: Math.max(ag, 0.28 * salla),
+      agiz: ag,
       gul: 1,
       kas: -0.1,
       kasY: 0.35 + 0.35 * clamp(goster) + 0.35 * salla,
       tek: 0.95 * (1 - salla * 0.6),
-      dik: 0.12 + 0.15 * tepe(46.5, 46.9, t),
-      bak: [lerp(0, -0.35, al * (1 - clamp(koy))), lerp(0, 0.25, salla)],
+      dik: 0.12 + 0.14 * tepe(46.2, 46.8, t),
+      bak: [lerp(0, -0.35, al * (1 - tasi)), lerp(0, 0.25, salla)],
       kafa: [
         lerp(0.06, -0.06, egilme) + 0.04 * sin(t * 6) * salla,
-        lerp(0.04, -0.25, al * (1 - clamp(koy))) + 0.08 * sin(t * 5) * salla,
+        lerp(0.04, -0.25, al * (1 - tasi)) + 0.08 * sin(t * 5) * salla,
         lerp(0.08, -0.06, salla)
       ],
       egil: 0.12 * egilme - 0.05 * salla,
-      esne: 0.08 * sonen(t - 46.92, 16, 6) + 0.04 * sin(t * 8) * salla
+      esne: -0.06 * sonen(t - 46.75, 20, 8) + 0.04 * sin(t * 8) * salla
     });
 
     q.updateMatrixWorld(true);
+
+    // bakis'tan süreklilik: pembe parça soru'nun başında hâlâ kafasında, 44.8-45.3 arası kayıp suya düşer
+    if (t < 45.50) {
+      kafaParca.visible = true;
+      const kpBas = q.kafa.localToWorld(V(0.06, 0.84, 0.36));
+      const u = clamp((t - 44.8) / 0.50);
+      const bat = ss(45.30, 45.50, t);
+      const kpPos = kpBas.clone();
+      kpPos.x -= 0.42 * ss(0, 0.65, u);
+      kpPos.z += 0.30 * ss(0, 0.50, u);
+      kpPos.y = lerp(kpBas.y, 0.84, u * u) - 0.16 * bat;
+      kafaParca.position.copy(kpPos);
+      kafaParca.quaternion.copy(q.kafa.getWorldQuaternion(new THREE.Quaternion()));
+      kafaParca.rotateX(0.52 + u * 2.1);
+      kafaParca.rotateZ(-0.22 + u * 1.3);
+      kafaParca.scale.setScalar(1.3 * (1 - 0.5 * bat));
+      if (t >= 45.28 && t < 45.95) {
+        sc1.set(t - 45.28, V(kpPos.x, 0.85, kpPos.z), 0.36);
+      }
+    }
+
+    // bakis'tan süreklilik: eldeki mavi parça soru'nun başında elde, 44.76-45.22 arası bırakılıp suya düşer
+    if (t < 45.40) {
+      dikenParca.visible = true;
+      const birakBas = q.govde.localToWorld(V(0.58, 1.06, 0.42));
+      const v = clamp((t - 44.76) / 0.44);
+      const batM = ss(45.20, 45.40, t);
+      const dpPos = birakBas.clone();
+      dpPos.x += 0.18 * v;
+      dpPos.z += 0.14 * v;
+      dpPos.y = lerp(birakBas.y, 0.84, v * v) - 0.14 * batM;
+      dikenParca.position.copy(dpPos);
+      dikenParca.rotation.set(0.35 + v * 2.4, 0.85 + v * 1.5, 0.25 - v * 1.2);
+      dikenParca.scale.setScalar(1.1 * (1 - 0.5 * batM));
+      if (t >= 45.18 && t < 45.80) {
+        sc2.set(t - 45.18, V(dpPos.x, 0.85, dpPos.z), 0.28);
+      }
+    }
+
     const kafaUst = q.kafa.localToWorld(V(0, 0.76, 0.14));
     const ordSuPos = V(ordSuX, ordSuY, ordSuZ);
 
-    // Ördek konumu: suda yüzer -> elde yukarı taşınır (kavisli) -> kafanın tepesinde neşeyle sallanır!
+    // Ördek konumu: suda yüzer -> 46.15-46.75 arası patiyle yay çizerek kafaya konar -> küçük ezilme-zıplama!
     ord.visible = true;
-    ord.scale.setScalar(1.08);
-    const tasi = clamp(koy);
     const ordPos = ordSuPos.clone().lerp(kafaUst, tasi);
-    if (tasi > 0.01 && tasi < 0.99) {
-      ordPos.y += sin(tasi * PI) * 0.42;
-      ordPos.z += sin(tasi * PI) * 0.28;
+    if (tasi > 0.001 && tasi < 0.999) {
+      const yay = sin(tasi * PI);
+      ordPos.x -= yay * 0.34;
+      ordPos.y += yay * 0.48;
+      ordPos.z += yay * 0.36;
     }
+    // Konarken küçük ezilme-zıplama (46.75+)
+    const konDt = Math.max(0, t - 46.75);
+    const ezil = t >= 46.75 ? -Math.exp(-10 * konDt) * sin(konDt * 24) * 0.18 : 0;
+    const ordSc = 1.08;
+    ord.scale.set(ordSc * (1 - ezil * 0.45), ordSc * (1 + ezil), ordSc * (1 - ezil * 0.45));
+    ordPos.y += ezil < 0 ? ezil * 0.12 : ezil * 0.32;
     ord.position.copy(ordPos);
     ord.rotation.set(
-      0.06 * sin(t * 5),
+      0.06 * sin(t * 5) - sin(tasi * PI) * 0.18,
       lerp(0.85, 0.15 + 0.18 * sin(t * 6), tasi),
-      0.08 * cos(t * 4.5)
+      0.08 * cos(t * 4.5) - sin(tasi * PI) * 0.22
     );
 
-    // Sağ kol (ekranda sol, i=0): önce ördeği alır ve kafaya koyar (46.2-47.0), sonra neşeyle yana açılır!
+    // Sağ kol (ekranda sol, i=0): 45.92-46.15 ördeği kavrar, 46.15-46.75 yay boyunca kaldırıp kafaya kondurur, 46.80+ açılır!
     const din0 = q.govde.localToWorld(V(-0.55, 0.86, 0.22));
-    const tutOrd = ordPos.clone().add(V(-0.1, 0.1, 0.05));
+    const tutOrd = ordPos.clone().add(V(-0.12, -0.02, 0.06));
     const ac0 = q.govde.localToWorld(V(-0.68, 1.22 + 0.08 * sin(t * 10), 0.32));
     let el0 = din0.clone().lerp(tutOrd, al);
-    if (t > 46.96) {
-      el0 = tutOrd.clone().lerp(ac0, ss(46.96, 47.25, t));
+    if (t > 46.78) {
+      el0 = tutOrd.clone().lerp(ac0, ss(46.78, 47.12, t));
     }
-    kolHedef(0, el0, V(-0.9, -0.3, -0.2));
+    kolHedef(0, el0, V(-0.95, -0.25, -0.15));
 
-    // Sol kol (ekranda sağ, i=1): 44.8-46.1 SU ÜSTÜNDE (yorum balonu y 1310-1460 üstünde!) izleyiciyi işaret eder ->
-    // 46.85+ yan tarafta neşeyle el sallar (son karede gözün önüne GELMEZ!)
+    // Sol kol (ekranda sağ, i=1): 44.7'de mavi parçayı bırakıp 44.8-46.1 izleyiciyi işaret eder -> 46.85+ el sallar
     const isaret = q.govde.localToWorld(V(0.68, 1.32 + 0.04 * sin(t * 10), 0.78));
     const elSalla = q.govde.localToWorld(V(0.82 + elSallaZ * 0.45, 1.46 + 0.06 * cos(t * 15) * salla, 0.26));
-    const din1 = q.govde.localToWorld(V(0.55, 0.86, 0.24));
+    const din1 = q.govde.localToWorld(V(0.58, 1.06, 0.42)).lerp(q.govde.localToWorld(V(0.55, 0.86, 0.24)), ss(44.75, 45.1, t));
     const el1 = din1.clone().lerp(isaret, clamp(goster)).lerp(elSalla, salla);
     kolHedef(1, el1, V(0.85, -0.25, -0.15));
 
